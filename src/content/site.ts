@@ -145,8 +145,9 @@ export interface SiteContent {
   };
 }
 
-// TODO: Replace GitHub URL placeholder with personal GitHub profile created with nourzetona1994@gmail.com
-const PERSONAL_GITHUB_URL = "https://github.com";
+const PERSONAL_GITHUB_URL = "https://github.com/<YOUR_GITHUB_USERNAME>";
+export const PORTFOLIO_REPO_URL =
+  "https://github.com/<YOUR_GITHUB_USERNAME>/nour-zetona-portfolio";
 
 const SITE_CONTENT: Record<Locale, SiteContent> = {
   en: {

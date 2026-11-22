@@ -14,6 +14,7 @@ import {
   getDirection,
   isValidLocale,
 } from "@/lib/i18n";
+import { getSiteUrl } from "@/lib/site-url";
 import "../globals.css";
 
 const geistSans = Geist({
@@ -49,9 +50,32 @@ export async function generateMetadata({
     return {};
   }
   const content = getSiteContent(locale);
+  const siteUrl = getSiteUrl();
+
   return {
+    metadataBase: new URL(siteUrl),
     title: content.metadata.title,
     description: content.metadata.description,
+    alternates: {
+      canonical: `/${locale}`,
+      languages: {
+        en: "/en",
+        ar: "/ar",
+      },
+    },
+    openGraph: {
+      title: content.metadata.title,
+      description: content.metadata.description,
+      url: `${siteUrl}/${locale}`,
+      siteName: content.brand.name,
+      locale: locale === "ar" ? "ar_AE" : "en_US",
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: content.metadata.title,
+      description: content.metadata.description,
+    },
   };
 }
 
@@ -76,6 +100,7 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       dir={direction}
+      data-scroll-behavior="smooth"
       className={cn(
         geistSans.variable,
         geistMono.variable,
