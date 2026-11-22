@@ -1,6 +1,6 @@
-import { ArrowRight, ArrowUpRight, Mail, MapPin } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import { notFound } from "next/navigation";
-import { CommandPaletteTrigger } from "@/components/command/CommandPaletteTrigger";
+import { HeroSection } from "@/components/sections/HeroSection";
 import { CopyEmailButton } from "@/components/ui/CopyEmailButton";
 import { getSiteContent } from "@/content/site";
 import { isValidLocale } from "@/lib/i18n";
@@ -19,60 +19,8 @@ export default async function LocaleHomePage({ params }: LocaleHomePageProps) {
   const content = getSiteContent(locale);
 
   return (
-    <div className="mx-auto max-w-6xl space-y-24 px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-      {/* Phase 1 Hero Shell (Three.js scene added in Phase 2) */}
-      <section className="space-y-8">
-        <div className="inline-flex items-center gap-2.5 rounded-full border border-white/[0.08] bg-surface px-3.5 py-1.5 text-xs text-text-muted">
-          <span
-            className="h-2 w-2 shrink-0 rounded-full bg-availability"
-            aria-hidden="true"
-          />
-          <span className="text-start">{content.hero.availability}</span>
-        </div>
-
-        <div className="max-w-4xl space-y-5">
-          <h1 className="text-start text-3xl font-semibold tracking-tight text-text-primary sm:text-5xl lg:text-6xl lg:leading-[1.1]">
-            {content.hero.headline}
-          </h1>
-          <p className="max-w-3xl text-start text-base leading-relaxed text-text-muted sm:text-lg">
-            {content.hero.subheadline}
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-3">
-          <a
-            href={`#${content.projects.id}`}
-            className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-          >
-            <span>{content.hero.primaryCta}</span>
-            <ArrowRight
-              className="h-4 w-4 rtl:rotate-180"
-              aria-hidden="true"
-            />
-          </a>
-
-          <a
-            href={`mailto:${content.contact.email}`}
-            className="inline-flex items-center gap-2 rounded-lg border border-white/[0.08] bg-surface px-4 py-2.5 text-sm font-medium text-text-primary transition-colors hover:border-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-          >
-            <span>{content.hero.secondaryCta}</span>
-          </a>
-
-          <CommandPaletteTrigger
-            ariaLabel={content.nav.commandTriggerAriaLabel}
-            className="px-4 py-2.5 text-sm"
-          >
-            {content.hero.commandCta}
-          </CommandPaletteTrigger>
-        </div>
-
-        <div className="inline-flex items-center gap-2 font-mono text-xs text-text-muted">
-          <MapPin className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-          <span>
-            {content.hero.locationLabel}: {content.hero.locationValue}
-          </span>
-        </div>
-      </section>
+        <div className="mx-auto max-w-6xl space-y-24 px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+          <HeroSection locale={locale} />
 
       {/* Flagship Case Studies Preview */}
       <section id={content.projects.id} className="scroll-mt-24 space-y-8">

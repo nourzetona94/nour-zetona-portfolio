@@ -55,9 +55,18 @@ export interface SiteContent {
     subheadline: string;
     primaryCta: string;
     secondaryCta: string;
+    cvNotice: string;
+    cvNoticeCloseLabel: string;
     commandCta: string;
     locationLabel: string;
     locationValue: string;
+    stats: Array<{ value: string; label: string }>;
+    scene: {
+      ariaLabel: string;
+      statusWebgl: string;
+      statusFallback: string;
+      coordinates: string;
+    };
   };
   projects: {
     id: string;
@@ -157,10 +166,24 @@ const SITE_CONTENT: Record<Locale, SiteContent> = {
       subheadline:
         "Senior Frontend & UI Engineer with 6+ years of experience building production Next.js App Router applications, multi-tenant renderers, and RTL-first web platforms—combining strict TypeScript architecture with tactile Framer Motion and WebGL craft.",
       primaryCta: "Explore Case Studies",
-      secondaryCta: "Request CV",
+      secondaryCta: "Download CV",
+      cvNotice:
+        "CV PDF will be attached before launch — email nourzetona1994@gmail.com for a copy now.",
+      cvNoticeCloseLabel: "Dismiss CV notice",
       commandCta: "Press ⌘K",
       locationLabel: "Based in",
       locationValue: "Sharjah, United Arab Emirates",
+      stats: [
+        { value: "6+ Years", label: "Production Web" },
+        { value: "EN / AR", label: "Native RTL Systems" },
+        { value: "UAE · Remote", label: "Availability" },
+      ],
+      scene: {
+        ariaLabel: "Interactive geometric dark wireframe 3D scene",
+        statusWebgl: "WebGL · Interactive",
+        statusFallback: "Ambient Mesh · Low Power",
+        coordinates: "25.3463° N · 55.4209° E",
+      },
     },
     projects: {
       id: "projects",
@@ -373,10 +396,24 @@ const SITE_CONTENT: Record<Locale, SiteContent> = {
       subheadline:
         "مهندس واجهات أمامية أول بخبرة تتجاوز 6 سنوات في بناء تطبيقات Next.js App Router ومنصات متعددة المستأجرين وتجارب RTL عربية متقنة، مع دمج هندسة TypeScript الدقيقة بحركات Framer Motion وThree.js.",
       primaryCta: "استعرض المشاريع",
-      secondaryCta: "طلب السيرة الذاتية",
+      secondaryCta: "تحميل السيرة الذاتية",
+      cvNotice:
+        "سيتم إرفاق ملف السيرة الذاتية PDF قبل الإطلاق — يمكنك طلب نسخة مباشرة عبر nourzetona1994@gmail.com.",
+      cvNoticeCloseLabel: "إغلاق التنبيه",
       commandCta: "اضغط ⌘K",
       locationLabel: "الموقع",
       locationValue: "الشارقة، الإمارات العربية المتحدة",
+      stats: [
+        { value: "+6 سنوات", label: "تطوير إنتاجي" },
+        { value: "EN / عربي", label: "أنظمة RTL أصلية" },
+        { value: "الإمارات · عن بُعد", label: "التفرغ المهني" },
+      ],
+      scene: {
+        ariaLabel: "مشهد ثلاثي الأبعاد تفاعلي بتصميم هندسي داكن",
+        statusWebgl: "WebGL · تفاعلي",
+        statusFallback: "شبكة خفيفة · توفير الطاقة",
+        coordinates: "25.3463° N · 55.4209° E",
+      },
     },
     projects: {
       id: "projects",
