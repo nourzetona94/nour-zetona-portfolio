@@ -6,16 +6,6 @@ export interface NavItem {
   label: string;
 }
 
-export interface ProjectPreview {
-  slug: string;
-  title: string;
-  role: string;
-  summary: string;
-  stack: string[];
-  publicUrl?: string;
-  publicLabel?: string;
-}
-
 export interface ExperiencePreview {
   company: string;
   role: string;
@@ -70,10 +60,6 @@ export interface SiteContent {
   };
   projects: {
     id: string;
-    eyebrow: string;
-    title: string;
-    description: string;
-    items: ProjectPreview[];
   };
   experience: {
     id: string;
@@ -112,6 +98,7 @@ export interface SiteContent {
     navigateHint: string;
     groups: {
       navigation: string;
+      projects: string;
       language: string;
       actions: string;
     };
@@ -187,74 +174,6 @@ const SITE_CONTENT: Record<Locale, SiteContent> = {
     },
     projects: {
       id: "projects",
-      eyebrow: "Selected Work",
-      title: "Production Systems & Case Studies",
-      description:
-        "Bilingual SaaS platforms, multi-tenant storefronts, e-commerce operations, and enterprise Arabic digital publishing.",
-      items: [
-        {
-          slug: "meno",
-          title: "Meno — Multi-Tenant Menu Renderer",
-          role: "Frontend Engineering · Effective",
-          summary:
-            "Main product website and dynamic multi-tenant business renderer using ISR caching, REST API hydration, Arabic/RTL layout, and branching Delivery vs. Pickup checkout logic.",
-          stack: [
-            "Next.js App Router",
-            "TypeScript",
-            "Tailwind CSS",
-            "ISR Caching",
-            "Arabic/RTL",
-          ],
-          publicUrl: "https://qrhub.io/en/meno-digital-menu/",
-          publicLabel: "qrhub.io/meno",
-        },
-        {
-          slug: "qrhub",
-          title: "QRHUB — Dynamic QR SaaS Platform",
-          role: "Frontend Engineering · Effective",
-          summary:
-            "Flagship web platform for a UAE QR SaaS ecosystem supporting 10+ dynamic products and multi-industry solution pages with structured metadata.",
-          stack: [
-            "Next.js App Router",
-            "TypeScript",
-            "Tailwind CSS",
-            "SEO Metadata",
-            "Design System",
-          ],
-          publicUrl: "https://qrhub.io/en/",
-          publicLabel: "qrhub.io",
-        },
-        {
-          slug: "head2toes",
-          title: "Head2toes.ae — Beauty E-Commerce",
-          role: "Website Administration · 2020–Present",
-          summary:
-            "Long-term production ownership of a live UAE beauty & cosmetics storefront serving 4,000+ branded products, catalog structure, and checkout reliability.",
-          stack: [
-            "E-Commerce UX",
-            "Catalog Architecture",
-            "Performance",
-            "Conversion",
-          ],
-          publicUrl: "https://head2toes.ae/",
-          publicLabel: "head2toes.ae",
-        },
-        {
-          slug: "majarra",
-          title: "Majarra (مجرة) — Enterprise Arabic Media",
-          role: "Web Developer · 2022–2024",
-          summary:
-            "Web engineering across MENA's premier Arabic digital knowledge network including Harvard Business Review Arabia, MIT Technology Review Arabia, and Manhom.",
-          stack: [
-            "Arabic/RTL Systems",
-            "Publishing UX",
-            "WordPress",
-            "High-Traffic Media",
-          ],
-          publicUrl: "https://manhom.com/en/companies/majarra/",
-          publicLabel: "Majarra Profile",
-        },
-      ],
     },
     experience: {
       id: "experience",
@@ -345,6 +264,7 @@ const SITE_CONTENT: Record<Locale, SiteContent> = {
       navigateHint: "↑↓ to navigate · ↵ to select",
       groups: {
         navigation: "Navigation",
+        projects: "Case Studies",
         language: "Language",
         actions: "Actions",
       },
@@ -417,74 +337,6 @@ const SITE_CONTENT: Record<Locale, SiteContent> = {
     },
     projects: {
       id: "projects",
-      eyebrow: "أعمال مختارة",
-      title: "منصات إنتاجية ودراسات حالة",
-      description:
-        "منصات SaaS ثنائية اللغة، ومحركات عرض متعددة المستأجرين، ومتاجر إلكترونية، وشبكات إعلام عربي مؤسسية.",
-      items: [
-        {
-          slug: "meno",
-          title: "Meno — منصة القوائم متعددة المستأجرين",
-          role: "هندسة الواجهات الأمامية · Effective",
-          summary:
-            "تطوير الموقع الرئيسي لمنصة Meno ومحرك العرض الديناميكي متعدد المستأجرين عبر ISR caching وواجهات REST ودعم العربية RTL ومنطق التوصيل مقابل الاستلام.",
-          stack: [
-            "Next.js App Router",
-            "TypeScript",
-            "Tailwind CSS",
-            "ISR Caching",
-            "العربية RTL",
-          ],
-          publicUrl: "https://qrhub.io/en/meno-digital-menu/",
-          publicLabel: "qrhub.io/meno",
-        },
-        {
-          slug: "qrhub",
-          title: "QRHUB — منصة SaaS لرموز QR الديناميكية",
-          role: "هندسة الواجهات الأمامية · Effective",
-          summary:
-            "المنصة الرئيسية لمنظومة QRHUB في الإمارات التي تدعم أكثر من 10 منتجات ديناميكية وصفحات حلول مخصصة لمختلف القطاعات مع تحسين SEO.",
-          stack: [
-            "Next.js App Router",
-            "TypeScript",
-            "Tailwind CSS",
-            "SEO Metadata",
-            "نظام تصميم موحد",
-          ],
-          publicUrl: "https://qrhub.io/en/",
-          publicLabel: "qrhub.io",
-        },
-        {
-          slug: "head2toes",
-          title: "Head2toes.ae — متجر مستحضرات التجميل",
-          role: "إدارة وتطوير الموقع · 2020–الآن",
-          summary:
-            "إدارة تشغيلية وتقنية مستمرة لمتجر إلكتروني رائد في الإمارات يضم أكثر من 4,000 منتج تجميل مع تحسين تجربة الكتالوج واستقرار الشراء.",
-          stack: [
-            "تجربة التجارة الإلكترونية",
-            "إدارة الكتالوج",
-            "تحسين الأداء",
-            "رفع التحويلات",
-          ],
-          publicUrl: "https://head2toes.ae/",
-          publicLabel: "head2toes.ae",
-        },
-        {
-          slug: "majarra",
-          title: "مجرة (Majarra) — شبكة الإعلام المعرفي العربي",
-          role: "مطور ويب · 2022–2024",
-          summary:
-            "تطوير واجهات ويب عبر أكبر شبكة محتوى معرفي عربي في المنطقة، بما يشمل هارفارد بزنس ريفيو العربية وMIT تكنولوجي ريفيو ومنهم.",
-          stack: [
-            "أنظمة عربية RTL",
-            "منصات نشر رقمي",
-            "WordPress",
-            "مواقع عالية الزيارات",
-          ],
-          publicUrl: "https://manhom.com/en/companies/majarra/",
-          publicLabel: "ملف مجرة",
-        },
-      ],
     },
     experience: {
       id: "experience",
@@ -575,6 +427,7 @@ const SITE_CONTENT: Record<Locale, SiteContent> = {
       navigateHint: "↑↓ للتنقل · ↵ للاختيار",
       groups: {
         navigation: "التنقل",
+        projects: "دراسات الحالة",
         language: "اللغة",
         actions: "إجراءات",
       },

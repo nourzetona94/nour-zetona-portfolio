@@ -8,10 +8,12 @@ import {
   Check,
   Compass,
   Copy,
+  FolderGit2,
   Globe,
   Search,
 } from "lucide-react";
 import { useCommandPalette } from "@/components/command/CommandPaletteContext";
+import { getProjects, type ProjectSlug } from "@/content/projects";
 import { getSiteContent } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { switchLocalePath, type Locale } from "@/lib/i18n";
@@ -25,6 +27,7 @@ export function CommandPalette({ locale }: CommandPaletteProps) {
   const router = useRouter();
   const pathname = usePathname() ?? `/${locale}`;
   const content = getSiteContent(locale);
+  const projects = getProjects(locale);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -49,6 +52,11 @@ export function CommandPalette({ locale }: CommandPaletteProps) {
       }
     }
     router.push(`/${locale}${href}`);
+  }
+
+  function handleNavigateProject(slug: ProjectSlug) {
+    setOpen(false);
+    router.push(`/${locale}/projects/${slug}`);
   }
 
   function handleSwitchLanguage() {
@@ -126,6 +134,36 @@ export function CommandPalette({ locale }: CommandPaletteProps) {
                   </span>
                   <span className="font-mono text-xs text-text-muted">
                     {item.href}
+                  </span>
+                </Command.Item>
+              ))}
+            </Command.Group>
+
+            <Command.Separator className="my-1 h-px bg-white/[0.08]" />
+
+            <Command.Group
+              heading={content.command.groups.projects}
+              className="px-1 py-1.5 text-xs font-medium text-text-muted [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-wider [&_[cmdk-group-heading]]:text-text-muted"
+            >
+              {projects.map((project) => (
+                <Command.Item
+                  key={project.slug}
+                  value={`${project.title} ${project.company} ${project.stack.join(" ")} ${project.slug}`}
+                  onSelect={() => handleNavigateProject(project.slug)}
+                  className={cn(
+                    "flex cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm text-text-primary transition-colors",
+                    "data-[selected=true]:bg-accent/15 data-[selected=true]:text-text-primary"
+                  )}
+                >
+                  <span className="flex min-w-0 items-center gap-2.5">
+                    <FolderGit2
+                      className="h-4 w-4 shrink-0 text-accent"
+                      aria-hidden="true"
+                    />
+                    <span className="truncate">{project.title}</span>
+                  </span>
+                  <span className="shrink-0 font-mono text-xs text-text-muted">
+                    /projects/{project.slug}
                   </span>
                 </Command.Item>
               ))}
