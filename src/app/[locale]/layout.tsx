@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { CommandPalette } from "@/components/command/CommandPalette";
 import { CommandPaletteProvider } from "@/components/command/CommandPaletteContext";
+import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { getSiteContent } from "@/content/site";
@@ -70,7 +71,6 @@ export default async function LocaleLayout({
   }
 
   const direction = getDirection(locale);
-  const content = getSiteContent(locale);
 
   return (
     <html
@@ -88,12 +88,7 @@ export default async function LocaleLayout({
           <CommandPaletteProvider>
             <Navbar locale={locale} />
             <main className="flex-1">{children}</main>
-            <footer className="border-t border-white/[0.08] py-8">
-              <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-3 px-4 text-xs text-text-muted sm:flex-row sm:items-center sm:px-6 lg:px-8">
-                <p className="text-start">{content.footer.copyright}</p>
-                <p className="font-mono text-start">{content.footer.stackNote}</p>
-              </div>
-            </footer>
+            <Footer locale={locale} />
             <CommandPalette locale={locale} />
           </CommandPaletteProvider>
         </MotionProvider>

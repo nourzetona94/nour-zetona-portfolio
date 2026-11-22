@@ -1,8 +1,9 @@
-import { ArrowUpRight, Mail } from "lucide-react";
 import { notFound } from "next/navigation";
+import { ContactSection } from "@/components/sections/ContactSection";
+import { ExperienceSection } from "@/components/sections/ExperienceSection";
+import { GuestbookSection } from "@/components/sections/GuestbookSection";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
-import { CopyEmailButton } from "@/components/ui/CopyEmailButton";
 import { getSiteContent } from "@/content/site";
 import { isValidLocale } from "@/lib/i18n";
 
@@ -23,129 +24,48 @@ export default async function LocaleHomePage({ params }: LocaleHomePageProps) {
       <div className="mx-auto max-w-6xl space-y-24 px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
         <HeroSection locale={locale} />
 
-          <ProjectsSection locale={locale} />
+        <ProjectsSection locale={locale} />
 
-        {/* Experience Timeline Preview */}
-        <section id={content.experience.id} className="scroll-mt-24 space-y-8">
-          <div className="space-y-2 text-start">
-            <p className="font-mono text-xs uppercase tracking-widest text-accent">
-              {content.experience.eyebrow}
-            </p>
-            <h2 className="text-2xl font-semibold tracking-tight text-text-primary sm:text-3xl">
-              {content.experience.title}
-            </h2>
-            <p className="max-w-2xl text-sm text-text-muted sm:text-base">
-              {content.experience.description}
-            </p>
-          </div>
+            <ExperienceSection locale={locale} />
 
-          <div className="divide-y divide-white/[0.08] rounded-xl border border-white/[0.08] bg-surface">
-            {content.experience.items.map((item) => (
-              <div
-                key={`${item.company}-${item.period}`}
-                className="grid gap-3 p-5 text-start sm:grid-cols-[200px_1fr] sm:gap-6"
-              >
-                <div className="space-y-1 font-mono text-xs text-text-muted">
-                  <p>{item.period}</p>
-                  <p>{item.location}</p>
-                </div>
-                <div className="space-y-1.5">
-                  <h3 className="text-base font-medium text-text-primary">
-                    {item.role} · <span className="text-accent">{item.company}</span>
-                  </h3>
-                  <p className="text-sm leading-relaxed text-text-muted">
-                    {item.summary}
+            {/* About Section */}
+            <section id={content.about.id} className="scroll-mt-24 space-y-6">
+              <div className="rounded-xl border border-white/[0.08] bg-surface p-6 text-start sm:p-8">
+                <div className="space-y-4">
+                  <p className="font-mono text-xs uppercase tracking-widest text-accent">
+                    {content.about.eyebrow}
                   </p>
-                </div>
+                    <h2 className="text-2xl font-semibold tracking-tight text-text-primary">
+                      {content.about.title}
+                    </h2>
+                      <p className="max-w-3xl text-sm leading-relaxed text-text-muted sm:text-base">
+                        {content.about.summary}
+                      </p>
+                          <div className="grid gap-4 border-t border-white/[0.08] pt-5 sm:grid-cols-2">
+                            <div className="space-y-1">
+                              <p className="font-mono text-xs text-text-muted">
+                                {content.about.educationLabel}
+                              </p>
+                              <p className="text-sm text-text-primary">
+                                {content.about.educationValue}
+                              </p>
+                            </div>
+                              <div className="space-y-1">
+                                <p className="font-mono text-xs text-text-muted">
+                                  {content.about.locationLabel}
+                                </p>
+                                <p className="text-sm text-text-primary">
+                                  {content.about.locationValue}
+                                </p>
+                              </div>
+                            </div>
+                          </div>
+        </div>
+                  </section>
+
+                        <GuestbookSection locale={locale} />
+
+                <ContactSection locale={locale} />
               </div>
-            ))}
-          </div>
-        </section>
-
-        {/* About Section */}
-        <section id={content.about.id} className="scroll-mt-24 space-y-6">
-          <div className="rounded-xl border border-white/[0.08] bg-surface p-6 text-start sm:p-8">
-            <div className="space-y-4">
-              <p className="font-mono text-xs uppercase tracking-widest text-accent">
-                {content.about.eyebrow}
-              </p>
-              <h2 className="text-2xl font-semibold tracking-tight text-text-primary">
-                {content.about.title}
-              </h2>
-              <p className="max-w-3xl text-sm leading-relaxed text-text-muted sm:text-base">
-                {content.about.summary}
-              </p>
-              <div className="grid gap-4 border-t border-white/[0.08] pt-5 sm:grid-cols-2">
-                <div className="space-y-1">
-                  <p className="font-mono text-xs text-text-muted">
-                    {content.about.educationLabel}
-                  </p>
-                  <p className="text-sm text-text-primary">
-                    {content.about.educationValue}
-                  </p>
-                </div>
-                <div className="space-y-1">
-                  <p className="font-mono text-xs text-text-muted">
-                    {content.about.locationLabel}
-                  </p>
-                  <p className="text-sm text-text-primary">
-                    {content.about.locationValue}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Contact Section */}
-        <section id={content.contact.id} className="scroll-mt-24">
-          <div className="rounded-xl border border-white/[0.08] bg-surface p-6 text-start sm:p-8">
-            <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-              <div className="max-w-2xl space-y-3">
-                <p className="font-mono text-xs uppercase tracking-widest text-accent">
-                  {content.contact.eyebrow}
-                </p>
-                <h2 className="text-2xl font-semibold tracking-tight text-text-primary">
-                  {content.contact.title}
-                </h2>
-                <p className="text-sm leading-relaxed text-text-muted sm:text-base">
-                  {content.contact.subtext}
-                </p>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3">
-                <a
-                  href={`mailto:${content.contact.email}`}
-                  className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                >
-                  <Mail className="h-4 w-4" aria-hidden="true" />
-                  <span className="font-mono text-xs sm:text-sm">
-                    {content.contact.email}
-                  </span>
-                </a>
-
-                <CopyEmailButton
-                  email={content.contact.email}
-                  copyLabel={content.contact.copyEmailLabel}
-                  copiedLabel={content.contact.copiedLabel}
-                />
-
-                <a
-                  href={content.contact.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-canvas px-4 py-2.5 text-sm font-medium text-text-primary transition-colors hover:border-accent/50 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                >
-                  <span>{content.contact.linkedinLabel}</span>
-                  <ArrowUpRight
-                    className="h-4 w-4 rtl:-scale-x-100"
-                    aria-hidden="true"
-                  />
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
-      </div>
-      );
+              );
 }

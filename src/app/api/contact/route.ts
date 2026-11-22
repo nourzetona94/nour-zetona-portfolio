@@ -1,0 +1,75 @@
+import { NextResponse } from "next/server";
+import { z } from "zod";
+import { FieldValue, getFirestoreDb } from "@/lib/firebase-admin";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+
+const contactSubmissionSchema = z.object({
+  name: z.string().trim().min(2).max(80),
+  email: z.string().trim().email().max(120),
+  message: z.string().trim().min(5).max(2000),
+  website: z.string().max(200).optional().default(""),
+});
+
+export async function POST(request: Request) {
+  const clientIp = getClientIp(request);
+  const rateLimit = checkRateLimit(`contact:${clientIp}`, {
+    limit: 5,
+    windowMs: 600_000,
+  });
+
+  if (!rateLimit.allowed) {
+    return NextResponse.json(
+      { error: "Rate limit exceeded" },
+      {
+        status: 429,
+        headers: { "Retry-After": String(rateLimit.retryAfterSeconds) },
+      }
+    );
+  }
+
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
+  }
+
+  const parsed = contactSubmissionSchema.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json(
+      { error: "Validation failed", issues: parsed.error.flatten().fieldErrors },
+      { status: 400 }
+    );
+  }
+
+  if (parsed.data.website.trim().length > 0) {
+    return NextResponse.json({ ok: true }, { status: 200 });
+  }
+
+  const db = getFirestoreDb();
+  if (!db) {
+    return NextResponse.json(
+      { ok: true, mode: "demo" as const },
+      { status: 201 }
+    );
+  }
+
+  try {
+    await db.collection("contacts").add({
+      name: parsed.data.name,
+      email: parsed.data.email,
+      message: parsed.data.message,
+      createdAt: FieldValue.serverTimestamp(),
+    });
+
+    return NextResponse.json(
+      { ok: true, mode: "live" as const },
+      { status: 201 }
+    );
+  } catch {
+    return NextResponse.json(
+      { error: "Unable to send contact message" },
+      { status: 500 }
+    );
+  }
+}
