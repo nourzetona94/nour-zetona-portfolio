@@ -85,10 +85,10 @@ export function MenoOrderFlowDemo({ locale, copy }: MenoOrderFlowDemoProps) {
           <p className="font-mono text-xs uppercase tracking-widest text-accent">
             {copy.eyebrow}
           </p>
-          <h2 className="text-2xl font-semibold tracking-tight text-text-primary">
+          <h3 className="text-2xl font-semibold tracking-tight text-ink">
             {copy.title}
-          </h2>
-          <p className="max-w-3xl text-sm leading-relaxed text-text-muted sm:text-base">
+          </h3>
+          <p className="max-w-3xl text-sm leading-relaxed text-ink-muted sm:text-base">
             {copy.description}
           </p>
         </div>
@@ -96,7 +96,7 @@ export function MenoOrderFlowDemo({ locale, copy }: MenoOrderFlowDemoProps) {
         <button
           type="button"
           onClick={() => setOrderState(createInitialOrderState(locale))}
-          className="inline-flex shrink-0 items-center gap-2 self-start rounded-lg border border-white/[0.08] bg-surface px-3.5 py-2 font-mono text-xs text-text-muted transition-colors hover:border-accent/50 hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-hairline bg-stone px-4 py-2 font-mono text-xs text-ink-muted transition-colors hover:border-ink hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
           <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
           <span>{copy.resetLabel}</span>
@@ -105,17 +105,17 @@ export function MenoOrderFlowDemo({ locale, copy }: MenoOrderFlowDemoProps) {
 
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Interactive Order Builder Column */}
-        <div className="space-y-6 rounded-2xl border border-white/[0.08] bg-surface p-5 text-start sm:p-6 lg:col-span-7">
+        <div className="space-y-6 rounded-2xl border border-hairline bg-stone/70 p-5 text-start sm:p-6 lg:col-span-7">
           {/* Mode Switcher */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
-            <span className="font-mono text-xs uppercase tracking-wider text-text-muted">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline pb-4">
+            <span className="font-mono text-xs uppercase tracking-wider text-ink-muted">
               {copy.modeLabel}
             </span>
 
             <div
               role="group"
               aria-label={copy.modeLabel}
-              className="inline-flex items-center rounded-xl border border-white/[0.08] bg-canvas p-1"
+              className="inline-flex items-center rounded-xl border border-hairline bg-canvas p-1"
             >
               {(["delivery", "pickup"] as const).map((mode) => {
                 const isActive = orderState.mode === mode;
@@ -128,8 +128,8 @@ export function MenoOrderFlowDemo({ locale, copy }: MenoOrderFlowDemoProps) {
                     className={cn(
                       "relative inline-flex items-center gap-2 rounded-lg px-3.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:text-sm",
                       isActive
-                        ? "text-text-primary"
-                        : "text-text-muted hover:text-text-primary"
+                        ? "text-finale-ink"
+                        : "text-ink-muted hover:text-ink"
                     )}
                   >
                     {isActive ? (
@@ -140,7 +140,7 @@ export function MenoOrderFlowDemo({ locale, copy }: MenoOrderFlowDemoProps) {
                           stiffness: 400,
                           damping: 34,
                         }}
-                        className="absolute inset-0 rounded-lg border border-accent/35 bg-accent/15"
+                        className="absolute inset-0 rounded-lg bg-ink"
                         aria-hidden="true"
                       />
                     ) : null}
@@ -164,9 +164,9 @@ export function MenoOrderFlowDemo({ locale, copy }: MenoOrderFlowDemoProps) {
 
           {/* Menu Items & Cart Stepper */}
           <div className="space-y-3">
-            <h3 className="font-mono text-xs uppercase tracking-wider text-text-muted">
+            <h4 className="font-mono text-xs uppercase tracking-wider text-ink-muted">
               {copy.menuItemsLabel}
-            </h3>
+            </h4>
 
             <div className="grid gap-2.5 sm:grid-cols-2">
               {DEMO_ORDER_CATALOG.items.map((item) => {
@@ -180,15 +180,15 @@ export function MenoOrderFlowDemo({ locale, copy }: MenoOrderFlowDemoProps) {
                     className={cn(
                       "flex items-center justify-between gap-3 rounded-xl border p-3 transition-colors",
                       quantity > 0
-                        ? "border-accent/35 bg-canvas"
-                        : "border-white/[0.08] bg-canvas/60"
+                        ? "border-accent/40 bg-canvas"
+                        : "border-hairline bg-canvas/70"
                     )}
                   >
                     <div className="min-w-0 space-y-0.5">
-                      <p className="truncate text-sm font-medium text-text-primary">
+                      <p className="truncate text-sm font-medium text-ink">
                         {item.name[locale]}
                       </p>
-                      <p className="truncate text-xs text-text-muted">
+                      <p className="truncate text-xs text-ink-muted">
                         {item.modifier[locale]}
                       </p>
                       <p className="font-mono text-xs text-accent">
@@ -202,18 +202,18 @@ export function MenoOrderFlowDemo({ locale, copy }: MenoOrderFlowDemoProps) {
                         onClick={() => handleQuantityChange(item.id, -1)}
                         disabled={quantity === 0}
                         aria-label={`-${item.name[locale]}`}
-                        className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-white/[0.08] bg-surface text-text-muted transition-colors hover:text-text-primary disabled:opacity-35"
+                        className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-hairline bg-stone text-ink-muted transition-colors hover:text-ink disabled:opacity-35"
                       >
                         <Minus className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>
-                      <span className="w-5 text-center font-mono text-xs text-text-primary">
+                      <span className="w-5 text-center font-mono text-xs text-ink">
                         {quantity}
                       </span>
                       <button
                         type="button"
                         onClick={() => handleQuantityChange(item.id, 1)}
                         aria-label={`+${item.name[locale]}`}
-                        className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-white/[0.08] bg-surface text-text-primary transition-colors hover:border-accent/50 hover:text-accent"
+                        className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-hairline bg-stone text-ink transition-colors hover:border-accent hover:text-accent"
                       >
                         <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>
@@ -228,7 +228,7 @@ export function MenoOrderFlowDemo({ locale, copy }: MenoOrderFlowDemoProps) {
           <div className="space-y-1.5">
             <label
               htmlFor="meno-customer-name"
-              className="block font-mono text-xs text-text-muted"
+              className="block font-mono text-xs text-ink-muted"
             >
               {copy.customerNameLabel}
             </label>
@@ -243,15 +243,15 @@ export function MenoOrderFlowDemo({ locale, copy }: MenoOrderFlowDemoProps) {
                 }))
               }
               placeholder={copy.customerNamePlaceholder}
-              className="w-full rounded-lg border border-white/[0.08] bg-canvas px-3 py-2 text-start text-sm text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none"
+              className="w-full rounded-lg border border-hairline bg-canvas px-3 py-2 text-start text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none"
             />
           </div>
 
           {/* Branching Delivery vs. Pickup Controls */}
           {orderState.mode === "delivery" ? (
-            <div className="space-y-4 border-t border-white/[0.08] pt-4">
+            <div className="space-y-4 border-t border-hairline pt-4">
               <div className="space-y-2">
-                <span className="block font-mono text-xs text-text-muted">
+                <span className="block font-mono text-xs text-ink-muted">
                   {copy.deliveryZoneLabel}
                 </span>
                 <div className="grid gap-2 sm:grid-cols-3">
@@ -268,17 +268,17 @@ export function MenoOrderFlowDemo({ locale, copy }: MenoOrderFlowDemoProps) {
                         className={cn(
                           "space-y-1 rounded-xl border p-3 text-start transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
                           selected
-                            ? "border-accent/50 bg-accent/10"
-                            : "border-white/[0.08] bg-canvas hover:border-white/20"
+                            ? "border-accent bg-accent/10"
+                            : "border-hairline bg-canvas hover:border-ink/30"
                         )}
                       >
-                        <p className="text-xs font-medium text-text-primary">
+                        <p className="text-xs font-medium text-ink">
                           {zone.name[locale]}
                         </p>
                         <p className="font-mono text-[11px] text-accent">
                           +{formatCurrencyAed(zone.feeAed, locale)}
                         </p>
-                        <p className="font-mono text-[11px] text-text-muted">
+                        <p className="font-mono text-[11px] text-ink-muted">
                           {copy.minOrderPrefix}:{" "}
                           {formatCurrencyAed(zone.minOrderAed, locale)} ·{" "}
                           {zone.eta[locale]}
@@ -292,7 +292,7 @@ export function MenoOrderFlowDemo({ locale, copy }: MenoOrderFlowDemoProps) {
               <div className="space-y-1.5">
                 <label
                   htmlFor="meno-delivery-address"
-                  className="block font-mono text-xs text-text-muted"
+                  className="block font-mono text-xs text-ink-muted"
                 >
                   {copy.deliveryAddressLabel}
                 </label>
@@ -307,21 +307,21 @@ export function MenoOrderFlowDemo({ locale, copy }: MenoOrderFlowDemoProps) {
                     }))
                   }
                   placeholder={copy.deliveryAddressPlaceholder}
-                  className="w-full rounded-lg border border-white/[0.08] bg-canvas px-3 py-2 text-start text-sm text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none"
+                  className="w-full rounded-lg border border-hairline bg-canvas px-3 py-2 text-start text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none"
                 />
               </div>
 
               {calculation.selectedZone ? (
-                <div className="space-y-2 rounded-xl border border-white/[0.08] bg-canvas p-3.5">
+                <div className="space-y-2 rounded-xl border border-hairline bg-canvas p-3.5">
                   <div className="flex items-center justify-between gap-2 text-xs">
-                    <span className="font-mono text-text-muted">
+                    <span className="font-mono text-ink-muted">
                       {copy.minOrderProgressLabel}
                     </span>
                     <span
                       className={cn(
                         "font-mono",
                         calculation.shortfallAed === 0 && calculation.itemCount > 0
-                          ? "text-availability"
+                          ? "text-emerald-700"
                           : "text-accent"
                       )}
                     >
@@ -331,7 +331,7 @@ export function MenoOrderFlowDemo({ locale, copy }: MenoOrderFlowDemoProps) {
                         : `${copy.minOrderShortfallPrefix} ${formatCurrencyAed(calculation.shortfallAed, locale)}`}
                     </span>
                   </div>
-                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface">
+                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-stone">
                     <div
                       className={cn(
                         "h-full rounded-full transition-all duration-300",
@@ -346,14 +346,14 @@ export function MenoOrderFlowDemo({ locale, copy }: MenoOrderFlowDemoProps) {
               ) : null}
             </div>
           ) : (
-            <div className="space-y-4 border-t border-white/[0.08] pt-4">
-              <div className="inline-flex items-center gap-2 rounded-full border border-availability/30 bg-availability/10 px-3 py-1 font-mono text-xs text-availability">
+            <div className="space-y-4 border-t border-hairline pt-4">
+              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-600/30 bg-emerald-500/10 px-3 py-1 font-mono text-xs text-emerald-700">
                 <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{copy.pickupFreeBadge}</span>
               </div>
 
               <div className="space-y-2">
-                <span className="block font-mono text-xs text-text-muted">
+                <span className="block font-mono text-xs text-ink-muted">
                   {copy.pickupBranchLabel}
                 </span>
                 <div className="grid gap-2 sm:grid-cols-3">
@@ -373,14 +373,14 @@ export function MenoOrderFlowDemo({ locale, copy }: MenoOrderFlowDemoProps) {
                         className={cn(
                           "space-y-1 rounded-xl border p-3 text-start transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
                           selected
-                            ? "border-accent/50 bg-accent/10"
-                            : "border-white/[0.08] bg-canvas hover:border-white/20"
+                            ? "border-accent bg-accent/10"
+                            : "border-hairline bg-canvas hover:border-ink/30"
                         )}
                       >
-                        <p className="text-xs font-medium text-text-primary">
+                        <p className="text-xs font-medium text-ink">
                           {branch.name[locale]}
                         </p>
-                        <p className="text-[11px] text-text-muted">
+                        <p className="text-[11px] text-ink-muted">
                           {branch.area[locale]}
                         </p>
                         <p className="font-mono text-[11px] text-accent">
@@ -393,7 +393,7 @@ export function MenoOrderFlowDemo({ locale, copy }: MenoOrderFlowDemoProps) {
               </div>
 
               <div className="space-y-2">
-                <span className="block font-mono text-xs text-text-muted">
+                <span className="block font-mono text-xs text-ink-muted">
                   {copy.pickupTimeLabel}
                 </span>
                 <div className="flex flex-wrap gap-2">
@@ -413,8 +413,8 @@ export function MenoOrderFlowDemo({ locale, copy }: MenoOrderFlowDemoProps) {
                         className={cn(
                           "rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
                           selected
-                            ? "border-accent/50 bg-accent/15 text-accent"
-                            : "border-white/[0.08] bg-canvas text-text-muted hover:text-text-primary"
+                            ? "border-accent bg-accent/10 text-accent"
+                            : "border-hairline bg-canvas text-ink-muted hover:text-ink"
                         )}
                       >
                         {slot.label[locale]}
@@ -429,17 +429,17 @@ export function MenoOrderFlowDemo({ locale, copy }: MenoOrderFlowDemoProps) {
 
         {/* Live State Inspector & WhatsApp Payload Column */}
         <div className="flex flex-col gap-6 lg:col-span-5">
-          <div className="space-y-4 rounded-2xl border border-white/[0.08] bg-surface p-5 text-start sm:p-6">
-            <div className="flex items-center justify-between gap-3">
-              <h3 className="font-mono text-xs uppercase tracking-wider text-text-muted">
+          <div className="space-y-4 rounded-2xl border border-hairline bg-stone/70 p-5 text-start sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h4 className="font-mono text-xs uppercase tracking-wider text-ink-muted">
                 {copy.stateInspectorTitle}
-              </h3>
+              </h4>
               <span
                 className={cn(
                   "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px]",
                   calculation.isValid
-                    ? "border-availability/30 bg-availability/10 text-availability"
-                    : "border-amber-500/30 bg-amber-500/10 text-amber-300"
+                    ? "border-emerald-600/30 bg-emerald-500/10 text-emerald-700"
+                    : "border-amber-600/30 bg-amber-500/10 text-amber-800"
                 )}
               >
                 {calculation.isValid ? (
@@ -456,11 +456,11 @@ export function MenoOrderFlowDemo({ locale, copy }: MenoOrderFlowDemoProps) {
             </div>
 
             {calculation.errors.length > 0 ? (
-              <ul className="space-y-1.5 rounded-xl border border-amber-500/25 bg-amber-500/5 p-3 text-xs text-amber-200">
+              <ul className="space-y-1.5 rounded-xl border border-amber-600/25 bg-amber-500/10 p-3 text-xs text-amber-900">
                 {calculation.errors.map((code) => (
                   <li key={code} className="flex items-start gap-2">
                     <AlertCircle
-                      className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400"
+                      className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-700"
                       aria-hidden="true"
                     />
                     <span>{copy.errors[code]}</span>
@@ -469,23 +469,23 @@ export function MenoOrderFlowDemo({ locale, copy }: MenoOrderFlowDemoProps) {
               </ul>
             ) : null}
 
-            <dl className="space-y-2.5 border-t border-white/[0.08] pt-4 text-sm">
+            <dl className="space-y-2.5 border-t border-hairline pt-4 text-sm">
               <div className="flex items-center justify-between gap-2">
-                <dt className="text-text-muted">{copy.subtotalLabel}</dt>
-                <dd className="font-mono text-text-primary">
+                <dt className="text-ink-muted">{copy.subtotalLabel}</dt>
+                <dd className="font-mono text-ink">
                   {formatCurrencyAed(calculation.subtotalAed, locale)}
                 </dd>
               </div>
               <div className="flex items-center justify-between gap-2">
-                <dt className="text-text-muted">{copy.deliveryFeeLabel}</dt>
-                <dd className="font-mono text-text-primary">
+                <dt className="text-ink-muted">{copy.deliveryFeeLabel}</dt>
+                <dd className="font-mono text-ink">
                   {calculation.mode === "pickup"
                     ? copy.freeLabel
                     : formatCurrencyAed(calculation.deliveryFeeAed, locale)}
                 </dd>
               </div>
-              <div className="flex items-center justify-between gap-2 border-t border-white/[0.08] pt-2.5 text-base font-semibold">
-                <dt className="text-text-primary">{copy.totalLabel}</dt>
+              <div className="flex items-center justify-between gap-2 border-t border-hairline pt-2.5 text-base font-semibold">
+                <dt className="text-ink">{copy.totalLabel}</dt>
                 <dd className="font-mono text-accent">
                   {formatCurrencyAed(calculation.totalAed, locale)}
                 </dd>
@@ -493,9 +493,9 @@ export function MenoOrderFlowDemo({ locale, copy }: MenoOrderFlowDemoProps) {
             </dl>
           </div>
 
-          <div className="flex flex-1 flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] bg-surface text-start">
-            <div className="flex items-center justify-between gap-3 border-b border-white/[0.08] px-5 py-3.5">
-              <span className="inline-flex items-center gap-2 font-mono text-xs text-text-primary">
+          <div className="flex flex-1 flex-col justify-between overflow-hidden rounded-2xl border border-finale-hairline bg-finale text-start text-finale-ink">
+            <div className="flex items-center justify-between gap-3 border-b border-finale-hairline bg-finale-surface px-5 py-3.5">
+              <span className="inline-flex items-center gap-2 font-mono text-xs text-finale-ink">
                 <MessageSquareText
                   className="h-4 w-4 text-availability"
                   aria-hidden="true"
@@ -506,7 +506,7 @@ export function MenoOrderFlowDemo({ locale, copy }: MenoOrderFlowDemoProps) {
               <button
                 type="button"
                 onClick={handleCopyPayload}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-canvas px-2.5 py-1 font-mono text-[11px] text-text-muted transition-colors hover:border-accent/50 hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-finale-hairline bg-finale px-2.5 py-1 font-mono text-[11px] text-finale-muted transition-colors hover:border-accent hover:text-finale-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 {copied ? (
                   <Check
@@ -522,7 +522,7 @@ export function MenoOrderFlowDemo({ locale, copy }: MenoOrderFlowDemoProps) {
               </button>
             </div>
 
-            <pre className="flex-1 overflow-x-auto bg-canvas/70 p-5 text-start font-mono text-xs leading-relaxed text-text-primary whitespace-pre-wrap">
+            <pre className="flex-1 overflow-x-auto bg-finale p-5 text-start font-mono text-xs leading-relaxed text-finale-ink whitespace-pre-wrap">
               {whatsappPayload}
             </pre>
           </div>

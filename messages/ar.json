@@ -1,0 +1,132 @@
+{
+  "metadata": {
+    "title": "نور زيتونة — مهندس واجهات أمامية أول",
+    "description": "مهندس واجهات أمامية أول في الشارقة، الإمارات، متخصص في بناء تطبيقات SaaS ومتاجر إلكترونية ثنائية اللغة باستخدام Next.js App Router وTypeScript وأنظمة RTL."
+  },
+  "brand": {
+    "initials": "NZ",
+    "name": "نور زيتونة",
+    "role": "مهندس واجهات أمامية أول"
+  },
+  "nav": {
+    "ariaLabel": "التنقل الرئيسي",
+    "work": "الأعمال",
+    "about": "نبذة",
+    "experience": "الخبرات",
+    "contact": "تواصل",
+    "menuOpenAriaLabel": "فتح قائمة التنقل",
+    "menuCloseAriaLabel": "إغلاق قائمة التنقل"
+  },
+  "localeSwitcher": {
+    "ariaLabel": "مبدل اللغة",
+    "enLabel": "EN",
+    "arLabel": "عربي",
+    "switchToEnAria": "التبديل إلى اللغة الإنجليزية",
+    "switchToArAria": "التبديل إلى اللغة العربية"
+  },
+  "hero": {
+    "eyebrow": "مهندس واجهات أمامية أول",
+    "headlineLines": ["بناء منتجات ويب", "سريعة وثنائية اللغة."],
+    "subcopy": "أنا نور زيتونة — خبرة تتجاوز 6 سنوات في هندسة منصات Next.js وTypeScript وتجارب العربية RTL الإنتاجية لفرق SaaS والتجارة الإلكترونية.",
+    "primaryCta": "الأعمال المختارة",
+    "secondaryCta": "تواصل معي",
+    "portraitAlt": "صورة شخصية لنور زيتونة، مهندس واجهات أمامية أول",
+    "portraitCaption": "الشارقة، الإمارات · +6 سنوات خبرة"
+  },
+  "about": {
+    "eyebrow": "نبذة عني",
+    "title": "دقة هندسية وتجربة ثنائية اللغة متكاملة",
+    "statement": "أبني تطبيقات SaaS ومتاجر إلكترونية سريعة وثنائية اللغة—وأحوّل المعمارية متعددة المستأجرين وأنظمة العربية RTL إلى منتجات رقمية متقنة.",
+    "summary": "مقيم في الشارقة، الإمارات، أحمل درجة البكالوريوس في هندسة الحاسوب ولدي خبرة تتجاوز 6 سنوات في بناء مواقع وتطبيقات الإنتاج عبر الوكالات الإماراتية ومنصات SaaS والتجارة الإلكترونية والإعلام العربي المؤسسي. أتخصص في تحويل منطق المنتجات المعقدة—مثل العرض متعدد المستأجرين، ومسارات الدفع للتوصيل والاستلام، وأنظمة التصميم ثنائية اللغة—إلى واجهات سريعة وقابلة للتطوير.",
+    "magneticCta": "الأعمال المختارة",
+    "cvCta": "تحميل السيرة الذاتية",
+    "cvNotice": "سيتم إرفاق ملف السيرة الذاتية PDF قبل الإطلاق — يمكنك طلب نسخة مباشرة عبر nourzetona1994@gmail.com.",
+    "cvNoticeCloseLabel": "إغلاق التنبيه",
+    "stats": {
+      "yearsValue": "+6 سنوات",
+      "yearsLabel": "تطوير إنتاجي",
+      "rtlValue": "EN / عربي",
+      "rtlLabel": "أنظمة RTL أصلية",
+      "archValue": "Next.js · TS",
+      "archLabel": "المعمارية الأساسية"
+    },
+    "educationLabel": "التعليم",
+    "educationValue": "بكالوريوس في هندسة الحاسوب — جامعة دمشق (2012 – 2017)",
+    "locationLabel": "المقر",
+    "locationValue": "الشارقة، الإمارات العربية المتحدة"
+  },
+  "guestbook": {
+    "eyebrow": "تفاعل الزوار",
+    "title": "سجل الزوار وعداد المشاهدات الحي",
+    "description": "متصل بقاعدة Cloud Firestore عبر مسارات Next.js الخادمية مع التحقق عبر Zod وتحديد معدل الطلبات والمراجعة قبل النشر.",
+    "viewsLabel": "مشاهدات الملف",
+    "viewsLoadingLabel": "جاري المزامنة...",
+    "liveBadge": "مباشر · Cloud Firestore",
+    "demoBadge": "وضع العرض (محلي)",
+    "demoNotice": "متغيرات Firebase Admin غير مضبوطة محلياً بعد. يعمل العداد والنموذج بأمان في وضع العرض التجريبي.",
+    "entriesTitle": "المشاركات المعتمدة",
+    "emptyMessage": "لا توجد مشاركات معتمدة بعد. اترك ملاحظتك وستظهر بعد المراجعة.",
+    "loadingMessage": "جاري تحميل المشاركات المعتمدة...",
+    "formTitle": "أضف ملاحظة في سجل الزوار",
+    "nameLabel": "الاسم",
+    "namePlaceholder": "مثال: سارة الهاشمي",
+    "roleLabel": "المسمى الوظيفي / الشركة",
+    "rolePlaceholder": "مثال: مديرة هندسة البرمجيات · دبي",
+    "messageLabel": "الملاحظة",
+    "messagePlaceholder": "شارك انطباعك أو ألقِ التحية...",
+    "submitLabel": "إرسال المشاركة",
+    "submittingLabel": "جاري الإرسال...",
+    "successMessage": "شكراً لك! تم التحقق من مشاركتك وإرسالها للمراجعة قبل النشر.",
+    "rateLimitError": "تم تجاوز الحد المسموح من الطلبات مؤقتاً. يرجى المحاولة بعد قليل.",
+    "genericError": "تعذر إرسال المشاركة. يرجى التحقق من الحقول المطلوبة."
+  },
+  "contact": {
+    "eyebrow": "التواصل",
+    "title": "لنعمل معاً على مشروعك القادم",
+    "availabilityBadge": "الإمارات (حضوري / هجين) وعن بُعد عالمياً",
+    "subtext": "مقيم في الشارقة، الإمارات — متاح لفرص دوام كامل حضوري أو هجين داخل الإمارات، أو العمل عن بُعد عالمياً.",
+    "emailLabel": "البريد الإلكتروني",
+    "copyEmailLabel": "نسخ البريد الإلكتروني",
+    "copiedLabel": "تم النسخ إلى الحافظة",
+    "linkedinLabel": "LinkedIn",
+    "githubLabel": "GitHub",
+    "form": {
+      "title": "أرسل رسالة مباشرة",
+      "nameLabel": "الاسم",
+      "namePlaceholder": "اسمك الكريم",
+      "emailLabel": "البريد الإلكتروني للعمل",
+      "emailPlaceholder": "you@company.com",
+      "messageLabel": "الرسالة",
+      "messagePlaceholder": "تفاصيل الفرصة الوظيفية أو المشروع...",
+      "submitLabel": "إرسال الرسالة",
+      "submittingLabel": "جاري الإرسال...",
+      "successLiveMessage": "تم استلام رسالتك وحفظها بأمان. سأرد عليك عبر البريد الإلكتروني قريباً.",
+      "successDemoMessage": "تم التحقق بنجاح في وضع العرض المحلي (أضف متغيرات Firebase Admin للحفظ في Firestore).",
+      "rateLimitError": "تم الوصول إلى حد الإرسال المؤقت. يرجى الانتظار قليلاً قبل إعادة المحاولة.",
+      "genericError": "يرجى التأكد من صحة جميع الحقول وإعادة المحاولة."
+    }
+  },
+  "finale": {
+    "marqueeText": "NEXT.JS · TYPESCRIPT · GSAP · FRAMER MOTION · العربية RTL · معمارية SAAS",
+    "headingLine1": "لنعمل",
+    "headingLine2": "معاً",
+    "magneticCta": "تواصل معي",
+    "openContactLabel": "أرسل رسالة",
+    "openGuestbookLabel": "سجل الزوار",
+    "localTimeLabel": "التوقيت المحلي",
+    "localTimeZoneLabel": "الإمارات · GST",
+    "versionLabel": "الإصدار",
+    "versionValue": "2026 © Edition",
+    "socialsLabel": "الروابط",
+    "drawerCloseAriaLabel": "إغلاق نافذة التواصل وسجل الزوار",
+    "drawerTitle": "التواصل وسجل الزوار",
+    "contactTabLabel": "رسالة مباشرة",
+    "guestbookTabLabel": "سجل الزوار"
+  },
+  "footer": {
+    "copyright": "نور زيتونة · مهندس واجهات أمامية أول",
+    "stackNote": "Next.js App Router · TypeScript · Tailwind CSS · GSAP · Lenis",
+    "viewsLabel": "المشاهدات",
+    "quickLinksLabel": "روابط سريعة"
+  }
+}

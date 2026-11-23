@@ -15,7 +15,7 @@ const STACK_TAGS = [
   "TypeScript",
   "Arabic / RTL",
   "Framer Motion",
-  "Three.js",
+  "GSAP & Lenis",
 ];
 
 export default function OpenGraphImage() {
@@ -29,11 +29,11 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "56px",
-          backgroundColor: "#09090B",
-          color: "#FAFAFA",
+          backgroundColor: "#EAEAE6",
+          color: "#0E0E10",
           fontFamily: "system-ui, -apple-system, sans-serif",
           backgroundImage:
-            "radial-gradient(circle at 85% 18%, rgba(59, 130, 246, 0.22), transparent 48%)",
+            "radial-gradient(circle at 85% 18%, rgba(37, 99, 235, 0.14), transparent 48%)",
         }}
       >
         <div
@@ -55,15 +55,14 @@ export default function OpenGraphImage() {
               style={{
                 width: "44px",
                 height: "44px",
-                borderRadius: "10px",
-                backgroundColor: "#111114",
-                border: "1px solid rgba(255, 255, 255, 0.14)",
+                borderRadius: "9999px",
+                backgroundColor: "#0E0E10",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontSize: "18px",
+                fontSize: "17px",
                 fontWeight: 700,
-                color: "#3B82F6",
+                color: "#FAFAFA",
               }}
             >
               NZ
@@ -72,7 +71,7 @@ export default function OpenGraphImage() {
               style={{
                 fontSize: "20px",
                 fontWeight: 600,
-                color: "#FAFAFA",
+                color: "#0E0E10",
               }}
             >
               Nour Zetona
@@ -86,10 +85,10 @@ export default function OpenGraphImage() {
               gap: "10px",
               padding: "8px 16px",
               borderRadius: "9999px",
-              backgroundColor: "#111114",
-              border: "1px solid rgba(255, 255, 255, 0.12)",
+              backgroundColor: "#F5F5F2",
+              border: "1px solid rgba(14, 14, 16, 0.12)",
               fontSize: "15px",
-              color: "#A1A1AA",
+              color: "#52525B",
             }}
           >
             <div
@@ -117,7 +116,7 @@ export default function OpenGraphImage() {
               fontSize: "18px",
               letterSpacing: "0.14em",
               textTransform: "uppercase",
-              color: "#3B82F6",
+              color: "#2563EB",
               fontWeight: 600,
             }}
           >
@@ -131,7 +130,7 @@ export default function OpenGraphImage() {
               fontWeight: 700,
               lineHeight: 1.12,
               letterSpacing: "-0.02em",
-              color: "#FAFAFA",
+              color: "#0E0E10",
             }}
           >
             Engineering fast, bilingual SaaS & e-commerce interfaces.
@@ -142,7 +141,7 @@ export default function OpenGraphImage() {
               display: "flex",
               fontSize: "22px",
               lineHeight: 1.45,
-              color: "#A1A1AA",
+              color: "#52525B",
             }}
           >
             6+ years building Next.js App Router applications, multi-tenant
@@ -156,7 +155,7 @@ export default function OpenGraphImage() {
             alignItems: "center",
             justifyContent: "space-between",
             paddingTop: "24px",
-            borderTop: "1px solid rgba(255, 255, 255, 0.08)",
+            borderTop: "1px solid rgba(14, 14, 16, 0.12)",
           }}
         >
           <div style={{ display: "flex", gap: "10px" }}>
@@ -165,11 +164,11 @@ export default function OpenGraphImage() {
                 key={tag}
                 style={{
                   padding: "8px 14px",
-                  borderRadius: "8px",
-                  backgroundColor: "#111114",
-                  border: "1px solid rgba(255, 255, 255, 0.08)",
+                  borderRadius: "9999px",
+                  backgroundColor: "#F5F5F2",
+                  border: "1px solid rgba(14, 14, 16, 0.12)",
                   fontSize: "15px",
-                  color: "#A1A1AA",
+                  color: "#0E0E10",
                 }}
               >
                 {tag}
@@ -177,7 +176,7 @@ export default function OpenGraphImage() {
             ))}
           </div>
 
-          <span style={{ fontSize: "16px", color: "#3B82F6" }}>
+          <span style={{ fontSize: "16px", color: "#2563EB", fontWeight: 600 }}>
             EN / العربية RTL
           </span>
         </div>

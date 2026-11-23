@@ -34,6 +34,9 @@ export interface ExperienceContent {
   title: string;
   description: string;
   currentBadge: string;
+  educationTypeBadge: string;
+  expandRoleAriaLabel: string;
+  collapseRoleAriaLabel: string;
   skillsEyebrow: string;
   skillsTitle: string;
   education: EducationInfo;
@@ -49,6 +52,9 @@ const EXPERIENCE_CONTENT: Record<Locale, ExperienceContent> = {
     description:
       "Delivering multi-tenant Next.js SaaS platforms, high-SKU e-commerce storefronts, and enterprise Arabic/RTL digital publishing across the UAE and MENA.",
     currentBadge: "Current",
+    educationTypeBadge: "Degree",
+    expandRoleAriaLabel: "Expand details",
+    collapseRoleAriaLabel: "Collapse details",
     skillsEyebrow: "Technical Capabilities",
     skillsTitle: "Core Engineering Stack",
     education: {
@@ -157,10 +163,10 @@ const EXPERIENCE_CONTENT: Record<Locale, ExperienceContent> = {
         title: "UI & Motion",
         skills: [
           "Tailwind CSS (Logical UI)",
+          "GSAP + ScrollTrigger & Lenis",
           "Framer Motion (motion/react)",
-          "Three.js & R3F",
           "Design Systems",
-          "cmdk Command Palettes",
+          "Interactive Drawers & Modals",
           "Accessible Responsive UI",
         ],
       },
@@ -185,6 +191,9 @@ const EXPERIENCE_CONTENT: Record<Locale, ExperienceContent> = {
     description:
       "بناء منصات SaaS متعددة المستأجرين بـ Next.js، ومتاجر إلكترونية واسعة الكتالوج، ومنصات إعلام عربي مؤسسية في الإمارات والشرق الأوسط.",
     currentBadge: "حالياً",
+    educationTypeBadge: "شهادة جامعية",
+    expandRoleAriaLabel: "عرض التفاصيل",
+    collapseRoleAriaLabel: "إخفاء التفاصيل",
     skillsEyebrow: "القدرات التقنية",
     skillsTitle: "منظومة التقنيات الأساسية",
     education: {
@@ -293,10 +302,10 @@ const EXPERIENCE_CONTENT: Record<Locale, ExperienceContent> = {
         title: "تصميم الواجهات والحركة",
         skills: [
           "Tailwind CSS (خصائص منطقية)",
+          "GSAP وScrollTrigger وLenis",
           "Framer Motion (motion/react)",
-          "Three.js وR3F",
           "أنظمة التصميم (Design Systems)",
-          "لوحات الأوامر (cmdk)",
+          "النوافذ والقوائم التفاعلية",
           "واجهات متجاوبة وسهلة الوصول",
         ],
       },

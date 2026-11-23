@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
-import Link from "next/link";
-import { Menu, Search, X } from "lucide-react";
-import { useCommandPalette } from "@/components/command/CommandPaletteContext";
+import { useEffect, useState, type MouseEvent } from "react";
+import { useTranslations } from "next-intl";
+import { Menu, X } from "lucide-react";
 import { LocaleSwitcher } from "@/components/layout/LocaleSwitcher";
-import { getSiteContent } from "@/content/site";
+import { useSmoothScroll } from "@/components/motion/SmoothScrollProvider";
+import { SITE_CONFIG } from "@/content/site";
+import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import type { Locale } from "@/lib/i18n";
 
@@ -15,58 +16,104 @@ interface NavbarProps {
 
 export function Navbar({ locale }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { toggle } = useCommandPalette();
-  const content = getSiteContent(locale);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isOverDark, setIsOverDark] = useState(false);
+
+  const pathname = usePathname() ?? "/";
+  const { scrollTo } = useSmoothScroll();
+  const tBrand = useTranslations("brand");
+  const tNav = useTranslations("nav");
+
+  useEffect(() => {
+    const checkScroll = () => {
+      setIsScrolled(window.scrollY > 40);
+      const contactEl = document.getElementById(SITE_CONFIG.sectionIds.contact);
+      if (contactEl) {
+        const rect = contactEl.getBoundingClientRect();
+        setIsOverDark(rect.top <= 72 && rect.bottom > 72);
+      } else {
+        setIsOverDark(false);
+      }
+    };
+
+    const rafId = window.requestAnimationFrame(checkScroll);
+    window.addEventListener("scroll", checkScroll, { passive: true });
+    window.addEventListener("resize", checkScroll, { passive: true });
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", checkScroll);
+      window.removeEventListener("resize", checkScroll);
+    };
+  }, []);
+
+  function handleAnchorClick(
+    event: MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) {
+    const isLocaleHome = pathname === "/" || pathname === `/${locale}`;
+    if (!isLocaleHome || !href.startsWith("#")) {
+      setMobileMenuOpen(false);
+      return;
+    }
+
+    const target = document.getElementById(href.slice(1));
+    if (target) {
+      event.preventDefault();
+      setMobileMenuOpen(false);
+      scrollTo(target);
+      window.history.replaceState(null, "", href);
+    }
+  }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-canvas/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+    <header
+      className={cn(
+        "fixed inset-x-0 top-0 z-40 border-b transition-colors duration-300",
+        isOverDark
+          ? "border-finale-hairline bg-finale/85 text-finale-ink backdrop-blur-md"
+          : isScrolled
+            ? "border-hairline bg-canvas/85 text-ink backdrop-blur-md"
+            : "border-transparent bg-transparent text-ink"
+      )}
+    >
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-6 sm:px-10 lg:px-12">
         <Link
-          href={`/${locale}`}
-          className="group flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-lg"
+          href="/"
+          className={cn(
+            "rounded text-sm font-medium tracking-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
+            isOverDark ? "text-finale-ink" : "text-ink"
+          )}
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/[0.08] bg-surface font-mono text-xs font-semibold text-text-primary transition-colors group-hover:border-accent/50 group-hover:text-accent">
-            {content.brand.initials}
-          </span>
-          <span className="flex items-center gap-2 text-start">
-            <span className="text-sm font-semibold tracking-tight text-text-primary">
-              {content.brand.name}
-            </span>
-            <span
-              className="inline-block h-2 w-2 rounded-full bg-availability"
-              aria-label={content.brand.availabilityAriaLabel}
-              title={content.brand.availabilityAriaLabel}
-            />
-          </span>
+          {tBrand("name")}
         </Link>
 
         <nav
-          aria-label={content.command.groups.navigation}
-          className="hidden items-center gap-6 md:flex"
+          aria-label={tNav("ariaLabel")}
+          className="hidden items-center gap-8 md:flex"
         >
-          {content.nav.links.map((item) => (
+          {SITE_CONFIG.navItems.map((item) => (
             <Link
               key={item.id}
-              href={`/${locale}${item.href}`}
-              className="text-sm text-text-muted transition-colors hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
+              href={`/${item.href}`}
+              onClick={(event) => handleAnchorClick(event, item.href)}
+              className={cn(
+                "rounded text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
+                isOverDark
+                  ? "text-finale-muted hover:text-finale-ink"
+                  : "text-ink-muted hover:text-ink"
+              )}
             >
-              {item.label}
+              {tNav(item.labelKey)}
             </Link>
           ))}
         </nav>
 
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={toggle}
-            aria-label={content.nav.commandTriggerAriaLabel}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-surface px-2.5 py-1.5 font-mono text-xs text-text-muted transition-colors hover:border-accent/50 hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-          >
-            <Search className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{content.nav.commandTriggerLabel}</span>
-          </button>
-
-          <LocaleSwitcher locale={locale} />
+          <LocaleSwitcher
+            locale={locale}
+            tone={isOverDark ? "dark" : "light"}
+          />
 
           <button
             type="button"
@@ -74,10 +121,15 @@ export function Navbar({ locale }: NavbarProps) {
             aria-expanded={mobileMenuOpen}
             aria-label={
               mobileMenuOpen
-                ? content.nav.menuCloseAriaLabel
-                : content.nav.menuOpenAriaLabel
+                ? tNav("menuCloseAriaLabel")
+                : tNav("menuOpenAriaLabel")
             }
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/[0.08] bg-surface text-text-muted transition-colors hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent md:hidden"
+            className={cn(
+              "inline-flex h-8 w-8 items-center justify-center rounded-full border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent md:hidden",
+              isOverDark
+                ? "border-finale-hairline bg-finale-surface text-finale-ink"
+                : "border-hairline bg-canvas/80 text-ink"
+            )}
           >
             {mobileMenuOpen ? (
               <X className="h-4 w-4" aria-hidden="true" />
@@ -90,22 +142,30 @@ export function Navbar({ locale }: NavbarProps) {
 
       <div
         className={cn(
-          "border-t border-white/[0.08] bg-surface/95 md:hidden",
+          "border-t md:hidden",
+          isOverDark
+            ? "border-finale-hairline bg-finale/95 text-finale-ink"
+            : "border-hairline bg-canvas/95 text-ink",
           mobileMenuOpen ? "block" : "hidden"
         )}
       >
         <nav
-          aria-label={content.command.groups.navigation}
-          className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-3"
+          aria-label={tNav("ariaLabel")}
+          className="mx-auto flex max-w-7xl flex-col gap-1 px-6 py-4"
         >
-          {content.nav.links.map((item) => (
+          {SITE_CONFIG.navItems.map((item) => (
             <Link
               key={item.id}
-              href={`/${locale}${item.href}`}
-              onClick={() => setMobileMenuOpen(false)}
-              className="rounded-lg px-3 py-2 text-start text-sm text-text-muted transition-colors hover:bg-white/[0.04] hover:text-text-primary"
+              href={`/${item.href}`}
+              onClick={(event) => handleAnchorClick(event, item.href)}
+              className={cn(
+                "rounded-xl px-3 py-2.5 text-start text-sm transition-colors",
+                isOverDark
+                  ? "text-finale-muted hover:bg-white/5 hover:text-finale-ink"
+                  : "text-ink-muted hover:bg-stone hover:text-ink"
+              )}
             >
-              {item.label}
+              {tNav(item.labelKey)}
             </Link>
           ))}
         </nav>

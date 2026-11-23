@@ -1,8 +1,10 @@
-export const LOCALES = ["en", "ar"] as const;
+import { routing, type AppLocale } from "@/i18n/routing";
 
-export type Locale = (typeof LOCALES)[number];
+export const LOCALES = routing.locales;
 
-export const DEFAULT_LOCALE: Locale = "en";
+export type Locale = AppLocale;
+
+export const DEFAULT_LOCALE: Locale = routing.defaultLocale;
 
 export function isValidLocale(value: string): value is Locale {
   return LOCALES.some((locale) => locale === value);

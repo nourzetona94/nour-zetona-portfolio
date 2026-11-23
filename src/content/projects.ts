@@ -1,7 +1,7 @@
 import type { Locale } from "@/lib/i18n";
 import type { ValidationErrorCode } from "@/lib/order-flow";
 
-export const PROJECTS_SECTION_ID = "projects";
+export const PROJECTS_SECTION_ID = "work";
 
 export const PROJECT_SLUGS = [
   "meno-renderer",
@@ -33,6 +33,10 @@ export interface CaseStudy {
   slug: ProjectSlug;
   featured?: boolean;
   hasOrderFlowDemo?: boolean;
+  displayTitle: string;
+  category: string;
+  year: string;
+  previewMetrics: string[];
   eyebrow: string;
   title: string;
   subtitle: string;
@@ -78,6 +82,9 @@ export interface ProjectsUiCopy {
     eyebrow: string;
     title: string;
     description: string;
+    countLabel: string;
+    scrollHint: string;
+    hoverViewLabel: string;
     featuredBadge: string;
     interactiveBadge: string;
     readCaseStudyCta: string;
@@ -87,6 +94,7 @@ export interface ProjectsUiCopy {
   };
   detail: {
     backToProjects: string;
+    closeDrawerAriaLabel: string;
     roleLabel: string;
     periodLabel: string;
     locationLabel: string;
@@ -138,6 +146,10 @@ const PROJECTS_BY_LOCALE: Record<Locale, CaseStudy[]> = {
       slug: "meno-renderer",
       featured: true,
       hasOrderFlowDemo: true,
+      displayTitle: "Meno",
+      category: "Multi-Tenant SaaS",
+      year: "2024 – Present",
+      previewMetrics: ["ISR + REST", "Delivery / Pickup", "EN · AR RTL"],
       eyebrow: "Featured Case Study · Multi-Tenant SaaS",
       title: "Meno — Multi-Tenant Menu Renderer & Main Site",
       subtitle:
@@ -262,6 +274,10 @@ const PROJECTS_BY_LOCALE: Record<Locale, CaseStudy[]> = {
     },
     {
       slug: "qrhub-platform",
+      displayTitle: "QRHUB",
+      category: "Dynamic QR SaaS",
+      year: "2024 – Present",
+      previewMetrics: ["10+ QR Products", "5 Verticals", "SEO Schema"],
       eyebrow: "Case Study · SaaS Web Platform",
       title: "QRHUB — All-in-One Dynamic QR SaaS Website",
       subtitle:
@@ -371,6 +387,10 @@ export function resolveProductMetadata(
     },
     {
       slug: "head2toes-ecommerce",
+      displayTitle: "Head2toes.ae",
+      category: "UAE E-Commerce",
+      year: "2020 – Present",
+      previewMetrics: ["4,000+ SKUs", "UAE Live Store", "Checkout UX"],
       eyebrow: "Case Study · Live UAE E-Commerce",
       title: "Head2toes.ae — UAE Beauty & Cosmetics Storefront",
       subtitle:
@@ -478,6 +498,10 @@ export function getPurchasableByBrand(skus: readonly CatalogSku[], brand: string
     },
     {
       slug: "majarra-arabic-media",
+      displayTitle: "Majarra",
+      category: "Enterprise Arabic Media",
+      year: "2022 – 2024",
+      previewMetrics: ["HBR & MIT Tech", "RTL Typography", "High Traffic"],
       eyebrow: "Case Study · Enterprise Arabic Media",
       title: "Majarra (مجرة) — Enterprise Arabic / RTL Digital Network",
       subtitle:
@@ -584,6 +608,10 @@ export function getPurchasableByBrand(skus: readonly CatalogSku[], brand: string
       slug: "meno-renderer",
       featured: true,
       hasOrderFlowDemo: true,
+      displayTitle: "Meno",
+      category: "SaaS متعدد المستأجرين",
+      year: "2024 – الآن",
+      previewMetrics: ["ISR + REST", "توصيل / استلام", "EN · عربي RTL"],
       eyebrow: "دراسة حالة رئيسية · SaaS متعدد المستأجرين",
       title: "Meno — محرك القوائم متعدد المستأجرين والموقع الرئيسي",
       subtitle:
@@ -708,6 +736,10 @@ export function getPurchasableByBrand(skus: readonly CatalogSku[], brand: string
     },
     {
       slug: "qrhub-platform",
+      displayTitle: "QRHUB",
+      category: "منصة QR ديناميكية",
+      year: "2024 – الآن",
+      previewMetrics: ["+10 منتجات QR", "5 قطاعات", "بيانات SEO"],
       eyebrow: "دراسة حالة · منصة SaaS",
       title: "QRHUB — منصة SaaS الشاملة لرموز QR الديناميكية",
       subtitle:
@@ -817,6 +849,10 @@ export function resolveProductMetadata(
     },
     {
       slug: "head2toes-ecommerce",
+      displayTitle: "Head2toes.ae",
+      category: "تجارة إلكترونية إماراتية",
+      year: "2020 – الآن",
+      previewMetrics: ["+4,000 منتج", "متجر إماراتي حي", "تجربة الدفع"],
       eyebrow: "دراسة حالة · تجارة إلكترونية حية",
       title: "Head2toes.ae — متجر مستحضرات التجميل في الإمارات",
       subtitle:
@@ -924,6 +960,10 @@ export function getPurchasableByBrand(skus: readonly CatalogSku[], brand: string
     },
     {
       slug: "majarra-arabic-media",
+      displayTitle: "مجرة",
+      category: "إعلام عربي مؤسسي",
+      year: "2022 – 2024",
+      previewMetrics: ["هارفارد وMIT", "طباعة RTL", "زيارات عالية"],
       eyebrow: "دراسة حالة · إعلام عربي مؤسسي",
       title: "مجرة (Majarra) — شبكة الإعلام المعرفي العربي",
       subtitle:
@@ -1035,6 +1075,9 @@ const PROJECTS_UI_COPY: Record<Locale, ProjectsUiCopy> = {
       title: "Production Systems & Architecture",
       description:
         "Deep dives into bilingual Next.js platforms, multi-tenant storefronts, UAE e-commerce operations, and enterprise Arabic media.",
+      countLabel: "04",
+      scrollHint: "Scroll to explore",
+      hoverViewLabel: "View",
       featuredBadge: "Featured Engineering Showcase",
       interactiveBadge: "Interactive Demo Inside",
       readCaseStudyCta: "Inspect Case Study",
@@ -1048,6 +1091,7 @@ const PROJECTS_UI_COPY: Record<Locale, ProjectsUiCopy> = {
     },
     detail: {
       backToProjects: "Back to Case Studies",
+      closeDrawerAriaLabel: "Close project drawer",
       roleLabel: "Role",
       periodLabel: "Timeline",
       locationLabel: "Location",
@@ -1113,6 +1157,9 @@ const PROJECTS_UI_COPY: Record<Locale, ProjectsUiCopy> = {
       title: "أنظمة إنتاجية وهندسة واجهات",
       description:
         "نظرة متعمقة في منصات Next.js ثنائية اللغة، ومحركات العرض متعددة المستأجرين، والتجارة الإلكترونية، والإعلام العربي المؤسسي.",
+      countLabel: "04",
+      scrollHint: "مرر للاستكشاف",
+      hoverViewLabel: "عرض",
       featuredBadge: "مشروع هندسي مميز",
       interactiveBadge: "يتضمن محاكياً تفاعلياً",
       readCaseStudyCta: "استعرض دراسة الحالة",
@@ -1126,6 +1173,7 @@ const PROJECTS_UI_COPY: Record<Locale, ProjectsUiCopy> = {
     },
     detail: {
       backToProjects: "العودة إلى دراسات الحالة",
+      closeDrawerAriaLabel: "إغلاق نافذة المشروع",
       roleLabel: "الدور",
       periodLabel: "الفترة",
       locationLabel: "الموقع",

@@ -50,15 +50,15 @@ export function UnderTheHoodTabs({ project, ui, dir }: UnderTheHoodTabsProps) {
           <p className="font-mono text-xs uppercase tracking-widest text-accent">
             {ui.underTheHoodEyebrow}
           </p>
-          <h2 className="text-2xl font-semibold tracking-tight text-text-primary">
+          <h3 className="text-2xl font-semibold tracking-tight text-ink">
             {ui.underTheHoodTitle}
-          </h2>
+          </h3>
         </div>
 
         <div
           role="tablist"
           aria-label={ui.underTheHoodTitle}
-          className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-white/[0.08] bg-surface p-1"
+          className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-hairline bg-stone p-1"
         >
           {ui.tabs.map((tab, index) => {
             const isSelected = activeTab === tab.id;
@@ -76,15 +76,15 @@ export function UnderTheHoodTabs({ project, ui, dir }: UnderTheHoodTabsProps) {
                 className={cn(
                   "relative rounded-lg px-3.5 py-2 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:text-sm",
                   isSelected
-                    ? "text-text-primary"
-                    : "text-text-muted hover:text-text-primary"
+                    ? "text-finale-ink"
+                    : "text-ink-muted hover:text-ink"
                 )}
               >
                 {isSelected ? (
                   <motion.span
                     layoutId="under-the-hood-tab-pill"
                     transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 rounded-lg border border-accent/30 bg-accent/15"
+                    className="absolute inset-0 rounded-lg bg-ink"
                     aria-hidden="true"
                   />
                 ) : null}
@@ -95,7 +95,7 @@ export function UnderTheHoodTabs({ project, ui, dir }: UnderTheHoodTabsProps) {
         </div>
       </div>
 
-      <div className="rounded-2xl border border-white/[0.08] bg-surface p-6 text-start sm:p-8">
+      <div className="rounded-2xl border border-hairline bg-stone/60 p-5 text-start sm:p-7">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab}
@@ -110,34 +110,34 @@ export function UnderTheHoodTabs({ project, ui, dir }: UnderTheHoodTabsProps) {
             {activeTab === "overview" ? (
               <div className="space-y-6">
                 <div className="grid gap-4 md:grid-cols-2">
-                  <div className="space-y-2.5 rounded-xl border border-white/[0.08] bg-canvas p-5">
-                    <h3 className="font-mono text-xs uppercase tracking-wider text-accent">
+                  <div className="space-y-2.5 rounded-xl border border-hairline bg-canvas p-5">
+                    <h4 className="font-mono text-xs uppercase tracking-wider text-accent">
                       {project.overview.problemTitle}
-                    </h3>
-                    <p className="text-sm leading-relaxed text-text-muted">
+                    </h4>
+                    <p className="text-sm leading-relaxed text-ink-muted">
                       {project.overview.problem}
                     </p>
                   </div>
 
-                  <div className="space-y-2.5 rounded-xl border border-white/[0.08] bg-canvas p-5">
-                    <h3 className="font-mono text-xs uppercase tracking-wider text-accent">
+                  <div className="space-y-2.5 rounded-xl border border-hairline bg-canvas p-5">
+                    <h4 className="font-mono text-xs uppercase tracking-wider text-accent">
                       {project.overview.solutionTitle}
-                    </h3>
-                    <p className="text-sm leading-relaxed text-text-muted">
+                    </h4>
+                    <p className="text-sm leading-relaxed text-ink-muted">
                       {project.overview.solution}
                     </p>
                   </div>
                 </div>
 
-                <div className="space-y-3 rounded-xl border border-white/[0.08] bg-canvas p-5">
-                  <h3 className="font-mono text-xs uppercase tracking-wider text-text-primary">
+                <div className="space-y-3 rounded-xl border border-hairline bg-canvas p-5">
+                  <h4 className="font-mono text-xs uppercase tracking-wider text-ink">
                     {project.overview.scopeTitle}
-                  </h3>
+                  </h4>
                   <ul className="grid gap-2.5 sm:grid-cols-2">
                     {project.overview.scopePoints.map((point) => (
                       <li
                         key={point}
-                        className="flex items-start gap-2.5 text-sm text-text-muted"
+                        className="flex items-start gap-2.5 text-sm text-ink-muted"
                       >
                         <CheckCircle2
                           className="mt-0.5 h-4 w-4 shrink-0 text-availability"
@@ -153,7 +153,7 @@ export function UnderTheHoodTabs({ project, ui, dir }: UnderTheHoodTabsProps) {
 
             {activeTab === "architecture" ? (
               <div className="space-y-6">
-                <p className="max-w-3xl text-sm leading-relaxed text-text-muted sm:text-base">
+                <p className="max-w-3xl text-sm leading-relaxed text-ink-muted sm:text-base">
                   {project.architecture.intro}
                 </p>
 
@@ -161,24 +161,24 @@ export function UnderTheHoodTabs({ project, ui, dir }: UnderTheHoodTabsProps) {
                   {project.architecture.layers.map((layer) => (
                     <div
                       key={layer.step}
-                      className="space-y-2 rounded-xl border border-white/[0.08] bg-canvas p-5"
+                      className="space-y-2 rounded-xl border border-hairline bg-canvas p-5"
                     >
                       <div className="flex items-center gap-2.5">
-                        <span className="inline-flex h-6 w-6 items-center justify-center rounded-md border border-accent/30 bg-accent/15 font-mono text-xs font-semibold text-accent">
+                        <span className="inline-flex h-6 w-6 items-center justify-center rounded-md border border-accent/25 bg-accent/10 font-mono text-xs font-semibold text-accent">
                           {layer.step}
                         </span>
-                        <h3 className="text-sm font-semibold text-text-primary sm:text-base">
+                        <h4 className="text-sm font-semibold text-ink sm:text-base">
                           {layer.title}
-                        </h3>
+                        </h4>
                       </div>
-                      <p className="text-sm leading-relaxed text-text-muted">
+                      <p className="text-sm leading-relaxed text-ink-muted">
                         {layer.detail}
                       </p>
                     </div>
                   ))}
                 </div>
 
-                <div className="flex items-start gap-3 rounded-xl border border-white/[0.08] bg-canvas/70 p-4 text-xs leading-relaxed text-text-muted">
+                <div className="flex items-start gap-3 rounded-xl border border-hairline bg-canvas p-4 text-xs leading-relaxed text-ink-muted">
                   <ShieldAlert
                     className="mt-0.5 h-4 w-4 shrink-0 text-accent"
                     aria-hidden="true"
@@ -190,7 +190,7 @@ export function UnderTheHoodTabs({ project, ui, dir }: UnderTheHoodTabsProps) {
 
             {activeTab === "keyLogic" ? (
               <div className="space-y-6">
-                <p className="max-w-3xl text-sm leading-relaxed text-text-muted sm:text-base">
+                <p className="max-w-3xl text-sm leading-relaxed text-ink-muted sm:text-base">
                   {project.keyLogic.intro}
                 </p>
 
@@ -198,7 +198,7 @@ export function UnderTheHoodTabs({ project, ui, dir }: UnderTheHoodTabsProps) {
                   {project.keyLogic.principles.map((principle) => (
                     <li
                       key={principle}
-                      className="flex items-start gap-2.5 rounded-xl border border-white/[0.08] bg-canvas p-4 text-sm text-text-muted"
+                      className="flex items-start gap-2.5 rounded-xl border border-hairline bg-canvas p-4 text-sm text-ink-muted"
                     >
                       <Cpu
                         className="mt-0.5 h-4 w-4 shrink-0 text-accent"
@@ -209,14 +209,14 @@ export function UnderTheHoodTabs({ project, ui, dir }: UnderTheHoodTabsProps) {
                   ))}
                 </ul>
 
-                <div className="overflow-hidden rounded-xl border border-white/[0.08] bg-canvas">
-                  <div className="flex items-center gap-2 border-b border-white/[0.08] bg-surface/60 px-4 py-2.5 font-mono text-xs text-text-muted">
+                <div className="overflow-hidden rounded-xl border border-finale-hairline bg-finale text-finale-ink">
+                  <div className="flex items-center gap-2 border-b border-finale-hairline bg-finale-surface px-4 py-2.5 font-mono text-xs text-finale-muted">
                     <Code2 className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
                     <span>{project.keyLogic.codeTitle}</span>
                   </div>
                   <pre
                     dir="ltr"
-                    className="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-text-primary"
+                    className="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-finale-ink"
                   >
                     <code>{project.keyLogic.codeSnippet}</code>
                   </pre>
@@ -227,14 +227,14 @@ export function UnderTheHoodTabs({ project, ui, dir }: UnderTheHoodTabsProps) {
             {activeTab === "impactStack" ? (
               <div className="space-y-6">
                 <div className="space-y-3">
-                  <h3 className="font-mono text-xs uppercase tracking-wider text-accent">
+                  <h4 className="font-mono text-xs uppercase tracking-wider text-accent">
                     {project.impactStack.outcomesTitle}
-                  </h3>
+                  </h4>
                   <ul className="space-y-2.5">
                     {project.impactStack.outcomes.map((outcome) => (
                       <li
                         key={outcome}
-                        className="flex items-start gap-2.5 rounded-xl border border-white/[0.08] bg-canvas p-4 text-sm leading-relaxed text-text-muted"
+                        className="flex items-start gap-2.5 rounded-xl border border-hairline bg-canvas p-4 text-sm leading-relaxed text-ink-muted"
                       >
                         <CheckCircle2
                           className="mt-0.5 h-4 w-4 shrink-0 text-availability"
@@ -247,16 +247,16 @@ export function UnderTheHoodTabs({ project, ui, dir }: UnderTheHoodTabsProps) {
                 </div>
 
                 <div className="space-y-3">
-                  <h3 className="font-mono text-xs uppercase tracking-wider text-text-primary">
+                  <h4 className="font-mono text-xs uppercase tracking-wider text-ink">
                     {project.impactStack.stackTitle}
-                  </h3>
+                  </h4>
                   <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     {project.impactStack.stackGroups.map((group) => (
                       <div
                         key={group.category}
-                        className="space-y-3 rounded-xl border border-white/[0.08] bg-canvas p-4"
+                        className="space-y-3 rounded-xl border border-hairline bg-canvas p-4"
                       >
-                        <p className="inline-flex items-center gap-2 font-mono text-xs text-text-muted">
+                        <p className="inline-flex items-center gap-2 font-mono text-xs text-ink-muted">
                           <Layers
                             className="h-3.5 w-3.5 text-accent"
                             aria-hidden="true"
@@ -267,7 +267,7 @@ export function UnderTheHoodTabs({ project, ui, dir }: UnderTheHoodTabsProps) {
                           {group.items.map((item) => (
                             <span
                               key={item}
-                              className="rounded-md border border-white/[0.08] bg-surface px-2.5 py-1 font-mono text-[11px] text-text-primary"
+                              className="rounded-md border border-hairline bg-stone px-2.5 py-1 font-mono text-[11px] text-ink"
                             >
                               {item}
                             </span>

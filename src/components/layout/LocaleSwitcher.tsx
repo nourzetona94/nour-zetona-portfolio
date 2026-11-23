@@ -1,19 +1,24 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { getSiteContent } from "@/content/site";
+import { useTranslations } from "next-intl";
+import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
-import { switchLocalePath, type Locale } from "@/lib/i18n";
+import type { Locale } from "@/lib/i18n";
 
 interface LocaleSwitcherProps {
   locale: Locale;
+  tone?: "light" | "dark";
   className?: string;
 }
 
-export function LocaleSwitcher({ locale, className }: LocaleSwitcherProps) {
-  const pathname = usePathname() ?? `/${locale}`;
-  const content = getSiteContent(locale);
+export function LocaleSwitcher({
+  locale,
+  tone = "light",
+  className,
+}: LocaleSwitcherProps) {
+  const pathname = usePathname() || "/";
+  const t = useTranslations("localeSwitcher");
+  const isDark = tone === "dark";
 
   const items: Array<{
     target: Locale;
@@ -22,22 +27,25 @@ export function LocaleSwitcher({ locale, className }: LocaleSwitcherProps) {
   }> = [
     {
       target: "en",
-      label: content.localeSwitcher.enLabel,
-      ariaLabel: content.localeSwitcher.switchToEnAria,
+      label: t("enLabel"),
+      ariaLabel: t("switchToEnAria"),
     },
     {
       target: "ar",
-      label: content.localeSwitcher.arLabel,
-      ariaLabel: content.localeSwitcher.switchToArAria,
+      label: t("arLabel"),
+      ariaLabel: t("switchToArAria"),
     },
   ];
 
   return (
     <div
       role="group"
-      aria-label={content.localeSwitcher.ariaLabel}
+      aria-label={t("ariaLabel")}
       className={cn(
-        "inline-flex items-center rounded-lg border border-white/[0.08] bg-surface p-0.5",
+        "inline-flex items-center rounded-full border p-0.5 transition-colors",
+        isDark
+          ? "border-finale-hairline bg-finale-surface/90"
+          : "border-hairline bg-canvas/75",
         className
       )}
     >
@@ -46,15 +54,20 @@ export function LocaleSwitcher({ locale, className }: LocaleSwitcherProps) {
         return (
           <Link
             key={item.target}
-            href={switchLocalePath(pathname, item.target)}
+            href={pathname}
+            locale={item.target}
             aria-label={item.ariaLabel}
             aria-current={isActive ? "page" : undefined}
             className={cn(
-              "rounded-md px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
+              "rounded-full px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
               item.target === "en" ? "font-mono" : "font-sans",
               isActive
-                ? "border border-accent/30 bg-accent/15 text-accent"
-                : "border border-transparent text-text-muted hover:text-text-primary"
+                ? isDark
+                  ? "bg-finale-ink text-finale"
+                  : "bg-ink text-finale-ink"
+                : isDark
+                  ? "text-finale-muted hover:text-finale-ink"
+                  : "text-ink-muted hover:text-ink"
             )}
           >
             {item.label}

@@ -1,19 +1,22 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, IBM_Plex_Sans_Arabic } from "next/font/google";
+import { NextIntlClientProvider, hasLocale } from "next-intl";
+import {
+  getMessages,
+  getTranslations,
+  setRequestLocale,
+} from "next-intl/server";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
-import { CommandPalette } from "@/components/command/CommandPalette";
-import { CommandPaletteProvider } from "@/components/command/CommandPaletteContext";
-import { Footer } from "@/components/layout/Footer";
+import { ConnectDrawer } from "@/components/drawer/ConnectDrawer";
+import { PortfolioDrawerProvider } from "@/components/drawer/PortfolioDrawerContext";
+import { ProjectDrawer } from "@/components/drawer/ProjectDrawer";
 import { Navbar } from "@/components/layout/Navbar";
 import { MotionProvider } from "@/components/motion/MotionProvider";
-import { getSiteContent } from "@/content/site";
+import { SmoothScrollProvider } from "@/components/motion/SmoothScrollProvider";
+import { routing } from "@/i18n/routing";
 import { cn } from "@/lib/cn";
-import {
-  LOCALES,
-  getDirection,
-  isValidLocale,
-} from "@/lib/i18n";
+import { getDirection } from "@/lib/i18n";
 import { getSiteUrl } from "@/lib/site-url";
 import "../globals.css";
 
@@ -37,7 +40,7 @@ const ibmPlexArabic = IBM_Plex_Sans_Arabic({
 });
 
 export function generateStaticParams() {
-  return LOCALES.map((locale) => ({ locale }));
+  return routing.locales.map((locale) => ({ locale }));
 }
 
 export async function generateMetadata({
@@ -46,16 +49,20 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  if (!isValidLocale(locale)) {
+  if (!hasLocale(routing.locales, locale)) {
     return {};
   }
-  const content = getSiteContent(locale);
+
+  const tMeta = await getTranslations({ locale, namespace: "metadata" });
+  const tBrand = await getTranslations({ locale, namespace: "brand" });
   const siteUrl = getSiteUrl();
+  const title = tMeta("title");
+  const description = tMeta("description");
 
   return {
     metadataBase: new URL(siteUrl),
-    title: content.metadata.title,
-    description: content.metadata.description,
+    title,
+    description,
     alternates: {
       canonical: `/${locale}`,
       languages: {
@@ -64,17 +71,17 @@ export async function generateMetadata({
       },
     },
     openGraph: {
-      title: content.metadata.title,
-      description: content.metadata.description,
+      title,
+      description,
       url: `${siteUrl}/${locale}`,
-      siteName: content.brand.name,
+      siteName: tBrand("name"),
       locale: locale === "ar" ? "ar_AE" : "en_US",
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
-      title: content.metadata.title,
-      description: content.metadata.description,
+      title,
+      description,
     },
   };
 }
@@ -90,33 +97,37 @@ export default async function LocaleLayout({
 }: LocaleLayoutProps) {
   const { locale } = await params;
 
-  if (!isValidLocale(locale)) {
+  if (!hasLocale(routing.locales, locale)) {
     notFound();
   }
 
+  setRequestLocale(locale);
+  const messages = await getMessages({ locale });
   const direction = getDirection(locale);
 
   return (
     <html
       lang={locale}
       dir={direction}
-      data-scroll-behavior="smooth"
       className={cn(
         geistSans.variable,
         geistMono.variable,
-        ibmPlexArabic.variable,
-        "dark"
+        ibmPlexArabic.variable
       )}
     >
-      <body className="flex min-h-screen flex-col bg-canvas text-text-primary antialiased selection:bg-accent/30 selection:text-text-primary">
-        <MotionProvider>
-          <CommandPaletteProvider>
-            <Navbar locale={locale} />
-            <main className="flex-1">{children}</main>
-            <Footer locale={locale} />
-            <CommandPalette locale={locale} />
-          </CommandPaletteProvider>
-        </MotionProvider>
+      <body className="flex min-h-screen flex-col bg-canvas text-ink antialiased selection:bg-accent/20 selection:text-ink">
+        <NextIntlClientProvider locale={locale} messages={messages}>
+          <MotionProvider>
+            <SmoothScrollProvider locale={locale}>
+              <PortfolioDrawerProvider>
+                <Navbar locale={locale} />
+                <main className="flex-1">{children}</main>
+                <ProjectDrawer locale={locale} />
+                <ConnectDrawer locale={locale} />
+              </PortfolioDrawerProvider>
+            </SmoothScrollProvider>
+          </MotionProvider>
+        </NextIntlClientProvider>
       </body>
     </html>
   );

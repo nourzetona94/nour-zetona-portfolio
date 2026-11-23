@@ -67,6 +67,7 @@ interface ViewCounterProps {
   locale: Locale;
   label: string;
   loadingLabel: string;
+  variant?: "light" | "dark";
   className?: string;
 }
 
@@ -74,6 +75,7 @@ export function ViewCounter({
   locale,
   label,
   loadingLabel,
+  variant = "dark",
   className,
 }: ViewCounterProps) {
   const [views, setViews] = useState<number | null>(
@@ -105,16 +107,28 @@ export function ViewCounter({
       ? loadingLabel
       : views.toLocaleString(locale === "ar" ? "ar-AE" : "en-US");
 
+  const isDark = variant === "dark";
+
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-surface px-3 py-1 font-mono text-xs text-text-muted",
+        "inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-xs",
+        isDark
+          ? "border-finale-hairline bg-finale-surface text-finale-muted"
+          : "border-hairline bg-stone text-ink-muted",
         className
       )}
     >
       <Eye className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
       <span>{label}:</span>
-      <span className="font-semibold text-text-primary">{formattedCount}</span>
+      <span
+        className={cn(
+          "font-semibold",
+          isDark ? "text-finale-ink" : "text-ink"
+        )}
+      >
+        {formattedCount}
+      </span>
     </span>
   );
 }

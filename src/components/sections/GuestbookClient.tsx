@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import { useTranslations } from "next-intl";
 import { CheckCircle2, MessageSquare, Send, ShieldCheck } from "lucide-react";
 import { ViewCounter } from "@/components/ui/ViewCounter";
-import type { SiteContent } from "@/content/site";
 import { cn } from "@/lib/cn";
 import type { Locale } from "@/lib/i18n";
 
@@ -17,10 +17,11 @@ interface GuestbookEntryItem {
 
 interface GuestbookClientProps {
   locale: Locale;
-  copy: SiteContent["guestbook"];
 }
 
-export function GuestbookClient({ locale, copy }: GuestbookClientProps) {
+export function GuestbookClient({ locale }: GuestbookClientProps) {
+  const t = useTranslations("guestbook");
+
   const [entries, setEntries] = useState<GuestbookEntryItem[]>([]);
   const [mode, setMode] = useState<"live" | "demo">("demo");
   const [loadingEntries, setLoadingEntries] = useState(true);
@@ -103,8 +104,9 @@ export function GuestbookClient({ locale, copy }: GuestbookClientProps) {
       <div className="flex flex-wrap items-center gap-3">
         <ViewCounter
           locale={locale}
-          label={copy.viewsLabel}
-          loadingLabel={copy.viewsLoadingLabel}
+          label={t("viewsLabel")}
+          loadingLabel={t("viewsLoadingLabel")}
+          variant="dark"
         />
 
         <span
@@ -112,28 +114,28 @@ export function GuestbookClient({ locale, copy }: GuestbookClientProps) {
             "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-xs",
             mode === "live"
               ? "border-availability/30 bg-availability/10 text-availability"
-              : "border-white/[0.08] bg-surface text-text-muted"
+              : "border-finale-hairline bg-finale-surface text-finale-muted"
           )}
         >
           <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>{mode === "live" ? copy.liveBadge : copy.demoBadge}</span>
+          <span>{mode === "live" ? t("liveBadge") : t("demoBadge")}</span>
         </span>
       </div>
 
       {!loadingEntries && mode === "demo" ? (
-        <p className="rounded-xl border border-white/[0.08] bg-surface/70 px-4 py-3 text-start text-xs leading-relaxed text-text-muted">
-          {copy.demoNotice}
+        <p className="rounded-xl border border-finale-hairline bg-finale-surface/70 px-4 py-3 text-start text-xs leading-relaxed text-finale-muted">
+          {t("demoNotice")}
         </p>
       ) : null}
 
-      <div className="grid gap-6 lg:grid-cols-12">
+      <div className="space-y-6">
         {/* Guestbook Form */}
         <form
           onSubmit={handleSubmit}
-          className="space-y-4 rounded-2xl border border-white/[0.08] bg-surface p-6 text-start lg:col-span-5"
+          className="space-y-4 rounded-2xl border border-finale-hairline bg-finale-surface p-5 text-start sm:p-6"
         >
-          <h3 className="font-mono text-xs uppercase tracking-wider text-text-primary">
-            {copy.formTitle}
+          <h3 className="font-mono text-xs uppercase tracking-wider text-finale-ink">
+            {t("formTitle")}
           </h3>
 
           {/* Honeypot field for spam protection */}
@@ -150,52 +152,54 @@ export function GuestbookClient({ locale, copy }: GuestbookClientProps) {
             />
           </div>
 
-          <div className="space-y-1.5">
-            <label
-              htmlFor="guestbook-name"
-              className="block font-mono text-xs text-text-muted"
-            >
-              {copy.nameLabel}
-            </label>
-            <input
-              id="guestbook-name"
-              type="text"
-              required
-              minLength={2}
-              maxLength={80}
-              value={name}
-              onChange={(event) => setName(event.target.value)}
-              placeholder={copy.namePlaceholder}
-              className="w-full rounded-lg border border-white/[0.08] bg-canvas px-3 py-2 text-start text-sm text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none"
-            />
-          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="space-y-1.5">
+              <label
+                htmlFor="guestbook-name"
+                className="block font-mono text-xs text-finale-muted"
+              >
+                {t("nameLabel")}
+              </label>
+              <input
+                id="guestbook-name"
+                type="text"
+                required
+                minLength={2}
+                maxLength={80}
+                value={name}
+                onChange={(event) => setName(event.target.value)}
+                placeholder={t("namePlaceholder")}
+                className="w-full rounded-xl border border-finale-hairline bg-finale px-3.5 py-2.5 text-start text-sm text-finale-ink placeholder:text-finale-muted focus:border-accent focus:outline-none"
+              />
+            </div>
 
-          <div className="space-y-1.5">
-            <label
-              htmlFor="guestbook-role"
-              className="block font-mono text-xs text-text-muted"
-            >
-              {copy.roleLabel}
-            </label>
-            <input
-              id="guestbook-role"
-              type="text"
-              required
-              minLength={2}
-              maxLength={80}
-              value={role}
-              onChange={(event) => setRole(event.target.value)}
-              placeholder={copy.rolePlaceholder}
-              className="w-full rounded-lg border border-white/[0.08] bg-canvas px-3 py-2 text-start text-sm text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none"
-            />
+            <div className="space-y-1.5">
+              <label
+                htmlFor="guestbook-role"
+                className="block font-mono text-xs text-finale-muted"
+              >
+                {t("roleLabel")}
+              </label>
+              <input
+                id="guestbook-role"
+                type="text"
+                required
+                minLength={2}
+                maxLength={80}
+                value={role}
+                onChange={(event) => setRole(event.target.value)}
+                placeholder={t("rolePlaceholder")}
+                className="w-full rounded-xl border border-finale-hairline bg-finale px-3.5 py-2.5 text-start text-sm text-finale-ink placeholder:text-finale-muted focus:border-accent focus:outline-none"
+              />
+            </div>
           </div>
 
           <div className="space-y-1.5">
             <label
               htmlFor="guestbook-message"
-              className="block font-mono text-xs text-text-muted"
+              className="block font-mono text-xs text-finale-muted"
             >
-              {copy.messageLabel}
+              {t("messageLabel")}
             </label>
             <textarea
               id="guestbook-message"
@@ -205,21 +209,21 @@ export function GuestbookClient({ locale, copy }: GuestbookClientProps) {
               maxLength={400}
               value={message}
               onChange={(event) => setMessage(event.target.value)}
-              placeholder={copy.messagePlaceholder}
-              className="w-full resize-y rounded-lg border border-white/[0.08] bg-canvas px-3 py-2 text-start text-sm text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none"
+              placeholder={t("messagePlaceholder")}
+              className="w-full resize-y rounded-xl border border-finale-hairline bg-finale px-3.5 py-2.5 text-start text-sm text-finale-ink placeholder:text-finale-muted focus:border-accent focus:outline-none"
             />
           </div>
 
           <button
             type="submit"
             disabled={status === "submitting"}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-60"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-accent/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-60"
           >
             <Send className="h-4 w-4" aria-hidden="true" />
             <span>
               {status === "submitting"
-                ? copy.submittingLabel
-                : copy.submitLabel}
+                ? t("submittingLabel")
+                : t("submitLabel")}
             </span>
           </button>
 
@@ -227,61 +231,61 @@ export function GuestbookClient({ locale, copy }: GuestbookClientProps) {
             <p
               role="status"
               aria-live="polite"
-              className="flex items-start gap-2 rounded-lg border border-availability/30 bg-availability/10 p-3 text-xs text-availability"
+              className="flex items-start gap-2 rounded-xl border border-availability/30 bg-availability/10 p-3 text-xs text-availability"
             >
               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>{copy.successMessage}</span>
+              <span>{t("successMessage")}</span>
             </p>
           ) : null}
 
           {status === "rate-limited" ? (
             <p
               role="alert"
-              className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-200"
+              className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-200"
             >
-              {copy.rateLimitError}
+              {t("rateLimitError")}
             </p>
           ) : null}
 
           {status === "error" ? (
             <p
               role="alert"
-              className="rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-200"
+              className="rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-200"
             >
-              {copy.genericError}
+              {t("genericError")}
             </p>
           ) : null}
         </form>
 
         {/* Approved Entries List */}
-        <div className="space-y-4 rounded-2xl border border-white/[0.08] bg-surface p-6 text-start lg:col-span-7">
-          <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-text-muted">
+        <div className="space-y-4 rounded-2xl border border-finale-hairline bg-finale-surface p-5 text-start sm:p-6">
+          <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-finale-muted">
             <MessageSquare className="h-4 w-4 text-accent" aria-hidden="true" />
-            <span>{copy.entriesTitle}</span>
+            <span>{t("entriesTitle")}</span>
           </div>
 
           {loadingEntries ? (
-            <p className="py-8 text-sm text-text-muted">{copy.loadingMessage}</p>
+            <p className="py-6 text-sm text-finale-muted">{t("loadingMessage")}</p>
           ) : entries.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-white/[0.08] bg-canvas/50 p-8 text-center text-sm text-text-muted">
-              {copy.emptyMessage}
+            <div className="rounded-xl border border-dashed border-finale-hairline bg-finale/60 p-6 text-center text-sm text-finale-muted">
+              {t("emptyMessage")}
             </div>
           ) : (
             <ul className="space-y-3">
               {entries.map((entry) => (
                 <li
                   key={entry.id}
-                  className="space-y-2 rounded-xl border border-white/[0.08] bg-canvas p-4"
+                  className="space-y-2 rounded-xl border border-finale-hairline bg-finale p-4"
                 >
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <p className="text-sm font-semibold text-text-primary">
+                    <p className="text-sm font-semibold text-finale-ink">
                       {entry.name}
                     </p>
-                    <span className="font-mono text-[11px] text-text-muted">
+                    <span className="font-mono text-[11px] text-finale-muted">
                       {entry.role}
                     </span>
                   </div>
-                  <p className="text-sm leading-relaxed text-text-muted">
+                  <p className="text-sm leading-relaxed text-finale-muted">
                     {entry.message}
                   </p>
                 </li>

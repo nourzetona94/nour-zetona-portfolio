@@ -1,0 +1,132 @@
+{
+  "metadata": {
+    "title": "Nour Zetona — Senior Frontend & UI Engineer",
+    "description": "Senior Frontend & UI Engineer in Sharjah, UAE building fast, bilingual SaaS and e-commerce interfaces with Next.js App Router, TypeScript, and Arabic RTL systems."
+  },
+  "brand": {
+    "initials": "NZ",
+    "name": "Nour Zetona",
+    "role": "Senior Frontend & UI Engineer"
+  },
+  "nav": {
+    "ariaLabel": "Primary navigation",
+    "work": "Work",
+    "about": "About",
+    "experience": "Experience",
+    "contact": "Contact",
+    "menuOpenAriaLabel": "Open navigation menu",
+    "menuCloseAriaLabel": "Close navigation menu"
+  },
+  "localeSwitcher": {
+    "ariaLabel": "Language switcher",
+    "enLabel": "EN",
+    "arLabel": "عربي",
+    "switchToEnAria": "Switch language to English",
+    "switchToArAria": "Switch language to Arabic"
+  },
+  "hero": {
+    "eyebrow": "SENIOR FRONTEND ENGINEER",
+    "headlineLines": ["Building fast,", "bilingual web", "products."],
+    "subcopy": "I'm Nour Zetona — 6+ years engineering production Next.js, TypeScript, and Arabic/RTL platforms for SaaS and e-commerce teams.",
+    "primaryCta": "Selected Work",
+    "secondaryCta": "Get in Touch",
+    "portraitAlt": "Editorial portrait of Nour Zetona, Senior Frontend Engineer",
+    "portraitCaption": "Sharjah, UAE · 6+ Years Experience"
+  },
+  "about": {
+    "eyebrow": "About",
+    "title": "Engineering Precision Meets Bilingual Craft",
+    "statement": "Engineering fast, bilingual SaaS & e-commerce interfaces—turning multi-tenant architecture and Arabic RTL systems into effortless digital products.",
+    "summary": "Based in Sharjah, UAE, with a Computer Engineering degree and 6+ years of production web experience across UAE agencies, SaaS ecosystems, e-commerce, and enterprise Arabic media. I specialize in turning complex product logic—like multi-tenant rendering, delivery/pickup checkout flows, and full EN/Arabic RTL design systems—into fast, maintainable interfaces.",
+    "magneticCta": "Selected Work",
+    "cvCta": "Download CV",
+    "cvNotice": "CV PDF will be attached before launch — email nourzetona1994@gmail.com for a copy now.",
+    "cvNoticeCloseLabel": "Dismiss CV notice",
+    "stats": {
+      "yearsValue": "6+ Years",
+      "yearsLabel": "Production Web",
+      "rtlValue": "EN / AR",
+      "rtlLabel": "Native RTL Systems",
+      "archValue": "Next.js · TS",
+      "archLabel": "Core Architecture"
+    },
+    "educationLabel": "Education",
+    "educationValue": "B.Sc. in Computer Engineering — Damascus University (2012 – 2017)",
+    "locationLabel": "Location",
+    "locationValue": "Sharjah, United Arab Emirates"
+  },
+  "guestbook": {
+    "eyebrow": "Visitor Signal",
+    "title": "Guestbook & Live View Counter",
+    "description": "Backed by Cloud Firestore via server-only Next.js Route Handlers with Zod validation, IP rate limiting, and moderation before public display.",
+    "viewsLabel": "Portfolio Views",
+    "viewsLoadingLabel": "Syncing...",
+    "liveBadge": "Live · Cloud Firestore",
+    "demoBadge": "Demo Mode (Local Fallback)",
+    "demoNotice": "Firebase Admin credentials are not configured in this environment. Counters and submissions run safely in local demo mode.",
+    "entriesTitle": "Approved Notes",
+    "emptyMessage": "No approved notes yet. Leave a note—new submissions appear once approved.",
+    "loadingMessage": "Loading approved entries...",
+    "formTitle": "Sign the Guestbook",
+    "nameLabel": "Your Name",
+    "namePlaceholder": "e.g. Sara Al Hashimi",
+    "roleLabel": "Role / Company",
+    "rolePlaceholder": "e.g. Engineering Manager · Dubai",
+    "messageLabel": "Note",
+    "messagePlaceholder": "Share feedback or say hello...",
+    "submitLabel": "Submit Note",
+    "submittingLabel": "Sending...",
+    "successMessage": "Thank you! Your note was validated and queued for moderation approval.",
+    "rateLimitError": "Too many requests from your IP. Please wait a moment and try again.",
+    "genericError": "Could not submit your note. Please check your inputs."
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Let's Build Together",
+    "availabilityBadge": "UAE On-site / Hybrid & Global Remote",
+    "subtext": "Based in Sharjah, UAE — open to full-time on-site, hybrid across the UAE, or global remote Senior Frontend Engineer roles.",
+    "emailLabel": "Email",
+    "copyEmailLabel": "Copy email",
+    "copiedLabel": "Copied to clipboard",
+    "linkedinLabel": "LinkedIn",
+    "githubLabel": "GitHub",
+    "form": {
+      "title": "Send a Direct Message",
+      "nameLabel": "Name",
+      "namePlaceholder": "Your name",
+      "emailLabel": "Work Email",
+      "emailPlaceholder": "you@company.com",
+      "messageLabel": "Message",
+      "messagePlaceholder": "Role details, team context, or project inquiry...",
+      "submitLabel": "Send Message",
+      "submittingLabel": "Sending...",
+      "successLiveMessage": "Message received and saved securely. I will reply via email soon.",
+      "successDemoMessage": "Validated in local demo mode (configure Firebase Admin env vars to persist to Firestore).",
+      "rateLimitError": "Rate limit reached. Please wait briefly before sending another message.",
+      "genericError": "Please verify all fields and try submitting again."
+    }
+  },
+  "finale": {
+    "marqueeText": "NEXT.JS · TYPESCRIPT · GSAP · FRAMER MOTION · ARABIC RTL · SAAS ARCHITECTURE",
+    "headingLine1": "Let's work",
+    "headingLine2": "together",
+    "magneticCta": "Get in Touch",
+    "openContactLabel": "Send Message",
+    "openGuestbookLabel": "Sign Guestbook",
+    "localTimeLabel": "Local Time",
+    "localTimeZoneLabel": "UAE · GST",
+    "versionLabel": "Version",
+    "versionValue": "2026 © Edition",
+    "socialsLabel": "Socials",
+    "drawerCloseAriaLabel": "Close contact and guestbook drawer",
+    "drawerTitle": "Connect & Guestbook",
+    "contactTabLabel": "Direct Message",
+    "guestbookTabLabel": "Guestbook"
+  },
+  "footer": {
+    "copyright": "Nour Zetona · Senior Frontend & UI Engineer",
+    "stackNote": "Next.js App Router · TypeScript · Tailwind CSS · GSAP · Lenis",
+    "viewsLabel": "Views",
+    "quickLinksLabel": "Quick navigation"
+  }
+}
