@@ -10,7 +10,7 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import type { Locale } from "@/lib/i18n";
 
-type NavTone = "hero" | "light" | "dark";
+type NavTone = "hero" | "light" | "work" | "dark";
 
 interface NavbarProps {
   locale: Locale;
@@ -26,12 +26,29 @@ export function Navbar({ locale }: NavbarProps) {
   const tNav = useTranslations("nav");
 
   useEffect(() => {
+    const NAV_TRIGGER_OFFSET = 96;
+
     const checkScroll = () => {
       const contactEl = document.getElementById(SITE_CONFIG.sectionIds.contact);
       if (contactEl) {
         const rect = contactEl.getBoundingClientRect();
-        if (rect.top <= 72 && rect.bottom > 72) {
+        if (
+          rect.top <= NAV_TRIGGER_OFFSET &&
+          rect.bottom > NAV_TRIGGER_OFFSET
+        ) {
           setNavTone("dark");
+          return;
+        }
+      }
+
+      const workEl = document.getElementById(SITE_CONFIG.sectionIds.work);
+      if (workEl) {
+        const rect = workEl.getBoundingClientRect();
+        if (
+          rect.top <= NAV_TRIGGER_OFFSET &&
+          rect.bottom > NAV_TRIGGER_OFFSET
+        ) {
+          setNavTone("work");
           return;
         }
       }
@@ -75,17 +92,21 @@ export function Navbar({ locale }: NavbarProps) {
     }
   }
 
-  const isDarkTone = navTone === "hero" || navTone === "dark";
+  const isDarkTone =
+    navTone === "hero" || navTone === "work" || navTone === "dark";
 
   return (
     <header
+      data-surface={isDarkTone ? "dark" : "light"}
       className={cn(
         "fixed inset-x-0 top-0 z-40 border-b transition-colors duration-300",
         navTone === "hero"
           ? "border-transparent bg-transparent text-finale-ink"
-          : navTone === "dark"
-            ? "border-finale-hairline bg-finale/85 text-finale-ink backdrop-blur-md"
-            : "border-hairline bg-canvas/85 text-ink backdrop-blur-md"
+          : navTone === "work"
+            ? "border-white/10 bg-[#0B0B0D]/80 text-[#FAFAFA] backdrop-blur-md"
+            : navTone === "dark"
+              ? "border-finale-hairline bg-finale/85 text-finale-ink backdrop-blur-md"
+              : "border-hairline bg-canvas/85 text-ink backdrop-blur-md"
       )}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-6 sm:px-10 lg:px-12">
@@ -112,7 +133,7 @@ export function Navbar({ locale }: NavbarProps) {
                 "rounded text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
                 navTone === "hero"
                   ? "text-finale-ink/85 hover:text-finale-ink"
-                  : navTone === "dark"
+                  : navTone === "work" || navTone === "dark"
                     ? "text-finale-muted hover:text-finale-ink"
                     : "text-ink-muted hover:text-ink"
               )}
@@ -141,9 +162,11 @@ export function Navbar({ locale }: NavbarProps) {
               "inline-flex h-8 w-8 items-center justify-center rounded-full border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent md:hidden",
               navTone === "hero"
                 ? "border-finale-hairline bg-finale/45 text-finale-ink backdrop-blur-md"
-                : navTone === "dark"
-                  ? "border-finale-hairline bg-finale-surface text-finale-ink"
-                  : "border-hairline bg-canvas/80 text-ink"
+                : navTone === "work"
+                  ? "border-white/15 bg-[#141417] text-[#FAFAFA]"
+                  : navTone === "dark"
+                    ? "border-finale-hairline bg-finale-surface text-finale-ink"
+                    : "border-hairline bg-canvas/80 text-ink"
             )}
           >
             {mobileMenuOpen ? (

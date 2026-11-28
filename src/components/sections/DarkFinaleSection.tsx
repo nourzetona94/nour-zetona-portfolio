@@ -69,8 +69,8 @@ export function DarkFinaleSection({ locale }: DarkFinaleSectionProps) {
             ease: "power4.out",
             scrollTrigger: {
               trigger: headingRef.current,
-              start: "top 86%",
-              once: true,
+              start: "top 88%",
+              toggleActions: "play none none reverse",
             },
           }
         );
@@ -80,13 +80,13 @@ export function DarkFinaleSection({ locale }: DarkFinaleSectionProps) {
     return () => {
       ctx.revert();
     };
-  }, [reducedMotion]);
+  }, [locale, reducedMotion]);
 
   return (
     <footer
       ref={footerRef}
       id={SITE_CONFIG.sectionIds.contact}
-      className="relative scroll-mt-20 overflow-hidden bg-stone text-finale-ink"
+      className="relative scroll-mt-20 overflow-hidden bg-stone/75 text-finale-ink"
     >
       {/* ScrollTrigger-Scrubbed Curved Horizon Transition */}
       <div

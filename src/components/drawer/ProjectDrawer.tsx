@@ -110,6 +110,7 @@ export function ProjectDrawer({ locale }: ProjectDrawerProps) {
       {project ? (
         <div
           key="project-drawer-root"
+          data-surface="dark"
           className="fixed inset-0 z-50 flex justify-end"
         >
           <motion.div
@@ -126,6 +127,7 @@ export function ProjectDrawer({ locale }: ProjectDrawerProps) {
             role="dialog"
             aria-modal="true"
             aria-labelledby="project-drawer-title"
+            data-surface="light"
             initial={{ x: hiddenX }}
             animate={{ x: 0 }}
             exit={{ x: hiddenX }}

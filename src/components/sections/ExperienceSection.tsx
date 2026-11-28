@@ -32,8 +32,8 @@ export function ExperienceSection({ locale }: ExperienceSectionProps) {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: skillsRef.current,
-          start: "top 84%",
-          once: true,
+          start: "top 88%",
+          toggleActions: "play none none reverse",
         },
       });
 
@@ -54,7 +54,6 @@ export function ExperienceSection({ locale }: ExperienceSectionProps) {
           duration: 0.6,
           stagger: 0.09,
           ease: "power3.out",
-          clearProps: "transform",
         },
         "-=0.45"
       )
@@ -78,7 +77,6 @@ export function ExperienceSection({ locale }: ExperienceSectionProps) {
             duration: 0.5,
             stagger: 0.035,
             ease: "power3.out",
-            clearProps: "transform",
           },
           "-=0.45"
         );
@@ -91,6 +89,7 @@ export function ExperienceSection({ locale }: ExperienceSectionProps) {
     <section
       ref={sectionRef}
       id={content.id}
+      data-surface="light"
       className="scroll-mt-20 bg-stone py-24 text-ink sm:py-32 lg:py-40"
     >
       <div className="mx-auto w-full max-w-7xl px-6 sm:px-10 lg:px-12">
@@ -132,7 +131,7 @@ export function ExperienceSection({ locale }: ExperienceSectionProps) {
             {content.skillGroups.map((group) => (
               <div key={group.id}>
                 <div className="skill-pillar-header flex items-baseline gap-3">
-                  <span className="font-mono text-xs font-medium text-accent">
+                  <span className="font-mono text-xs font-medium text-ink">
                     {group.number}
                   </span>
                   <h4 className="text-base font-semibold tracking-tight text-ink sm:text-lg">
@@ -172,7 +171,7 @@ export function ExperienceSection({ locale }: ExperienceSectionProps) {
                         </span>
                         <span
                           aria-hidden="true"
-                          className="h-1.5 w-1.5 shrink-0 rounded-full bg-hairline transition-colors duration-300 group-hover:bg-accent"
+                          className="h-1.5 w-1.5 shrink-0 rounded-full bg-hairline transition-colors duration-300 group-hover:bg-ink"
                         />
                       </span>
                     </li>

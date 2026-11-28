@@ -12,8 +12,10 @@ import { ConnectDrawer } from "@/components/drawer/ConnectDrawer";
 import { PortfolioDrawerProvider } from "@/components/drawer/PortfolioDrawerContext";
 import { ProjectDrawer } from "@/components/drawer/ProjectDrawer";
 import { Navbar } from "@/components/layout/Navbar";
+import { CustomCursor } from "@/components/motion/CustomCursor";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { PagePreloader } from "@/components/motion/PagePreloader";
+import { ScrollProgressBar } from "@/components/motion/ScrollProgressBar";
 import { SmoothScrollProvider } from "@/components/motion/SmoothScrollProvider";
 import { routing } from "@/i18n/routing";
 import { cn } from "@/lib/cn";
@@ -120,6 +122,8 @@ export default async function LocaleLayout({
         <NextIntlClientProvider locale={locale} messages={messages}>
           <MotionProvider>
             <SmoothScrollProvider locale={locale}>
+              <ScrollProgressBar locale={locale} />
+              <CustomCursor locale={locale} />
               <PagePreloader />
               <PortfolioDrawerProvider>
                 <Navbar locale={locale} />

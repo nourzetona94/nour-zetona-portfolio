@@ -1,9 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useRef, type MouseEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, type MouseEvent } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { ProjectScreenshot } from "@/components/case-study/ProjectScreenshot";
 import { usePortfolioDrawer } from "@/components/drawer/PortfolioDrawerContext";
@@ -14,10 +14,18 @@ import {
   type ProjectItem,
 } from "@/content/projects";
 import { cn } from "@/lib/cn";
-import { getDirection, type Locale } from "@/lib/i18n";
+import type { Locale } from "@/lib/i18n";
 
 interface SelectedWorkSectionProps {
   locale: Locale;
+}
+
+interface CardDomRefs {
+  columnEl: HTMLDivElement | null;
+  cardEl: HTMLElement | null;
+  frameEl: HTMLDivElement | null;
+  imageScaleEl: HTMLDivElement | null;
+  metaEl: HTMLDivElement | null;
 }
 
 interface WorkGalleryCardProps {
@@ -29,14 +37,7 @@ interface WorkGalleryCardProps {
   isStaggeredEnd: boolean;
   reducedMotion: boolean;
   onOpen: (slug: ProjectItem["slug"]) => void;
-  onImageEnter: (event: MouseEvent<HTMLDivElement>) => void;
-  onImageMove: (event: MouseEvent<HTMLDivElement>) => void;
-  onImageLeave: () => void;
-  registerCardRefs: (
-    index: number,
-    columnEl: HTMLDivElement | null,
-    cardEl: HTMLElement | null
-  ) => void;
+  registerCardRefs: (index: number, refs: CardDomRefs) => void;
 }
 
 function WorkGalleryCard({
@@ -48,14 +49,13 @@ function WorkGalleryCard({
   isStaggeredEnd,
   reducedMotion,
   onOpen,
-  onImageEnter,
-  onImageMove,
-  onImageLeave,
   registerCardRefs,
 }: WorkGalleryCardProps) {
   const columnRef = useRef<HTMLDivElement | null>(null);
   const cardRef = useRef<HTMLElement | null>(null);
   const frameRef = useRef<HTMLDivElement | null>(null);
+  const imageScaleRef = useRef<HTMLDivElement | null>(null);
+  const metaRef = useRef<HTMLDivElement | null>(null);
   const tiltRef = useRef<HTMLDivElement | null>(null);
 
   const tiltQuickRef = useRef<{
@@ -64,7 +64,13 @@ function WorkGalleryCard({
   }>({ rotateX: null, rotateY: null });
 
   useEffect(() => {
-    registerCardRefs(index, columnRef.current, cardRef.current);
+    registerCardRefs(index, {
+      columnEl: columnRef.current,
+      cardEl: cardRef.current,
+      frameEl: frameRef.current,
+      imageScaleEl: imageScaleRef.current,
+      metaEl: metaRef.current,
+    });
   }, [index, registerCardRefs]);
 
   useEffect(() => {
@@ -97,13 +103,7 @@ function WorkGalleryCard({
     };
   }, [reducedMotion]);
 
-  function handleMouseEnter(event: MouseEvent<HTMLDivElement>) {
-    onImageEnter(event);
-  }
-
   function handleMouseMove(event: MouseEvent<HTMLDivElement>) {
-    onImageMove(event);
-
     const frameEl = frameRef.current;
     const { rotateX, rotateY } = tiltQuickRef.current;
     if (!frameEl || !rotateX || !rotateY) {
@@ -123,13 +123,11 @@ function WorkGalleryCard({
   }
 
   function handleMouseLeave() {
-    onImageLeave();
     tiltQuickRef.current.rotateX?.(0);
     tiltQuickRef.current.rotateY?.(0);
   }
 
   function handleClick() {
-    onImageLeave();
     tiltQuickRef.current.rotateX?.(0);
     tiltQuickRef.current.rotateY?.(0);
     onOpen(project.slug);
@@ -145,85 +143,101 @@ function WorkGalleryCard({
         !reducedMotion && !isFlagship && "lg:will-change-transform"
       )}
     >
-      <article ref={cardRef} className="min-w-0">
+      <article ref={cardRef} className="min-w-0 will-change-transform">
         <button
           type="button"
+          data-cursor="view"
           onClick={handleClick}
           aria-haspopup="dialog"
-          className="group block w-full text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-canvas"
+          className="group block w-full text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FAFAFA] focus-visible:ring-offset-4 focus-visible:ring-offset-[#0B0B0D]"
         >
           <div className="[perspective:1200px]">
-            <div ref={tiltRef} className="will-change-transform">
-              {/* Full-Bleed Luxury Frame */}
+            <div
+              ref={tiltRef}
+              className="rounded-2xl shadow-[0_24px_60px_rgba(0,0,0,0.55)] will-change-transform"
+            >
+              {/* Full-Bleed Luxury Frame with Clip-Path Curtain Reveal */}
               <div
                 ref={frameRef}
-                onMouseEnter={handleMouseEnter}
                 onMouseMove={handleMouseMove}
                 onMouseLeave={handleMouseLeave}
                 className={cn(
-                  "relative w-full overflow-hidden rounded-2xl bg-stone ring-1 ring-ink/10 shadow-[0_12px_40px_rgba(14,14,16,0.06)]",
+                  "relative w-full overflow-hidden rounded-2xl bg-[#141417] ring-1 ring-white/10",
                   isFlagship
                     ? "aspect-[16/9] lg:aspect-[21/9]"
                     : "aspect-[16/10]"
                 )}
               >
-                <ProjectScreenshot
-                  project={project}
-                  fallbackCaption={fallbackCaption}
-                  sizes={
-                    isFlagship
-                      ? "(max-width: 768px) 100vw, (max-width: 1280px) 92vw, 1184px"
-                      : "(max-width: 768px) 100vw, (max-width: 1280px) 46vw, 576px"
-                  }
-                  eager={isFlagship}
-                  className={
-                    !reducedMotion
-                      ? "transition-transform duration-700 ease-out group-hover:scale-[1.035]"
-                      : undefined
-                  }
-                />
+                <div
+                  ref={imageScaleRef}
+                  className="h-full w-full will-change-transform"
+                >
+                  <ProjectScreenshot
+                    project={project}
+                    fallbackCaption={fallbackCaption}
+                    sizes={
+                      isFlagship
+                        ? "(max-width: 768px) 100vw, (max-width: 1280px) 92vw, 1184px"
+                        : "(max-width: 768px) 100vw, (max-width: 1280px) 46vw, 576px"
+                    }
+                    eager={isFlagship}
+                    className={
+                      !reducedMotion
+                        ? "transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+                        : undefined
+                    }
+                  />
+                </div>
               </div>
             </div>
           </div>
 
-          <p className="mt-4 truncate font-mono text-[11px] text-ink-muted ltr:uppercase ltr:tracking-[0.12em] rtl:tracking-normal">
-            {metaLabel}
-          </p>
+          <div ref={metaRef}>
+            <p className="mt-5 truncate font-mono text-[11px] text-[#A1A1AA] ltr:uppercase ltr:tracking-[0.12em] rtl:tracking-normal">
+              {metaLabel}
+            </p>
 
-          <div className="mt-1.5 flex items-center justify-between gap-4">
-            <div className="inline-flex min-w-0 items-center">
-              <span
-                aria-hidden="true"
-                className="inline-flex w-0 shrink-0 items-center overflow-hidden opacity-0 transition-all duration-300 ease-out group-hover:me-2.5 group-hover:w-6 group-hover:opacity-100 group-focus-visible:me-2.5 group-focus-visible:w-6 group-focus-visible:opacity-100 ltr:-translate-x-2 ltr:group-hover:translate-x-0 rtl:translate-x-2 rtl:group-hover:translate-x-0"
-              >
-                <ArrowRight className="h-5 w-5 shrink-0 text-ink rtl:rotate-180" />
-              </span>
-
-              <h3 className="relative inline-block overflow-hidden text-2xl font-semibold lg:text-3xl ltr:leading-[1.15] ltr:tracking-[-0.02em] rtl:leading-[1.3] rtl:tracking-normal">
-                <span
-                  className={cn(
-                    "block truncate text-ink",
-                    !reducedMotion &&
-                      "transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full group-focus-visible:-translate-y-full"
-                  )}
-                >
-                  {project.title}
+            <div className="mt-2 flex items-center justify-between gap-4">
+              <div className="inline-flex min-w-0 items-center gap-3 sm:gap-4">
+                <span className="shrink-0 font-mono text-xs font-medium text-[#FAFAFA]/55 tabular-nums transition-colors duration-300 group-hover:text-[#FAFAFA] sm:text-sm">
+                  {project.number}
                 </span>
-                {!reducedMotion ? (
+
+                <div className="inline-flex min-w-0 items-center">
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-0 top-full block truncate text-ink transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full group-focus-visible:-translate-y-full"
+                    className="inline-flex w-0 shrink-0 items-center overflow-hidden opacity-0 transition-all duration-300 ease-out group-hover:me-2.5 group-hover:w-6 group-hover:opacity-100 group-focus-visible:me-2.5 group-focus-visible:w-6 group-focus-visible:opacity-100 ltr:-translate-x-2 ltr:group-hover:translate-x-0 rtl:translate-x-2 rtl:group-hover:translate-x-0"
                   >
-                    {project.title}
+                    <ArrowRight className="h-5 w-5 shrink-0 text-[#FAFAFA] rtl:rotate-180" />
                   </span>
-                ) : null}
-              </h3>
-            </div>
 
-            <ArrowRight
-              aria-hidden="true"
-              className="h-5 w-5 shrink-0 text-ink-muted/60 transition-all duration-300 ease-out group-hover:text-ink ltr:group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
-            />
+                  <h3 className="relative inline-block overflow-hidden text-[clamp(2rem,3.2vw,3rem)] font-bold text-[#FAFAFA] ltr:leading-[1.08] ltr:tracking-[-0.035em] rtl:leading-[1.24] rtl:tracking-normal">
+                    <span
+                      className={cn(
+                        "block truncate text-[#FAFAFA]",
+                        !reducedMotion &&
+                          "transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full group-focus-visible:-translate-y-full"
+                      )}
+                    >
+                      {project.title}
+                    </span>
+                    {!reducedMotion ? (
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-x-0 top-full block truncate text-[#FAFAFA] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full group-focus-visible:-translate-y-full"
+                      >
+                        {project.title}
+                      </span>
+                    ) : null}
+                  </h3>
+                </div>
+              </div>
+
+              <ArrowRight
+                aria-hidden="true"
+                className="h-5 w-5 shrink-0 text-[#A1A1AA]/70 transition-all duration-300 ease-out group-hover:text-[#FAFAFA] ltr:group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
+              />
+            </div>
           </div>
         </button>
       </article>
@@ -235,40 +249,22 @@ export function SelectedWorkSection({ locale }: SelectedWorkSectionProps) {
   const projects = getProjects(locale);
   const ui = getProjectsUiCopy(locale);
   const tWork = useTranslations("work");
-  const dir = getDirection(locale);
   const { openProject } = usePortfolioDrawer();
   const { reducedMotion } = useSmoothScroll();
 
+  const heading = tWork("heading");
+  const headingWords = useMemo(() => heading.split(" "), [heading]);
+
   const sectionRef = useRef<HTMLElement | null>(null);
+  const headerRef = useRef<HTMLDivElement | null>(null);
+  const headerRuleRef = useRef<HTMLDivElement | null>(null);
   const gridRef = useRef<HTMLDivElement | null>(null);
-  const cursorPillRef = useRef<HTMLDivElement | null>(null);
 
-  const columnElsRef = useRef<Array<HTMLDivElement | null>>([]);
-  const cardElsRef = useRef<Array<HTMLElement | null>>([]);
+  const cardRefsArray = useRef<Array<CardDomRefs | undefined>>([]);
 
-  const cursorQuickRef = useRef<{
-    x: ((value: number) => gsap.core.Tween) | null;
-    y: ((value: number) => gsap.core.Tween) | null;
-  }>({ x: null, y: null });
-
-  const registerCardRefs = useCallback(
-    (
-      index: number,
-      columnEl: HTMLDivElement | null,
-      cardEl: HTMLElement | null
-    ) => {
-      columnElsRef.current[index] = columnEl;
-      cardElsRef.current[index] = cardEl;
-    },
-    []
-  );
-
-  const canTrackCursor = useCallback(() => {
-    if (reducedMotion || typeof window === "undefined") {
-      return false;
-    }
-    return window.matchMedia("(pointer: fine)").matches;
-  }, [reducedMotion]);
+  const registerCardRefs = useCallback((index: number, refs: CardDomRefs) => {
+    cardRefsArray.current[index] = refs;
+  }, []);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -277,25 +273,138 @@ export function SelectedWorkSection({ locale }: SelectedWorkSectionProps) {
       return;
     }
 
+    let skewResetCall: gsap.core.Tween | null = null;
+
     const ctx = gsap.context(() => {
-      cardElsRef.current.forEach((cardEl) => {
-        if (!cardEl) return;
-        gsap.fromTo(
-          cardEl,
-          { y: 36, opacity: 0 },
+      if (headerRef.current) {
+        const headerTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: headerRef.current,
+            start: "top 88%",
+            toggleActions: "play none none reverse",
+          },
+        });
+
+        headerTl.fromTo(
+          ".work-heading-word",
+          { yPercent: 105 },
+          {
+            yPercent: 0,
+            duration: 0.85,
+            stagger: 0.09,
+            ease: "power3.out",
+          }
+        );
+
+        headerTl.fromTo(
+          ".work-header-caption",
+          { y: 22, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.85,
+            duration: 0.7,
             ease: "power3.out",
-            scrollTrigger: {
-              trigger: cardEl,
-              start: "top 88%",
-              once: true,
+          },
+          "-=0.52"
+        );
+
+        if (headerRuleRef.current) {
+          headerTl.fromTo(
+            headerRuleRef.current,
+            { scaleX: 0 },
+            {
+              scaleX: 1,
+              duration: 0.75,
+              ease: "power3.out",
             },
-          }
+            "-=0.55"
+          );
+        }
+      }
+
+      cardRefsArray.current.forEach((refs) => {
+        if (!refs?.cardEl || !refs.frameEl || !refs.imageScaleEl || !refs.metaEl) {
+          return;
+        }
+
+        const cardTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: refs.cardEl,
+            start: "top 88%",
+            toggleActions: "play none none reverse",
+          },
+        });
+
+        cardTl.fromTo(
+          refs.frameEl,
+          { clipPath: "inset(12% 0% 0% 0% round 16px)" },
+          {
+            clipPath: "inset(0% 0% 0% 0% round 16px)",
+            duration: 0.95,
+            ease: "power3.out",
+          },
+          0
+        );
+
+        cardTl.fromTo(
+          refs.imageScaleEl,
+          { scale: 1.12 },
+          {
+            scale: 1,
+            duration: 1.15,
+            ease: "power3.out",
+          },
+          0
+        );
+
+        cardTl.fromTo(
+          refs.metaEl,
+          { y: 24, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.75,
+            ease: "power3.out",
+          },
+          0.16
         );
       });
+
+      const cardEls = cardRefsArray.current
+        .map((refs) => refs?.cardEl)
+        .filter((el): el is HTMLElement => el !== null && el !== undefined);
+
+      if (gridRef.current && cardEls.length > 0) {
+        const skewSetters = cardEls.map((el) =>
+          gsap.quickTo(el, "skewY", {
+            duration: 0.45,
+            ease: "power3.out",
+          })
+        );
+        const clampSkew = gsap.utils.clamp(-2.5, 2.5);
+
+        const resetSkew = () => {
+          skewResetCall?.kill();
+          skewResetCall = null;
+          skewSetters.forEach((setSkew) => setSkew(0));
+        };
+
+        ScrollTrigger.create({
+          trigger: gridRef.current,
+          start: "top bottom",
+          end: "bottom top",
+          onUpdate: (self) => {
+            const targetSkew = clampSkew(self.getVelocity() / 380);
+            skewSetters.forEach((setSkew) => setSkew(targetSkew));
+            skewResetCall?.kill();
+            skewResetCall = gsap.delayedCall(0.12, () => {
+              skewSetters.forEach((setSkew) => setSkew(0));
+            });
+          },
+          onLeave: resetSkew,
+          onLeaveBack: resetSkew,
+        });
+      }
 
       const mm = gsap.matchMedia();
       mm.add("(min-width: 1024px)", () => {
@@ -303,7 +412,8 @@ export function SelectedWorkSection({ locale }: SelectedWorkSectionProps) {
           return;
         }
 
-        columnElsRef.current.forEach((colEl, index) => {
+        cardRefsArray.current.forEach((refs, index) => {
+          const colEl = refs?.columnEl;
           if (!colEl || index === 0) {
             return;
           }
@@ -326,118 +436,46 @@ export function SelectedWorkSection({ locale }: SelectedWorkSectionProps) {
       });
     }, sectionRef);
 
-    return () => ctx.revert();
-  }, [locale, reducedMotion]);
-
-  useEffect(() => {
-    const pill = cursorPillRef.current;
-    if (!pill || !canTrackCursor()) {
-      return;
-    }
-
-    const quick = cursorQuickRef.current;
-    gsap.set(pill, {
-      xPercent: -50,
-      yPercent: -50,
-      scale: 0.72,
-      opacity: 0,
-    });
-
-    quick.x = gsap.quickTo(pill, "x", {
-      duration: 0.35,
-      ease: "power3.out",
-    });
-    quick.y = gsap.quickTo(pill, "y", {
-      duration: 0.35,
-      ease: "power3.out",
-    });
-
     return () => {
-      quick.x = null;
-      quick.y = null;
-      gsap.killTweensOf(pill);
+      skewResetCall?.kill();
+      ctx.revert();
     };
-  }, [canTrackCursor]);
-
-  const handleImageEnter = useCallback(
-    (event: MouseEvent<HTMLDivElement>) => {
-      const pill = cursorPillRef.current;
-      if (!pill || !canTrackCursor()) {
-        return;
-      }
-
-      gsap.set(pill, { x: event.clientX, y: event.clientY });
-      gsap.to(pill, {
-        opacity: 1,
-        scale: 1,
-        duration: 0.25,
-        ease: "power3.out",
-        overwrite: "auto",
-      });
-    },
-    [canTrackCursor]
-  );
-
-  const handleImageMove = useCallback(
-    (event: MouseEvent<HTMLDivElement>) => {
-      if (!canTrackCursor()) {
-        return;
-      }
-
-      cursorQuickRef.current.x?.(event.clientX);
-      cursorQuickRef.current.y?.(event.clientY);
-    },
-    [canTrackCursor]
-  );
-
-  const handleImageLeave = useCallback(() => {
-    const pill = cursorPillRef.current;
-    if (!pill || !canTrackCursor()) {
-      return;
-    }
-
-    gsap.to(pill, {
-      opacity: 0,
-      scale: 0.72,
-      duration: 0.2,
-      ease: "power2.out",
-      overwrite: "auto",
-    });
-  }, [canTrackCursor]);
+  }, [locale, reducedMotion]);
 
   return (
     <section
       ref={sectionRef}
       id={ui.section.id}
-      className="relative scroll-mt-20 border-b border-hairline bg-canvas py-24 text-ink sm:py-32 lg:py-36"
+      data-surface="dark"
+      className="relative scroll-mt-20 border-b border-white/10 bg-[#0B0B0D] py-24 text-[#FAFAFA] sm:py-32 lg:py-36"
     >
-      {/* Floating Cursor Pill Overlay (Desktop Fine Pointer Only) */}
-      <div
-        dir="ltr"
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-40 overflow-hidden"
-      >
-        <div
-          ref={cursorPillRef}
-          dir={dir}
-          data-testid="work-cursor-pill"
-          className="absolute start-0 top-0 hidden items-center gap-1.5 rounded-full border border-white/15 bg-finale/95 px-4 py-2 font-mono text-[11px] font-medium text-finale-ink opacity-0 shadow-xl backdrop-blur-md will-change-transform md:inline-flex ltr:tracking-[0.14em] rtl:tracking-normal"
-        >
-          <span>{tWork("cursorView")}</span>
-          <ArrowUpRight className="h-3.5 w-3.5 rtl:-scale-x-100" />
-        </div>
-      </div>
-
       <div className="mx-auto w-full max-w-7xl px-6 sm:px-10 lg:px-12">
         {/* Monumental Editorial Header Row */}
-        <div className="flex flex-col justify-between gap-6 border-b border-hairline pb-12 text-start md:flex-row md:items-end md:pb-16">
-          <h2 className="text-[clamp(3.25rem,8vw,7rem)] font-medium text-ink ltr:leading-[0.95] ltr:tracking-[-0.04em] rtl:leading-[1.12] rtl:tracking-normal">
-            {tWork("heading")}
-          </h2>
+        <div ref={headerRef}>
+          <div className="flex flex-col justify-between gap-6 text-start md:flex-row md:items-end">
+            <h2 className="text-[clamp(3.25rem,8vw,7rem)] font-medium text-[#FAFAFA] ltr:leading-[0.95] ltr:tracking-[-0.04em] rtl:leading-[1.12] rtl:tracking-normal">
+              {headingWords.map((word, idx) => (
+                <span key={`${idx}-${word}`}>
+                  <span className="inline-block overflow-hidden pb-[0.1em] align-bottom">
+                    <span className="work-heading-word inline-block will-change-transform">
+                      {word}
+                    </span>
+                  </span>
+                  {idx < headingWords.length - 1 ? " " : ""}
+                </span>
+              ))}
+            </h2>
 
-          <p className="max-w-xs font-mono text-xs leading-relaxed text-ink-muted md:pb-2 ltr:uppercase ltr:tracking-[0.12em] rtl:tracking-normal">
-            {tWork("caption")}
-          </p>
+            <p className="work-header-caption max-w-xs font-mono text-xs leading-relaxed text-[#A1A1AA] md:pb-2 ltr:uppercase ltr:tracking-[0.12em] rtl:tracking-normal">
+              {tWork("caption")}
+            </p>
+          </div>
+
+          <div
+            ref={headerRuleRef}
+            aria-hidden="true"
+            className="mt-12 h-px w-full origin-left bg-white/15 will-change-transform md:mt-16 rtl:origin-right"
+          />
         </div>
 
         {/* Asymmetric Staggered 5-Project Visual Showcase Grid */}
@@ -456,9 +494,6 @@ export function SelectedWorkSection({ locale }: SelectedWorkSectionProps) {
               isStaggeredEnd={index > 0 && index % 2 === 0}
               reducedMotion={reducedMotion}
               onOpen={openProject}
-              onImageEnter={handleImageEnter}
-              onImageMove={handleImageMove}
-              onImageLeave={handleImageLeave}
               registerCardRefs={registerCardRefs}
             />
           ))}

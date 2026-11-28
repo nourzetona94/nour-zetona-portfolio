@@ -63,8 +63,8 @@ export function EditorialStatementSection({
         const rightTl = gsap.timeline({
           scrollTrigger: {
             trigger: rightColumnRef.current,
-            start: "top 85%",
-            once: true,
+            start: "top 88%",
+            toggleActions: "play none none reverse",
           },
         });
 
@@ -98,6 +98,7 @@ export function EditorialStatementSection({
     <section
       ref={sectionRef}
       id={SITE_CONFIG.sectionIds.about}
+      data-surface="light"
       className="scroll-mt-20 border-b border-hairline bg-canvas py-20 text-ink sm:py-28 lg:py-32"
     >
       <div className="mx-auto grid max-w-7xl items-start gap-12 px-6 sm:px-10 lg:grid-cols-12 lg:gap-16 lg:px-12">

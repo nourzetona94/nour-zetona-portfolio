@@ -88,11 +88,10 @@ export function ExperienceAccordion({
           duration: 0.72,
           stagger: 0.08,
           ease: "power3.out",
-          clearProps: "transform",
           scrollTrigger: {
             trigger: timelineRef.current,
-            start: "top 86%",
-            once: true,
+            start: "top 88%",
+            toggleActions: "play none none reverse",
           },
         }
       );
@@ -151,7 +150,7 @@ export function ExperienceAccordion({
                 aria-expanded={isOpen}
                 aria-controls={`exp-panel-${rowId}`}
                 onClick={() => toggleRow(rowId)}
-                className="group flex w-full items-center justify-between gap-4 py-5 ps-8 pe-3 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:py-6 sm:ps-11 sm:pe-4"
+                className="group flex w-full items-center justify-between gap-4 py-5 ps-8 pe-3 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink sm:py-6 sm:ps-11 sm:pe-4"
               >
                 <span className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1">
                   <span
@@ -223,7 +222,7 @@ export function ExperienceAccordion({
                         {entry.highlights.map((highlight) => (
                           <li key={highlight} className="flex items-start gap-2.5">
                             <span
-                              className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent"
+                              className="mt-2 h-1 w-1 shrink-0 rounded-full bg-ink/60"
                               aria-hidden="true"
                             />
                             <span>{highlight}</span>
@@ -236,12 +235,20 @@ export function ExperienceAccordion({
                           href={entry.publicUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 font-mono text-xs text-accent hover:underline"
+                          className="group/link relative inline-flex items-center gap-1.5 pb-0.5 font-mono text-xs font-medium text-ink transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-stone"
                         >
                           <span>{entry.publicLabel}</span>
                           <ArrowUpRight
-                            className="h-3.5 w-3.5 rtl:-scale-x-100"
+                            className="h-3.5 w-3.5 transition-transform duration-300 ease-out group-hover/link:-translate-y-0.5 ltr:group-hover/link:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover/link:-translate-x-0.5"
                             aria-hidden="true"
+                          />
+                          <span
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-ink/25"
+                          />
+                          <span
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-ink transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/link:scale-x-100 group-focus-visible/link:scale-x-100 rtl:origin-right"
                           />
                         </a>
                       ) : null}
@@ -275,12 +282,12 @@ export function ExperienceAccordion({
             aria-expanded={isEducationOpen}
             aria-controls={`exp-panel-${educationRowId}`}
             onClick={() => toggleRow(educationRowId)}
-            className="group flex w-full items-center justify-between gap-4 py-5 ps-8 pe-3 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:py-6 sm:ps-11 sm:pe-4"
+            className="group flex w-full items-center justify-between gap-4 py-5 ps-8 pe-3 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink sm:py-6 sm:ps-11 sm:pe-4"
           >
             <span className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1">
               <span className="inline-flex items-center gap-2 text-base font-semibold tracking-tight text-ink sm:text-lg">
                 <GraduationCap
-                  className="h-4 w-4 shrink-0 text-accent"
+                  className="h-4 w-4 shrink-0 text-ink"
                   aria-hidden="true"
                 />
                 <span>{content.education.degree}</span>

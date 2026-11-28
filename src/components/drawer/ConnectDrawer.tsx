@@ -24,6 +24,7 @@ export function ConnectDrawer({ locale }: ConnectDrawerProps) {
       {isConnectOpen ? (
         <div
           key="connect-drawer-root"
+          data-surface="dark"
           className="fixed inset-0 z-50 flex justify-end"
         >
           <motion.div

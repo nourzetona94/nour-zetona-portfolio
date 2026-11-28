@@ -23,11 +23,15 @@ export default async function LocaleHomePage({ params }: LocaleHomePageProps) {
 
   return (
     <>
-      <HeroSection locale={locale} />
+      <div data-surface="dark">
+        <HeroSection locale={locale} />
+      </div>
       <EditorialStatementSection locale={locale} />
       <SelectedWorkSection locale={locale} />
       <ExperienceSection locale={locale} />
-      <DarkFinaleSection locale={locale} />
+      <div data-surface="dark" className="bg-stone">
+        <DarkFinaleSection locale={locale} />
+      </div>
     </>
   );
 }

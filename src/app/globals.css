@@ -21,6 +21,7 @@
 @layer base {
   html {
     color-scheme: light;
+    cursor: none;
   }
 
   body {
@@ -35,6 +36,36 @@
   html[lang="ar"] body {
     font-family: var(--font-arabic);
   }
+}
+
+html.has-custom-cursor,
+html.has-custom-cursor * {
+  cursor: none !important;
+}
+
+@supports (-moz-appearance: none) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(14, 14, 16, 0.28) var(--color-canvas);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(14, 14, 16, 0.24);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(14, 14, 16, 0.54);
 }
 
 html.lenis,

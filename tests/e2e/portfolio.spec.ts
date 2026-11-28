@@ -49,6 +49,15 @@ test.describe("Nour Zetona Portfolio E2E Smoke Tests", () => {
     ).toBeVisible();
 
     const workSection = page.locator("#work");
+    await workSection.evaluate((el) =>
+      el.scrollIntoView({ behavior: "instant", block: "start" })
+    );
+    await expect(header).toHaveClass(/bg-\[#0B0B0D\]\/80/);
+    await expect(workSection).toHaveAttribute("data-surface", "dark");
+    await expect(workSection).toHaveCSS(
+      "background-color",
+      "rgb(11, 11, 13)"
+    );
     await expect(workSection).toContainText("Featured Work");
     await expect(workSection).toContainText("Meno");
     await expect(workSection).toContainText("QRHUB");
@@ -57,6 +66,10 @@ test.describe("Nour Zetona Portfolio E2E Smoke Tests", () => {
     await expect(workSection).toContainText("Head2toes.ae");
 
     const experienceSection = page.locator("#experience");
+    await experienceSection.evaluate((el) =>
+      el.scrollIntoView({ behavior: "instant", block: "start" })
+    );
+    await expect(header).toHaveClass(/bg-canvas\/85/);
     await expect(experienceSection).toContainText(
       "8 Years of Production Web Engineering"
     );
@@ -67,6 +80,32 @@ test.describe("Nour Zetona Portfolio E2E Smoke Tests", () => {
       .getByRole("button", { name: /Damascus University/i })
       .click();
     await expect(experienceSection).toContainText("Damascus, Syria");
+
+    // Verify Experience & Skills remove default blue (#2563EB / rgb(37, 99, 235))
+    const qrhubLink = experienceSection.getByRole("link", {
+      name: /qrhub\.io/i,
+    });
+    await expect(qrhubLink).toBeVisible();
+    const linkColor = await qrhubLink.evaluate(
+      (el) => getComputedStyle(el).color
+    );
+    expect(linkColor).not.toBe("rgb(37, 99, 235)");
+
+    const pillarNumber = experienceSection
+      .locator(".skill-pillar-header span")
+      .first();
+    await expect(pillarNumber).toBeVisible();
+    const pillarColor = await pillarNumber.evaluate(
+      (el) => getComputedStyle(el).color
+    );
+    expect(pillarColor).not.toBe("rgb(37, 99, 235)");
+
+    const gradIcon = experienceSection.locator("svg.lucide-graduation-cap");
+    await expect(gradIcon).toBeVisible();
+    const gradColor = await gradIcon.evaluate(
+      (el) => getComputedStyle(el).color
+    );
+    expect(gradColor).not.toBe("rgb(37, 99, 235)");
 
     const contactSection = page.locator("#contact");
     await expect(contactSection).toContainText("Let's work together");
@@ -178,10 +217,26 @@ test.describe("Nour Zetona Portfolio E2E Smoke Tests", () => {
       "lifted"
     );
 
+    await expect(page.locator("html")).toHaveClass(/has-custom-cursor/);
+    await expect(page.getByTestId("scroll-progress-bar")).toHaveCount(1);
+    const customCursor = page.getByTestId("custom-cursor");
+    await expect(customCursor).toHaveCount(1);
+
+    const aboutSection = page.locator("#about");
+    await aboutSection.scrollIntoViewIfNeeded();
+    await aboutSection.locator("h2").hover();
+    await expect(customCursor).toHaveAttribute("data-cursor-surface", "light");
+
     const workSection = page.locator("#work");
     await expect(
       workSection.getByRole("heading", { name: "Featured Work" })
     ).toBeVisible();
+
+    for (const indexLabel of ["01", "02", "03", "04", "05"]) {
+      await expect(
+        workSection.getByText(indexLabel, { exact: true })
+      ).toBeVisible();
+    }
 
     const menoButton = workSection.getByRole("button", { name: /Meno/i });
     const qrhubButton = workSection.getByRole("button", { name: /QRHUB/i });
@@ -210,10 +265,21 @@ test.describe("Nour Zetona Portfolio E2E Smoke Tests", () => {
     expect(qrhubBox).not.toBeNull();
     expect(menoBox!.width).toBeGreaterThan(qrhubBox!.width * 1.5);
 
+    // Hovering a regular link switches unified cursor to pointer mode
+    await page.locator("header nav a").first().hover();
+    await expect(customCursor).toHaveAttribute("data-cursor-mode", "pointer");
+
     await menoButton.scrollIntoViewIfNeeded();
     await menoButton.locator("img").hover();
+    await expect(customCursor).toHaveAttribute("data-cursor-surface", "dark");
+    await expect(customCursor).toHaveAttribute("data-cursor-mode", "view");
     const cursorPill = page.getByTestId("work-cursor-pill");
+    await expect(cursorPill).toHaveCount(1);
     await expect(cursorPill).toContainText("VIEW");
+    await expect(cursorPill).toHaveCSS(
+      "background-color",
+      "rgb(250, 250, 250)"
+    );
     await expect
       .poll(async () =>
         Number(
