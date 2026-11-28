@@ -1,37 +1,33 @@
 "use client";
 
-import { useEffect, useRef, type MouseEvent } from "react";
+import { useEffect, useRef } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useTranslations } from "next-intl";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
-import { usePortfolioDrawer } from "@/components/drawer/PortfolioDrawerContext";
+import { ArrowDownRight, ArrowUpRight, Globe } from "lucide-react";
+import { PRELOADER_LIFT_EVENT } from "@/components/motion/PagePreloader";
 import { useSmoothScroll } from "@/components/motion/SmoothScrollProvider";
-import { EditorialPortrait } from "@/components/sections/EditorialPortrait";
 import { SITE_CONFIG } from "@/content/site";
-import type { Locale } from "@/lib/i18n";
+import { cn } from "@/lib/cn";
+import { getDirection, type Locale } from "@/lib/i18n";
 
 interface HeroSectionProps {
   locale: Locale;
-  hasPortrait: boolean;
 }
 
-export function HeroSection({ locale, hasPortrait }: HeroSectionProps) {
+export function HeroSection({ locale }: HeroSectionProps) {
   const tHero = useTranslations("hero");
+  const tBrand = useTranslations("brand");
   const tContact = useTranslations("contact");
-  const { openConnect } = usePortfolioDrawer();
-  const { reducedMotion, scrollTo } = useSmoothScroll();
-
-  const rawHeadlineLines: unknown = tHero.raw("headlineLines");
-  const headlineLines = Array.isArray(rawHeadlineLines)
-    ? rawHeadlineLines.filter(
-        (line): line is string => typeof line === "string"
-      )
-    : [];
+  const dir = getDirection(locale);
+  const { reducedMotion } = useSmoothScroll();
 
   const sectionRef = useRef<HTMLElement | null>(null);
-  const headlineParallaxRef = useRef<HTMLDivElement | null>(null);
-  const portraitInnerRef = useRef<HTMLDivElement | null>(null);
+  const portraitScrollRef = useRef<HTMLDivElement | null>(null);
+  const portraitMountRef = useRef<HTMLDivElement | null>(null);
+  const nameScrollRef = useRef<HTMLDivElement | null>(null);
+  const nameRevealRef = useRef<HTMLHeadingElement | null>(null);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -40,187 +36,260 @@ export function HeroSection({ locale, hasPortrait }: HeroSectionProps) {
       return;
     }
 
+    const sectionEl = sectionRef.current;
+    const metaEls = sectionEl.querySelectorAll<HTMLElement>(".hero-meta-fade");
+    const alreadyLifted =
+      document.documentElement.dataset.preloaderState === "lifted";
+
+    let hasPlayed = false;
+    let fallbackTimer: number | null = null;
+
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        ".hero-reveal-line",
-        { yPercent: 110, opacity: 0 },
-        {
-          yPercent: 0,
-          opacity: 1,
-          duration: 0.95,
-          stagger: 0.1,
-          ease: "power4.out",
-          clearProps: "willChange",
+      if (!alreadyLifted) {
+        if (portraitMountRef.current) {
+          gsap.set(portraitMountRef.current, { scale: 1.07 });
         }
-      );
-
-      gsap.fromTo(
-        ".hero-fade",
-        { y: 20, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.8,
-          stagger: 0.08,
-          delay: 0.14,
-          ease: "power3.out",
+        if (nameRevealRef.current) {
+          gsap.set(nameRevealRef.current, { yPercent: 110 });
         }
-      );
+        if (metaEls.length > 0) {
+          gsap.set(metaEls, { opacity: 0, y: 18 });
+        }
+      }
 
-      if (portraitInnerRef.current) {
+      if (portraitScrollRef.current) {
         gsap.fromTo(
-          portraitInnerRef.current,
+          portraitScrollRef.current,
           { scale: 1, yPercent: 0 },
           {
             scale: 1.1,
-            yPercent: 4.5,
+            yPercent: 8,
             ease: "none",
             scrollTrigger: {
-              trigger: sectionRef.current,
+              trigger: sectionEl,
               start: "top top",
               end: "bottom top",
-              scrub: 0.5,
+              scrub: 0.6,
             },
           }
         );
       }
 
-      if (headlineParallaxRef.current) {
+      if (nameScrollRef.current) {
         gsap.fromTo(
-          headlineParallaxRef.current,
-          { y: 0 },
+          nameScrollRef.current,
+          { xPercent: 0 },
           {
-            y: -42,
+            xPercent: dir === "rtl" ? 5 : -5,
             ease: "none",
             scrollTrigger: {
-              trigger: sectionRef.current,
+              trigger: sectionEl,
               start: "top top",
               end: "bottom top",
-              scrub: 0.5,
+              scrub: 0.6,
             },
           }
         );
       }
     }, sectionRef);
 
-    return () => ctx.revert();
-  }, [locale, reducedMotion]);
+    const playEntrance = () => {
+      if (hasPlayed) {
+        return;
+      }
+      hasPlayed = true;
 
-  function handleWorkClick(event: MouseEvent<HTMLAnchorElement>) {
-    const targetId = SITE_CONFIG.sectionIds.work;
-    const targetEl = document.getElementById(targetId);
-    if (!targetEl) {
-      return;
+      ctx.add(() => {
+        if (portraitMountRef.current) {
+          gsap.fromTo(
+            portraitMountRef.current,
+            { scale: 1.07 },
+            {
+              scale: 1,
+              duration: 0.9,
+              ease: "power3.out",
+              overwrite: "auto",
+              clearProps: "transform,willChange",
+            }
+          );
+        }
+
+        if (nameRevealRef.current) {
+          gsap.fromTo(
+            nameRevealRef.current,
+            { yPercent: 110 },
+            {
+              yPercent: 0,
+              duration: 0.9,
+              ease: "power4.out",
+              overwrite: "auto",
+              clearProps: "transform,willChange",
+            }
+          );
+        }
+
+        if (metaEls.length > 0) {
+          gsap.fromTo(
+            metaEls,
+            { opacity: 0, y: 18 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.85,
+              stagger: 0.08,
+              delay: 0.08,
+              ease: "power3.out",
+              overwrite: "auto",
+              clearProps: "opacity,transform",
+            }
+          );
+        }
+      });
+    };
+
+    if (alreadyLifted) {
+      playEntrance();
+    } else {
+      window.addEventListener(PRELOADER_LIFT_EVENT, playEntrance, {
+        once: true,
+      });
+      fallbackTimer = window.setTimeout(playEntrance, 1400);
     }
 
-    event.preventDefault();
-    scrollTo(targetEl);
-    window.history.replaceState(null, "", `#${targetId}`);
-  }
+    return () => {
+      window.removeEventListener(PRELOADER_LIFT_EVENT, playEntrance);
+      if (fallbackTimer !== null) {
+        window.clearTimeout(fallbackTimer);
+      }
+      ctx.revert();
+    };
+  }, [dir, locale, reducedMotion]);
 
   return (
     <section
       ref={sectionRef}
-      className="relative flex min-h-[92svh] items-center overflow-hidden bg-stone pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24"
+      id="hero"
+      className="relative h-[100svh] min-h-[620px] w-full overflow-hidden bg-[#18181A] text-finale-ink"
     >
-      <div className="mx-auto grid w-full max-w-7xl items-center gap-12 px-6 sm:px-10 lg:grid-cols-12 lg:gap-16 lg:px-12">
-        {/* Start Column: Eyebrow, Bold Display Headline, Subcopy & Actions */}
+      {/* Full-Bleed Monochrome Studio Backdrop */}
+      <div
+        ref={portraitScrollRef}
+        className="pointer-events-none absolute inset-0 origin-bottom will-change-transform"
+      >
         <div
-          ref={headlineParallaxRef}
-          className="space-y-7 text-start will-change-transform lg:col-span-7"
+          ref={portraitMountRef}
+          className="relative h-full w-full will-change-transform"
         >
-          <p className="hero-fade font-mono text-xs uppercase text-ink-muted ltr:tracking-[0.2em] rtl:tracking-normal">
-            {tHero("eyebrow")}
-          </p>
+          <Image
+            src="/images/nour-zetona-hero-image.jpg"
+            alt={tHero("portraitAlt")}
+            fill
+            preload
+            sizes="100vw"
+            className="object-cover object-top grayscale"
+          />
+        </div>
+      </div>
 
-          <h1 className="text-[clamp(3.25rem,6.6vw,6rem)] font-bold text-ink ltr:leading-[1.0] ltr:tracking-[-0.04em] rtl:leading-[1.16] rtl:tracking-normal">
-            {headlineLines.map((line, index) => (
-              <span key={line} className="block overflow-hidden pb-[0.08em]">
-                <span className="hero-reveal-line block will-change-transform">
-                  {line}
-                  {index < headlineLines.length - 1 ? " " : ""}
-                </span>
+      {/* Contrast Scrims for Foreground Typography & Adaptive Transparent Navbar */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/45 via-black/15 to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,rgba(0,0,0,0.28)_100%)]"
+      />
+
+      {/* Foreground Composition */}
+      <div className="relative z-10 flex h-full flex-col justify-between pt-20 pb-5 sm:pt-24 sm:pb-7">
+        {/* Mid-height Floating Row */}
+        <div className="flex flex-1 items-end pb-5 md:items-center md:pb-0">
+          <div className="flex w-full items-center justify-between gap-6">
+            {/* Start Side (Desktop): Dark-Glass Location Pill Anchored Flush to Viewport Start */}
+            <div className="hero-meta-fade hidden items-center gap-4 rounded-e-full border border-s-0 border-white/15 bg-[#1C1D20]/85 py-3.5 ps-8 pe-5 text-finale-ink shadow-2xl shadow-black/25 backdrop-blur-md md:inline-flex">
+              <span className="max-w-[10.5rem] text-start text-sm font-medium leading-snug text-finale-ink">
+                {tHero("locatedIn")}
               </span>
-            ))}
-          </h1>
-
-          <p className="hero-fade max-w-xl text-base leading-relaxed text-ink-muted sm:text-lg">
-            {tHero("subcopy")}
-          </p>
-
-          <div className="hero-fade flex flex-wrap items-center gap-x-7 gap-y-4 pt-2">
-            <a
-              href={`#${SITE_CONFIG.sectionIds.work}`}
-              onClick={handleWorkClick}
-              className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-medium text-finale-ink transition-colors hover:bg-ink/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-stone"
-            >
-              <span>{tHero("primaryCta")}</span>
-              <ArrowDown className="h-4 w-4" aria-hidden="true" />
-            </a>
-
-            <button
-              type="button"
-              onClick={() => openConnect("contact")}
-              className="border-b border-ink/35 pb-0.5 text-sm font-medium text-ink transition-colors hover:border-ink hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-            >
-              {tHero("secondaryCta")}
-            </button>
-
-            <span
-              aria-hidden="true"
-              className="hidden h-4 w-px bg-hairline sm:inline-block"
-            />
-
-            <div className="flex items-center gap-5">
-              <a
-                href={SITE_CONFIG.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-sm text-ink-muted transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-              >
-                <span>{tContact("linkedinLabel")}</span>
-                <ArrowUpRight
-                  className="h-3.5 w-3.5 rtl:-scale-x-100"
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/10 text-finale-ink">
+                <Globe
+                  className={cn(
+                    "h-5 w-5",
+                    !reducedMotion && "animate-[spin_18s_linear_infinite]"
+                  )}
+                  strokeWidth={1.5}
                   aria-hidden="true"
                 />
-              </a>
+              </span>
+            </div>
 
-              <a
-                href={SITE_CONFIG.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-sm text-ink-muted transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-              >
-                <span>{tContact("githubLabel")}</span>
-                <ArrowUpRight
-                  className="h-3.5 w-3.5 rtl:-scale-x-100"
-                  aria-hidden="true"
-                />
-              </a>
+            {/* End Side: Crisp White Editorial Role, Stack & Links */}
+            <div className="flex w-full flex-col items-start gap-3 px-5 text-start drop-shadow-[0_1px_12px_rgba(0,0,0,0.35)] sm:px-8 md:ms-auto md:w-auto md:ps-0 md:pe-10 lg:pe-14">
+              <ArrowDownRight
+                className="hero-meta-fade mb-1 h-6 w-6 text-finale-ink/90 rtl:rotate-90"
+                strokeWidth={1.5}
+                aria-hidden="true"
+              />
+
+              <p className="hero-meta-fade text-2xl font-medium tracking-tight text-finale-ink lg:text-3xl">
+                {tHero("role")}
+              </p>
+
+              <p className="hero-meta-fade font-mono text-sm text-finale-ink/85 ltr:tracking-[0.03em] rtl:tracking-normal">
+                {tHero("meta")}
+              </p>
+
+              <div className="hero-meta-fade flex items-center gap-3.5 pt-1 text-sm font-medium text-finale-ink/90">
+                <a
+                  href={SITE_CONFIG.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                >
+                  <span>{tContact("linkedinLabel")}</span>
+                  <ArrowUpRight
+                    className="h-4 w-4 rtl:-scale-x-100"
+                    aria-hidden="true"
+                  />
+                </a>
+
+                <span aria-hidden="true" className="text-finale-ink/50">
+                  ·
+                </span>
+
+                <a
+                  href={SITE_CONFIG.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                >
+                  <span>{tContact("githubLabel")}</span>
+                  <ArrowUpRight
+                    className="h-4 w-4 rtl:-scale-x-100"
+                    aria-hidden="true"
+                  />
+                </a>
+              </div>
             </div>
           </div>
         </div>
 
-        {/* End Column: Sharp Editorial Portrait Frame & Quiet Metadata Caption */}
-        <div className="lg:col-span-5">
-          <figure className="mx-auto w-full max-w-[440px] lg:ms-auto lg:me-0">
-            <div className="aspect-[4/5] w-full overflow-hidden rounded-2xl border border-hairline bg-stone shadow-2xl shadow-ink/10">
-              <div
-                ref={portraitInnerRef}
-                className="h-full w-full will-change-transform"
+        {/* Bottom Edge: Single Monumental Display Name Sweeping Across Lower Blazer */}
+        <div className="w-full px-5 sm:px-8 lg:px-12">
+          <div ref={nameScrollRef} className="will-change-transform">
+            <div className="overflow-hidden pb-[0.08em]">
+              <h1
+                ref={nameRevealRef}
+                className="text-start text-[clamp(4.2rem,13vw,13.5rem)] font-bold text-finale-ink will-change-transform sm:whitespace-nowrap ltr:leading-[0.88] ltr:tracking-[-0.05em] rtl:leading-[1.06] rtl:tracking-normal"
               >
-                <EditorialPortrait
-                  hasPortrait={hasPortrait}
-                  alt={tHero("portraitAlt")}
-                  variant="hero"
-                  className="h-full w-full"
-                />
-              </div>
+                {tBrand("name")}
+              </h1>
             </div>
-            <figcaption className="mt-3.5 text-start font-mono text-xs text-ink-muted ltr:tracking-wide rtl:tracking-normal">
-              {tHero("portraitCaption")}
-            </figcaption>
-          </figure>
+          </div>
         </div>
       </div>
     </section>

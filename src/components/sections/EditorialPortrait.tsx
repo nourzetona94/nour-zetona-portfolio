@@ -66,8 +66,8 @@ export function EditorialPortrait({
           alt={alt}
           fill
           preload
-          sizes="(max-width: 1024px) 92vw, 42vw"
-          className="object-cover object-top"
+          sizes="(max-width: 768px) 90vw, 400px"
+          className="object-cover object-top grayscale"
           onError={() => setImgFailed(true)}
         />
       ) : (

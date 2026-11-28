@@ -1,20 +1,86 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  CheckCircle2,
+  ChevronDown,
+  X,
+} from "lucide-react";
 import { MenoOrderFlowDemo } from "@/components/case-study/MenoOrderFlowDemo";
-import { UnderTheHoodTabs } from "@/components/case-study/UnderTheHoodTabs";
+import { ProjectScreenshot } from "@/components/case-study/ProjectScreenshot";
 import { usePortfolioDrawer } from "@/components/drawer/PortfolioDrawerContext";
 import {
   getAdjacentProjects,
   getProjectBySlug,
   getProjectsUiCopy,
+  type ProjectsUiCopy,
 } from "@/content/projects";
+import { cn } from "@/lib/cn";
 import { getDirection, type Locale } from "@/lib/i18n";
 
 interface ProjectDrawerProps {
   locale: Locale;
+}
+
+interface MenoDemoSectionProps {
+  locale: Locale;
+  detailCopy: ProjectsUiCopy["detail"];
+  orderDemoCopy: ProjectsUiCopy["orderDemo"];
+}
+
+function MenoDemoSection({
+  locale,
+  detailCopy,
+  orderDemoCopy,
+}: MenoDemoSectionProps) {
+  const [expanded, setExpanded] = useState(true);
+
+  return (
+    <section className="space-y-5 rounded-2xl border border-hairline bg-stone/50 p-5 text-start sm:p-6">
+      <div className="flex flex-col justify-between gap-4 border-b border-hairline pb-4 sm:flex-row sm:items-center">
+        <div className="space-y-1.5">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-600/25 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] text-emerald-700">
+            <span
+              className="h-1.5 w-1.5 rounded-full bg-availability"
+              aria-hidden="true"
+            />
+            <span>{detailCopy.demoSectionBadge}</span>
+          </span>
+          <p className="text-sm font-medium text-ink">
+            {detailCopy.demoDisclaimer}
+          </p>
+        </div>
+
+        <button
+          type="button"
+          aria-expanded={expanded}
+          onClick={() => setExpanded((prev) => !prev)}
+          className="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-hairline bg-canvas px-4 py-2 font-mono text-xs text-ink transition-colors hover:border-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:self-center"
+        >
+          <span>
+            {expanded
+              ? detailCopy.demoCollapseLabel
+              : detailCopy.demoExpandLabel}
+          </span>
+          <ChevronDown
+            className={cn(
+              "h-3.5 w-3.5 transition-transform duration-200",
+              expanded && "rotate-180"
+            )}
+            aria-hidden="true"
+          />
+        </button>
+      </div>
+
+      {expanded ? (
+        <MenoOrderFlowDemo locale={locale} copy={orderDemoCopy} />
+      ) : null}
+    </section>
+  );
 }
 
 export function ProjectDrawer({ locale }: ProjectDrawerProps) {
@@ -69,128 +135,133 @@ export function ProjectDrawer({ locale }: ProjectDrawerProps) {
             {/* Sticky Drawer Header */}
             <header className="flex items-center justify-between gap-4 border-b border-hairline bg-canvas/90 px-6 py-4 backdrop-blur-md sm:px-10">
               <div className="min-w-0 text-start">
-                <p className="truncate font-mono text-[11px] uppercase tracking-widest text-accent">
-                  {project.eyebrow}
+                <p className="truncate font-mono text-xs uppercase text-ink-muted ltr:tracking-[0.16em] rtl:tracking-normal">
+                  {project.number} · {project.category}
                 </p>
               </div>
 
-              <div className="flex shrink-0 items-center gap-2.5">
+              <button
+                type="button"
+                onClick={closeProject}
+                aria-label={ui.detail.closeDrawerAriaLabel}
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-hairline bg-stone text-ink transition-colors hover:border-ink hover:bg-ink hover:text-finale-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </header>
+
+            {/* Scrollable Project Detail Body */}
+            <div
+              ref={scrollBodyRef}
+              data-lenis-prevent
+              className="flex-1 space-y-10 overflow-y-auto px-6 py-8 sm:px-10 sm:py-10"
+            >
+              {/* Crisp 16:10 Public Homepage Screenshot */}
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-finale-hairline bg-finale shadow-lg">
+                <ProjectScreenshot
+                  key={project.slug}
+                  project={project}
+                  fallbackCaption={ui.section.fallbackCaption}
+                  sizes="(max-width: 1024px) 100vw, 820px"
+                  eager
+                />
+              </div>
+
+              {/* Role/Attribution Badge + Title + 2-Line Overview */}
+              <div className="space-y-4 text-start">
+                <div className="flex flex-wrap items-center gap-3">
+                  <span className="inline-flex items-center rounded-full border border-hairline bg-stone px-3.5 py-1 font-mono text-xs text-ink-muted">
+                    {project.roleAttribution}
+                  </span>
+                  <span className="font-mono text-xs text-ink-muted">
+                    {project.year}
+                  </span>
+                </div>
+
+                <h2
+                  id="project-drawer-title"
+                  className="text-3xl font-bold text-ink sm:text-4xl ltr:tracking-[-0.03em] rtl:tracking-normal"
+                >
+                  {project.title}
+                </h2>
+
+                <p className="max-w-3xl text-base leading-relaxed text-ink-muted sm:text-lg">
+                  {project.overview}
+                </p>
+              </div>
+
+              {/* 3 Crisp Engineering Bullets */}
+              <div className="space-y-4 border-t border-hairline pt-6 text-start">
+                <h3 className="font-mono text-xs uppercase text-ink-muted ltr:tracking-[0.16em] rtl:tracking-normal">
+                  {ui.detail.highlightsTitle}
+                </h3>
+                <ul className="space-y-3">
+                  {project.bullets.map((bullet) => (
+                    <li
+                      key={bullet}
+                      className="flex items-start gap-3 text-sm leading-relaxed text-ink sm:text-base"
+                    >
+                      <CheckCircle2
+                        className="mt-1 h-4 w-4 shrink-0 text-availability"
+                        aria-hidden="true"
+                      />
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Tech Stack Pills & Primary Visit Live Site CTA */}
+              <div className="flex flex-col justify-between gap-6 border-t border-hairline pt-6 text-start sm:flex-row sm:items-end">
+                <div className="space-y-3">
+                  <h3 className="font-mono text-xs uppercase text-ink-muted ltr:tracking-[0.16em] rtl:tracking-normal">
+                    {ui.detail.stackTitle}
+                  </h3>
+                  <div className="flex flex-wrap gap-2">
+                    {project.stack.map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded-full border border-hairline bg-stone px-3 py-1 font-mono text-xs text-ink-muted"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
                 <a
                   href={project.publicUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hidden items-center gap-1.5 rounded-full border border-hairline bg-stone px-3.5 py-1.5 font-mono text-xs text-ink-muted transition-colors hover:border-ink hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:inline-flex"
+                  className="inline-flex shrink-0 items-center gap-2.5 self-start rounded-full border border-ink bg-ink px-6 py-3 text-sm font-medium text-canvas transition-colors hover:bg-ink/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:self-end"
                 >
-                  <span>{project.publicLabel}</span>
+                  <span>{ui.detail.visitLiveSiteCta}</span>
+                  <span
+                    dir="ltr"
+                    className="font-mono text-xs text-canvas/70"
+                  >
+                    ({project.publicLabel})
+                  </span>
                   <ArrowUpRight
-                    className="h-3.5 w-3.5 rtl:-scale-x-100"
+                    className="h-4 w-4 rtl:-scale-x-100"
                     aria-hidden="true"
                   />
                 </a>
-
-                <button
-                  type="button"
-                  onClick={closeProject}
-                  aria-label={ui.detail.closeDrawerAriaLabel}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-hairline bg-stone text-ink transition-colors hover:border-ink hover:bg-ink hover:text-finale-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                >
-                  <X className="h-4 w-4" aria-hidden="true" />
-                </button>
-              </div>
-            </header>
-
-            {/* Scrollable Case Study Content */}
-            <div
-              ref={scrollBodyRef}
-              data-lenis-prevent
-              className="flex-1 space-y-12 overflow-y-auto px-6 py-8 sm:px-10 sm:py-10"
-            >
-              <div className="space-y-6 text-start">
-                <div className="space-y-3">
-                  <h2
-                    id="project-drawer-title"
-                    className="text-2xl font-bold text-ink sm:text-4xl ltr:tracking-[-0.03em] rtl:tracking-normal"
-                  >
-                    {project.title}
-                  </h2>
-                  <p className="max-w-3xl text-base leading-relaxed text-ink-muted sm:text-lg">
-                    {project.subtitle}
-                  </p>
-                </div>
-
-                <dl className="grid gap-4 border-y border-hairline py-4 sm:grid-cols-4">
-                  <div className="space-y-1">
-                    <dt className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
-                      {ui.detail.roleLabel}
-                    </dt>
-                    <dd className="text-sm font-medium text-ink">
-                      {project.role} · {project.company}
-                    </dd>
-                  </div>
-                  <div className="space-y-1">
-                    <dt className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
-                      {ui.detail.periodLabel}
-                    </dt>
-                    <dd className="font-mono text-sm text-ink">
-                      {project.period}
-                    </dd>
-                  </div>
-                  <div className="space-y-1">
-                    <dt className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
-                      {ui.detail.locationLabel}
-                    </dt>
-                    <dd className="text-sm text-ink">{project.location}</dd>
-                  </div>
-                  <div className="space-y-1">
-                    <dt className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
-                      {ui.detail.liveLinkLabel}
-                    </dt>
-                    <dd>
-                      <a
-                        href={project.publicUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 font-mono text-xs text-accent hover:underline"
-                      >
-                        <span>{project.publicLabel}</span>
-                        <ArrowUpRight
-                          className="h-3.5 w-3.5 rtl:-scale-x-100"
-                          aria-hidden="true"
-                        />
-                      </a>
-                    </dd>
-                  </div>
-                </dl>
-
-                <div className="flex flex-wrap gap-2">
-                  {project.stack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded-full border border-hairline bg-stone px-3 py-1 font-mono text-xs text-ink-muted"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
               </div>
 
-              <UnderTheHoodTabs
-                key={`tabs-${project.slug}`}
-                project={project}
-                ui={ui.detail}
-                dir={dir}
-              />
-
-              {project.hasOrderFlowDemo ? (
-                <MenoOrderFlowDemo
+              {/* Conceptual UI Demo (Meno Only) */}
+              {project.hasInteractiveDemo ? (
+                <MenoDemoSection
                   key={`demo-${project.slug}`}
                   locale={locale}
-                  copy={ui.orderDemo}
+                  detailCopy={ui.detail}
+                  orderDemoCopy={ui.orderDemo}
                 />
               ) : null}
 
+              {/* Previous / Next Project Navigation */}
               <nav
-                aria-label={ui.detail.backToProjects}
+                aria-label={ui.detail.drawerNavAriaLabel}
                 className="grid gap-4 border-t border-hairline pt-8 sm:grid-cols-2"
               >
                 {adjacent.previous ? (
@@ -204,10 +275,10 @@ export function ProjectDrawer({ locale }: ProjectDrawerProps) {
                         className="h-3.5 w-3.5 rtl:rotate-180"
                         aria-hidden="true"
                       />
-                      <span>{ui.detail.previousCaseStudy}</span>
+                      <span>{ui.detail.previousProject}</span>
                     </p>
                     <p className="text-sm font-semibold text-ink transition-colors group-hover:text-accent">
-                      {adjacent.previous.title}
+                      {adjacent.previous.number} · {adjacent.previous.title}
                     </p>
                   </button>
                 ) : (
@@ -221,14 +292,14 @@ export function ProjectDrawer({ locale }: ProjectDrawerProps) {
                     className="group space-y-1 rounded-2xl border border-hairline bg-stone/60 p-5 text-end transition-colors hover:border-ink/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                   >
                     <p className="inline-flex items-center gap-1.5 font-mono text-xs text-ink-muted">
-                      <span>{ui.detail.nextCaseStudy}</span>
+                      <span>{ui.detail.nextProject}</span>
                       <ArrowRight
                         className="h-3.5 w-3.5 rtl:rotate-180"
                         aria-hidden="true"
                       />
                     </p>
                     <p className="text-sm font-semibold text-ink transition-colors group-hover:text-accent">
-                      {adjacent.next.title}
+                      {adjacent.next.number} · {adjacent.next.title}
                     </p>
                   </button>
                 ) : null}

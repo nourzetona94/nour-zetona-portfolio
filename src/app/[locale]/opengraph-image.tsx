@@ -144,7 +144,7 @@ export default function OpenGraphImage() {
               color: "#52525B",
             }}
           >
-            6+ years building Next.js App Router applications, multi-tenant
+            8 years building Next.js App Router applications, multi-tenant
             renderers (Meno, QRHUB), and enterprise Arabic/RTL platforms.
           </div>
         </div>

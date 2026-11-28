@@ -10,14 +10,15 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import type { Locale } from "@/lib/i18n";
 
+type NavTone = "hero" | "light" | "dark";
+
 interface NavbarProps {
   locale: Locale;
 }
 
 export function Navbar({ locale }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isOverDark, setIsOverDark] = useState(false);
+  const [navTone, setNavTone] = useState<NavTone>("hero");
 
   const pathname = usePathname() ?? "/";
   const { scrollTo } = useSmoothScroll();
@@ -26,13 +27,21 @@ export function Navbar({ locale }: NavbarProps) {
 
   useEffect(() => {
     const checkScroll = () => {
-      setIsScrolled(window.scrollY > 40);
       const contactEl = document.getElementById(SITE_CONFIG.sectionIds.contact);
       if (contactEl) {
         const rect = contactEl.getBoundingClientRect();
-        setIsOverDark(rect.top <= 72 && rect.bottom > 72);
+        if (rect.top <= 72 && rect.bottom > 72) {
+          setNavTone("dark");
+          return;
+        }
+      }
+
+      const heroEl = document.getElementById("hero");
+      const heroThreshold = (heroEl?.offsetHeight || window.innerHeight) * 0.8;
+      if (window.scrollY < heroThreshold) {
+        setNavTone("hero");
       } else {
-        setIsOverDark(false);
+        setNavTone("light");
       }
     };
 
@@ -66,15 +75,17 @@ export function Navbar({ locale }: NavbarProps) {
     }
   }
 
+  const isDarkTone = navTone === "hero" || navTone === "dark";
+
   return (
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-40 border-b transition-colors duration-300",
-        isOverDark
-          ? "border-finale-hairline bg-finale/85 text-finale-ink backdrop-blur-md"
-          : isScrolled
-            ? "border-hairline bg-canvas/85 text-ink backdrop-blur-md"
-            : "border-transparent bg-transparent text-ink"
+        navTone === "hero"
+          ? "border-transparent bg-transparent text-finale-ink"
+          : navTone === "dark"
+            ? "border-finale-hairline bg-finale/85 text-finale-ink backdrop-blur-md"
+            : "border-hairline bg-canvas/85 text-ink backdrop-blur-md"
       )}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-6 sm:px-10 lg:px-12">
@@ -82,7 +93,7 @@ export function Navbar({ locale }: NavbarProps) {
           href="/"
           className={cn(
             "rounded text-sm font-medium tracking-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
-            isOverDark ? "text-finale-ink" : "text-ink"
+            isDarkTone ? "text-finale-ink" : "text-ink"
           )}
         >
           {tBrand("name")}
@@ -99,9 +110,11 @@ export function Navbar({ locale }: NavbarProps) {
               onClick={(event) => handleAnchorClick(event, item.href)}
               className={cn(
                 "rounded text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
-                isOverDark
-                  ? "text-finale-muted hover:text-finale-ink"
-                  : "text-ink-muted hover:text-ink"
+                navTone === "hero"
+                  ? "text-finale-ink/85 hover:text-finale-ink"
+                  : navTone === "dark"
+                    ? "text-finale-muted hover:text-finale-ink"
+                    : "text-ink-muted hover:text-ink"
               )}
             >
               {tNav(item.labelKey)}
@@ -112,7 +125,7 @@ export function Navbar({ locale }: NavbarProps) {
         <div className="flex items-center gap-2">
           <LocaleSwitcher
             locale={locale}
-            tone={isOverDark ? "dark" : "light"}
+            tone={isDarkTone ? "dark" : "light"}
           />
 
           <button
@@ -126,9 +139,11 @@ export function Navbar({ locale }: NavbarProps) {
             }
             className={cn(
               "inline-flex h-8 w-8 items-center justify-center rounded-full border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent md:hidden",
-              isOverDark
-                ? "border-finale-hairline bg-finale-surface text-finale-ink"
-                : "border-hairline bg-canvas/80 text-ink"
+              navTone === "hero"
+                ? "border-finale-hairline bg-finale/45 text-finale-ink backdrop-blur-md"
+                : navTone === "dark"
+                  ? "border-finale-hairline bg-finale-surface text-finale-ink"
+                  : "border-hairline bg-canvas/80 text-ink"
             )}
           >
             {mobileMenuOpen ? (
@@ -143,8 +158,8 @@ export function Navbar({ locale }: NavbarProps) {
       <div
         className={cn(
           "border-t md:hidden",
-          isOverDark
-            ? "border-finale-hairline bg-finale/95 text-finale-ink"
+          isDarkTone
+            ? "border-finale-hairline bg-finale/95 text-finale-ink backdrop-blur-md"
             : "border-hairline bg-canvas/95 text-ink",
           mobileMenuOpen ? "block" : "hidden"
         )}
@@ -160,7 +175,7 @@ export function Navbar({ locale }: NavbarProps) {
               onClick={(event) => handleAnchorClick(event, item.href)}
               className={cn(
                 "rounded-xl px-3 py-2.5 text-start text-sm transition-colors",
-                isOverDark
+                isDarkTone
                   ? "text-finale-muted hover:bg-white/5 hover:text-finale-ink"
                   : "text-ink-muted hover:bg-stone hover:text-ink"
               )}

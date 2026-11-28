@@ -25,35 +25,36 @@
     "switchToArAria": "Switch language to Arabic"
   },
   "hero": {
-    "eyebrow": "SENIOR FRONTEND ENGINEER",
-    "headlineLines": ["Building fast,", "bilingual web", "products."],
-    "subcopy": "I'm Nour Zetona — 6+ years engineering production Next.js, TypeScript, and Arabic/RTL platforms for SaaS and e-commerce teams.",
-    "primaryCta": "Selected Work",
-    "secondaryCta": "Get in Touch",
-    "portraitAlt": "Editorial portrait of Nour Zetona, Senior Frontend Engineer",
-    "portraitCaption": "Sharjah, UAE · 6+ Years Experience"
+    "role": "Senior Frontend Engineer",
+    "meta": "8 Years · Next.js · TypeScript · GSAP",
+    "locatedIn": "Located in the UAE",
+    "portraitAlt": "Editorial portrait of Nour Zetona, Senior Frontend Engineer"
   },
   "about": {
     "eyebrow": "About",
     "title": "Engineering Precision Meets Bilingual Craft",
-    "statement": "Engineering fast, bilingual SaaS & e-commerce interfaces—turning multi-tenant architecture and Arabic RTL systems into effortless digital products.",
-    "summary": "Based in Sharjah, UAE, with a Computer Engineering degree and 6+ years of production web experience across UAE agencies, SaaS ecosystems, e-commerce, and enterprise Arabic media. I specialize in turning complex product logic—like multi-tenant rendering, delivery/pickup checkout flows, and full EN/Arabic RTL design systems—into fast, maintainable interfaces.",
-    "magneticCta": "Selected Work",
+    "statement": "I own the entire frontend—turning empty Next.js repos into fast, bilingual SaaS products.",
+    "summary": "I partner directly with backend engineers and founders to take products from an empty repository to production—owning admin dashboards, multi-tenant storefronts, checkout logic, and fluid motion.",
+    "magneticCta": "Explore Selected Work",
     "cvCta": "Download CV",
     "cvNotice": "CV PDF will be attached before launch — email nourzetona1994@gmail.com for a copy now.",
     "cvNoticeCloseLabel": "Dismiss CV notice",
-    "stats": {
-      "yearsValue": "6+ Years",
-      "yearsLabel": "Production Web",
-      "rtlValue": "EN / AR",
-      "rtlLabel": "Native RTL Systems",
-      "archValue": "Next.js · TS",
-      "archLabel": "Core Architecture"
-    },
     "educationLabel": "Education",
     "educationValue": "B.Sc. in Computer Engineering — Damascus University (2012 – 2017)",
     "locationLabel": "Location",
     "locationValue": "Sharjah, United Arab Emirates"
+  },
+  "work": {
+    "heading": "Featured Work",
+    "caption": "A selection of production SaaS platforms, interactive brand sites, and e-commerce experiences.",
+    "cursorView": "VIEW",
+    "meta": {
+      "meno": "NEXT.JS • TYPESCRIPT • RTL • BUILT AT EFFECTIVE",
+      "qrhub": "NEXT.JS • TYPESCRIPT • REST APIS • BUILT AT EFFECTIVE",
+      "igop": "WORDPRESS • ELEMENTOR PRO • GSAP • BUILT AT EFFECTIVE",
+      "fahhad-group": "WORDPRESS • ELEMENTOR PRO • GSAP • BUILT AT EFFECTIVE",
+      "head2toes": "WEBSITE ADMINISTRATOR • E-COMMERCE • 4,000+ SKUS"
+    }
   },
   "guestbook": {
     "eyebrow": "Visitor Signal",

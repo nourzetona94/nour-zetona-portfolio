@@ -7,7 +7,6 @@ import { useTranslations } from "next-intl";
 import { ArrowDown } from "lucide-react";
 import { MagneticButton } from "@/components/motion/MagneticButton";
 import { useSmoothScroll } from "@/components/motion/SmoothScrollProvider";
-import { DownloadCvButton } from "@/components/ui/DownloadCvButton";
 import { SITE_CONFIG } from "@/content/site";
 import type { Locale } from "@/lib/i18n";
 
@@ -23,15 +22,11 @@ export function EditorialStatementSection({
 
   const sectionRef = useRef<HTMLElement | null>(null);
   const statementRef = useRef<HTMLHeadingElement | null>(null);
+  const rightColumnRef = useRef<HTMLDivElement | null>(null);
+  const hairlineRef = useRef<HTMLDivElement | null>(null);
 
   const statement = tAbout("statement");
   const words = useMemo(() => statement.split(" "), [statement]);
-
-  const stats = [
-    { value: tAbout("stats.yearsValue"), label: tAbout("stats.yearsLabel") },
-    { value: tAbout("stats.rtlValue"), label: tAbout("stats.rtlLabel") },
-    { value: tAbout("stats.archValue"), label: tAbout("stats.archLabel") },
-  ];
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -43,25 +38,57 @@ export function EditorialStatementSection({
     const ctx = gsap.context(() => {
       const wordEls =
         statementRef.current?.querySelectorAll(".statement-word");
-      if (!wordEls || wordEls.length === 0) {
-        return;
+      if (wordEls && wordEls.length > 0) {
+        gsap.fromTo(
+          wordEls,
+          { opacity: 0.16 },
+          {
+            opacity: 1,
+            stagger: 0.08,
+            ease: "none",
+            scrollTrigger: {
+              trigger: statementRef.current,
+              start: "top 82%",
+              end: "bottom 42%",
+              scrub: 0.6,
+            },
+          }
+        );
       }
 
-      gsap.fromTo(
-        wordEls,
-        { opacity: 0.16 },
-        {
-          opacity: 1,
-          stagger: 0.08,
-          ease: "none",
+      if (rightColumnRef.current && hairlineRef.current) {
+        const revealItems =
+          rightColumnRef.current.querySelectorAll(".about-right-reveal");
+
+        const rightTl = gsap.timeline({
           scrollTrigger: {
-            trigger: statementRef.current,
-            start: "top 82%",
-            end: "bottom 42%",
-            scrub: 0.6,
+            trigger: rightColumnRef.current,
+            start: "top 85%",
+            once: true,
           },
+        });
+
+        rightTl.fromTo(
+          hairlineRef.current,
+          { scaleX: 0 },
+          { scaleX: 1, duration: 0.65, ease: "power3.out" }
+        );
+
+        if (revealItems.length > 0) {
+          rightTl.fromTo(
+            revealItems,
+            { y: 24, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.75,
+              stagger: 0.12,
+              ease: "power3.out",
+            },
+            "-=0.35"
+          );
         }
-      );
+      }
     }, sectionRef);
 
     return () => ctx.revert();
@@ -71,7 +98,7 @@ export function EditorialStatementSection({
     <section
       ref={sectionRef}
       id={SITE_CONFIG.sectionIds.about}
-      className="scroll-mt-20 border-b border-hairline bg-canvas py-28 text-ink sm:py-36 lg:py-44"
+      className="scroll-mt-20 border-b border-hairline bg-canvas py-20 text-ink sm:py-28 lg:py-32"
     >
       <div className="mx-auto grid max-w-7xl items-start gap-12 px-6 sm:px-10 lg:grid-cols-12 lg:gap-16 lg:px-12">
         <div className="space-y-8 text-start lg:col-span-7">
@@ -81,7 +108,7 @@ export function EditorialStatementSection({
 
           <h2
             ref={statementRef}
-            className="text-[clamp(2.25rem,4.4vw,4.25rem)] font-semibold text-ink ltr:leading-[1.12] ltr:tracking-[-0.035em] rtl:leading-[1.28] rtl:tracking-normal"
+            className="text-[clamp(1.85rem,3.2vw,3rem)] font-semibold text-ink ltr:leading-[1.18] ltr:tracking-[-0.03em] rtl:leading-[1.32] rtl:tracking-normal"
           >
             {words.map((word, index) => (
               <span key={`${index}-${word}`}>
@@ -90,42 +117,37 @@ export function EditorialStatementSection({
               </span>
             ))}
           </h2>
-
-          <dl className="mt-12 grid grid-cols-3 gap-6 border-t border-hairline pt-8 text-start">
-            {stats.map((stat) => (
-              <div key={stat.label} className="space-y-1.5">
-                <dt className="font-mono text-lg font-bold text-ink sm:text-xl">
-                  {stat.value}
-                </dt>
-                <dd className="text-xs text-ink-muted sm:text-sm">
-                  {stat.label}
-                </dd>
-              </div>
-            ))}
-          </dl>
         </div>
 
-        <div className="flex flex-col items-start gap-10 text-start lg:col-span-4 lg:col-start-9">
-          <p className="text-base leading-relaxed text-ink-muted sm:text-lg">
+        <div
+          ref={rightColumnRef}
+          className="flex flex-col items-start gap-8 text-start lg:col-span-4 lg:col-start-9"
+        >
+          <div
+            ref={hairlineRef}
+            className="h-px w-full origin-left bg-hairline rtl:origin-right"
+            aria-hidden="true"
+          />
+
+          <p className="about-right-reveal text-base leading-relaxed text-ink-muted sm:text-lg">
             {tAbout("summary")}
           </p>
 
-          <div className="flex flex-wrap items-center gap-6">
+          <div className="about-right-reveal flex flex-wrap items-center">
             <MagneticButton
+              strength={0.2}
               onClick={() => scrollTo(`#${SITE_CONFIG.sectionIds.work}`)}
-              className="h-36 w-36 rounded-full bg-ink text-sm font-medium text-finale-ink hover:bg-accent sm:h-44 sm:w-44"
-              innerClassName="flex-col gap-1.5 px-4 text-center"
+              className="group rounded-full border border-ink bg-ink px-6 py-3.5 text-sm font-medium text-canvas transition-[background-color,border-color,box-shadow] duration-300 ease-out hover:border-ink/85 hover:bg-ink/90 hover:shadow-md hover:shadow-ink/10"
+              innerClassName="gap-3"
             >
               <span>{tAbout("magneticCta")}</span>
-              <ArrowDown className="h-4 w-4" aria-hidden="true" />
+              <span
+                className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-canvas/12 transition-colors duration-300 group-hover:bg-canvas/20"
+                aria-hidden="true"
+              >
+                <ArrowDown className="h-3.5 w-3.5 transition-transform duration-300 ease-out group-hover:translate-y-0.5" />
+              </span>
             </MagneticButton>
-
-            <DownloadCvButton
-              label={tAbout("cvCta")}
-              notice={tAbout("cvNotice")}
-              closeLabel={tAbout("cvNoticeCloseLabel")}
-              email={SITE_CONFIG.email}
-            />
           </div>
         </div>
       </div>

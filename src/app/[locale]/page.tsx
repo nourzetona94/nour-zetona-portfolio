@@ -7,7 +7,6 @@ import { ExperienceSection } from "@/components/sections/ExperienceSection";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { SelectedWorkSection } from "@/components/sections/SelectedWorkSection";
 import { routing } from "@/i18n/routing";
-import { hasEditorialPortrait } from "@/lib/portrait";
 
 interface LocaleHomePageProps {
   params: Promise<{ locale: string }>;
@@ -21,15 +20,14 @@ export default async function LocaleHomePage({ params }: LocaleHomePageProps) {
   }
 
   setRequestLocale(locale);
-  const hasPortrait = hasEditorialPortrait();
 
   return (
     <>
-      <HeroSection locale={locale} hasPortrait={hasPortrait} />
+      <HeroSection locale={locale} />
       <EditorialStatementSection locale={locale} />
       <SelectedWorkSection locale={locale} />
       <ExperienceSection locale={locale} />
-      <DarkFinaleSection locale={locale} hasPortrait={hasPortrait} />
+      <DarkFinaleSection locale={locale} />
     </>
   );
 }

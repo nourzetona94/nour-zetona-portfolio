@@ -16,6 +16,7 @@ export interface ExperienceEntry {
 
 export interface SkillGroup {
   id: string;
+  number: string;
   title: string;
   skills: string[];
 }
@@ -48,9 +49,9 @@ const EXPERIENCE_CONTENT: Record<Locale, ExperienceContent> = {
   en: {
     id: EXPERIENCE_SECTION_ID,
     eyebrow: "Career & Education",
-    title: "6+ Years of Production Web Engineering",
+    title: "8 Years of Production Web Engineering",
     description:
-      "Delivering multi-tenant Next.js SaaS platforms, high-SKU e-commerce storefronts, and enterprise Arabic/RTL digital publishing across the UAE and MENA.",
+      "Delivering multi-tenant Next.js SaaS platforms, interactive GSAP brand sites, high-SKU e-commerce storefronts, and enterprise Arabic/RTL digital publishing across the UAE and MENA.",
     currentBadge: "Current",
     educationTypeBadge: "Degree",
     expandRoleAriaLabel: "Expand details",
@@ -72,11 +73,11 @@ const EXPERIENCE_CONTENT: Record<Locale, ExperienceContent> = {
         location: "United Arab Emirates",
         current: true,
         summary:
-          "Built the main websites for QRHUB and Meno alongside the dynamic multi-tenant Meno menu/storefront renderer using Next.js App Router, TypeScript, and Tailwind CSS.",
+          "Owned the complete frontend A-to-Z across QRHUB and Meno—spanning flagship SaaS websites, management dashboards, and multi-tenant dynamic renderers—alongside custom GSAP ScrollTrigger brand experiences for IGOP and Fahhad Group.",
         highlights: [
-          "Engineered ISR-cached multi-tenant storefronts hydrated from REST APIs",
-          "Implemented native EN / Arabic RTL design support and Delivery vs. Pickup checkout logic",
-          "Built QRHUB product and multi-industry solution pages with structured SEO metadata",
+          "Owned A-to-Z Next.js App Router, TypeScript, and Tailwind CSS delivery across QRHUB and Meno websites, dashboards, and dynamic renderers",
+          "Engineered ISR-cached multi-tenant storefronts over REST APIs with native EN / Arabic RTL parity and Delivery vs. Pickup checkout logic",
+          "Crafted custom GSAP ScrollTrigger brand storytelling and motion choreography on WordPress + Elementor Pro for IGOP and Fahhad Group",
         ],
         publicUrl: "https://qrhub.io/en/",
         publicLabel: "qrhub.io",
@@ -148,37 +149,40 @@ const EXPERIENCE_CONTENT: Record<Locale, ExperienceContent> = {
     skillGroups: [
       {
         id: "frontend",
+        number: "01",
         title: "Frontend & Architecture",
         skills: [
           "Next.js (App Router)",
           "React 19",
           "TypeScript (Strict)",
-          "REST APIs & ISR Caching",
           "Multi-Tenant Renderers",
-          "Arabic / RTL Systems",
+          "REST APIs & ISR Caching",
+          "Arabic / RTL Architecture",
         ],
       },
       {
         id: "ui-motion",
-        title: "UI & Motion",
+        number: "02",
+        title: "UI, Motion & Craft",
         skills: [
           "Tailwind CSS (Logical UI)",
-          "GSAP + ScrollTrigger & Lenis",
-          "Framer Motion (motion/react)",
+          "GSAP & ScrollTrigger",
+          "Framer Motion",
           "Design Systems",
-          "Interactive Drawers & Modals",
+          "WordPress & Elementor Pro",
           "Accessible Responsive UI",
         ],
       },
       {
-        id: "testing-devops",
-        title: "Testing, DevOps & AI Workflow",
+        id: "production-delivery",
+        number: "03",
+        title: "Production & Delivery",
         skills: [
-          "Zod Schema Validation",
+          "Git & GitHub Actions CI",
+          "Core Web Vitals & SEO",
+          "next-intl Localization",
           "Cloud Firestore (Spark)",
-          "Vitest & Playwright",
-          "Docker & GitHub Actions CI",
-          "Vercel Edge Hosting",
+          "Zod Schema Validation",
           "AI-Assisted Engineering",
         ],
       },
@@ -187,9 +191,9 @@ const EXPERIENCE_CONTENT: Record<Locale, ExperienceContent> = {
   ar: {
     id: EXPERIENCE_SECTION_ID,
     eyebrow: "المسيرة المهنية والتعليم",
-    title: "خبرة تتجاوز 6 سنوات في هندسة الويب الإنتاجية",
+    title: "8 سنوات في هندسة الويب الإنتاجية",
     description:
-      "بناء منصات SaaS متعددة المستأجرين بـ Next.js، ومتاجر إلكترونية واسعة الكتالوج، ومنصات إعلام عربي مؤسسية في الإمارات والشرق الأوسط.",
+      "بناء منصات SaaS متعددة المستأجرين بـ Next.js، ومواقع علامات تجارية تفاعلية بـ GSAP، ومتاجر إلكترونية واسعة الكتالوج، ومنصات نشر عربي مؤسسية في الإمارات والشرق الأوسط.",
     currentBadge: "حالياً",
     educationTypeBadge: "شهادة جامعية",
     expandRoleAriaLabel: "عرض التفاصيل",
@@ -211,11 +215,11 @@ const EXPERIENCE_CONTENT: Record<Locale, ExperienceContent> = {
         location: "الإمارات العربية المتحدة",
         current: true,
         summary:
-          "بناء المواقع الرئيسية لمنصتي QRHUB وMeno إلى جانب المحرك الديناميكي متعدد المستأجرين لمنصة Meno باستخدام Next.js App Router وTypeScript وTailwind CSS.",
+          "تولي بناء الواجهة الأمامية بالكامل لمنصتي QRHUB وMeno—شاملة المواقع الرئيسية ولوحات التحكم والمحركات الديناميكية متعددة المستأجرين—إلى جانب تجارب العلامات التجارية التفاعلية بـ GSAP ScrollTrigger لموقعي IGOP ومجموعة فهاد.",
         highlights: [
-          "تطوير واجهات متاجر متعددة المستأجرين بتخزين ISR وجلب بيانات REST APIs",
-          "تنفيذ دعم اللغة العربية RTL وتنسيق العملات ومنطق التوصيل مقابل الاستلام",
-          "بناء صفحات منتجات QRHUB وحلول القطاعات مع بيانات SEO منظمة",
+          "قيادة تنفيذ الواجهات الأمامية بالكامل بـ Next.js App Router وTypeScript وTailwind CSS عبر مواقع ولوحات تحكم ومحركات QRHUB وMeno",
+          "هندسة واجهات متاجر متعددة المستأجرين بتخزين ISR عبر REST APIs مع توافق أصلي للإنجليزية والعربية RTL ومنطق التوصيل مقابل الاستلام",
+          "تطوير سرد بصري وحركات GSAP ScrollTrigger مخصصة فوق WordPress وElementor Pro لموقعي IGOP ومجموعة فهاد (Fahhad Group)",
         ],
         publicUrl: "https://qrhub.io/en/",
         publicLabel: "qrhub.io",
@@ -287,37 +291,40 @@ const EXPERIENCE_CONTENT: Record<Locale, ExperienceContent> = {
     skillGroups: [
       {
         id: "frontend",
+        number: "01",
         title: "الواجهات الأمامية والمعمارية",
         skills: [
           "Next.js (App Router)",
           "React 19",
           "TypeScript (Strict)",
-          "REST APIs وISR Caching",
-          "منصات متعددة المستأجرين",
-          "أنظمة العربية / RTL",
+          "محركات متعددة المستأجرين",
+          "REST APIs وتخزين ISR",
+          "معمارية العربية / RTL",
         ],
       },
       {
         id: "ui-motion",
-        title: "تصميم الواجهات والحركة",
+        number: "02",
+        title: "الواجهات والحركة والإتقان البصري",
         skills: [
           "Tailwind CSS (خصائص منطقية)",
-          "GSAP وScrollTrigger وLenis",
-          "Framer Motion (motion/react)",
+          "GSAP وScrollTrigger",
+          "Framer Motion",
           "أنظمة التصميم (Design Systems)",
-          "النوافذ والقوائم التفاعلية",
+          "WordPress وElementor Pro",
           "واجهات متجاوبة وسهلة الوصول",
         ],
       },
       {
-        id: "testing-devops",
-        title: "الاختبارات وDevOps وسير عمل AI",
+        id: "production-delivery",
+        number: "03",
+        title: "الإنتاجية والتسليم الهندسي",
         skills: [
-          "التحقق بـ Zod",
+          "Git وGitHub Actions CI",
+          "أداء الويب Core Web Vitals وSEO",
+          "التوطين عبر next-intl",
           "Cloud Firestore (Spark)",
-          "Vitest وPlaywright",
-          "Docker وGitHub Actions CI",
-          "استضافة Vercel Edge",
+          "التحقق من المخططات بـ Zod",
           "الهندسة المعززة بالذكاء الاصطناعي",
         ],
       },

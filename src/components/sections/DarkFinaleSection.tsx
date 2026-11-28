@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useTranslations } from "next-intl";
@@ -8,7 +9,6 @@ import { ArrowUpRight, BookOpenText, Mail, MessageSquare } from "lucide-react";
 import { usePortfolioDrawer } from "@/components/drawer/PortfolioDrawerContext";
 import { MagneticButton } from "@/components/motion/MagneticButton";
 import { useSmoothScroll } from "@/components/motion/SmoothScrollProvider";
-import { EditorialPortrait } from "@/components/sections/EditorialPortrait";
 import { CopyEmailButton } from "@/components/ui/CopyEmailButton";
 import { UaeClock } from "@/components/ui/UaeClock";
 import { ViewCounter } from "@/components/ui/ViewCounter";
@@ -18,13 +18,9 @@ import { getDirection, type Locale } from "@/lib/i18n";
 
 interface DarkFinaleSectionProps {
   locale: Locale;
-  hasPortrait: boolean;
 }
 
-export function DarkFinaleSection({
-  locale,
-  hasPortrait,
-}: DarkFinaleSectionProps) {
+export function DarkFinaleSection({ locale }: DarkFinaleSectionProps) {
   const tFinale = useTranslations("finale");
   const tContact = useTranslations("contact");
   const tFooter = useTranslations("footer");
@@ -185,11 +181,16 @@ export function DarkFinaleSection({
               >
                 <span className="block overflow-hidden pb-[0.06em]">
                   <span className="finale-reveal-line inline-flex flex-wrap items-center gap-4 will-change-transform sm:gap-6">
-                    <span aria-hidden="true" className="inline-flex">
-                      <EditorialPortrait
-                        hasPortrait={hasPortrait}
+                    <span
+                      aria-hidden="true"
+                      className="relative inline-flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full border border-finale-hairline bg-finale-surface align-middle sm:h-20 sm:w-20"
+                    >
+                      <Image
+                        src="/images/nour-zetona-hero-image.jpg"
                         alt=""
-                        variant="avatar"
+                        fill
+                        sizes="80px"
+                        className="object-cover object-top"
                       />
                     </span>
                     <span>{tFinale("headingLine1")} </span>

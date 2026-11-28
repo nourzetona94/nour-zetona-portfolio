@@ -13,6 +13,7 @@ import { PortfolioDrawerProvider } from "@/components/drawer/PortfolioDrawerCont
 import { ProjectDrawer } from "@/components/drawer/ProjectDrawer";
 import { Navbar } from "@/components/layout/Navbar";
 import { MotionProvider } from "@/components/motion/MotionProvider";
+import { PagePreloader } from "@/components/motion/PagePreloader";
 import { SmoothScrollProvider } from "@/components/motion/SmoothScrollProvider";
 import { routing } from "@/i18n/routing";
 import { cn } from "@/lib/cn";
@@ -119,6 +120,7 @@ export default async function LocaleLayout({
         <NextIntlClientProvider locale={locale} messages={messages}>
           <MotionProvider>
             <SmoothScrollProvider locale={locale}>
+              <PagePreloader />
               <PortfolioDrawerProvider>
                 <Navbar locale={locale} />
                 <main className="flex-1">{children}</main>
