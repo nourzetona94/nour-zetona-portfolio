@@ -112,13 +112,17 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       dir={direction}
+      suppressHydrationWarning
       className={cn(
         geistSans.variable,
         geistMono.variable,
         ibmPlexArabic.variable
       )}
     >
-      <body className="flex min-h-screen flex-col bg-canvas text-ink antialiased selection:bg-accent/20 selection:text-ink">
+      <body
+        suppressHydrationWarning
+        className="flex min-h-screen flex-col bg-canvas text-ink antialiased selection:bg-accent/20 selection:text-ink"
+      >
         <NextIntlClientProvider locale={locale} messages={messages}>
           <MotionProvider>
             <SmoothScrollProvider locale={locale}>

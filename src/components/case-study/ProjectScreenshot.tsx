@@ -30,6 +30,7 @@ export function ProjectScreenshot({
           src={project.screenshotSrc}
           alt={project.screenshotAlt}
           fill
+          quality={90}
           sizes={sizes}
           loading={eager ? "eager" : "lazy"}
           className="object-cover object-top"

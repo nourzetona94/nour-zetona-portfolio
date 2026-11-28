@@ -8,6 +8,7 @@ interface CopyEmailButtonProps {
   email: string;
   copyLabel: string;
   copiedLabel: string;
+  variant?: "pill" | "icon";
   className?: string;
 }
 
@@ -15,6 +16,7 @@ export function CopyEmailButton({
   email,
   copyLabel,
   copiedLabel,
+  variant = "pill",
   className,
 }: CopyEmailButtonProps) {
   const [copied, setCopied] = useState(false);
@@ -32,6 +34,27 @@ export function CopyEmailButton({
     } catch {
       setCopied(false);
     }
+  }
+
+  if (variant === "icon") {
+    return (
+      <button
+        type="button"
+        onClick={handleCopy}
+        aria-label={copied ? copiedLabel : copyLabel}
+        title={copied ? copiedLabel : copyLabel}
+        className={cn(
+          "inline-flex h-7 w-7 items-center justify-center rounded-full text-finale-muted transition-colors hover:bg-white/10 hover:text-finale-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
+          className
+        )}
+      >
+        {copied ? (
+          <Check className="h-3.5 w-3.5 text-availability" aria-hidden="true" />
+        ) : (
+          <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+        )}
+      </button>
+    );
   }
 
   return (

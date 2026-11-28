@@ -5,14 +5,14 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useTranslations } from "next-intl";
-import { ArrowUpRight, Mail, MessageSquare } from "lucide-react";
+import { ArrowUpRight, Mail, Phone } from "lucide-react";
 import { usePortfolioDrawer } from "@/components/drawer/PortfolioDrawerContext";
 import { MagneticButton } from "@/components/motion/MagneticButton";
 import { useSmoothScroll } from "@/components/motion/SmoothScrollProvider";
 import { CopyEmailButton } from "@/components/ui/CopyEmailButton";
 import { UaeClock } from "@/components/ui/UaeClock";
 import { ViewCounter } from "@/components/ui/ViewCounter";
-import { SITE_CONFIG } from "@/content/site";
+import { PORTFOLIO_REPO_URL, SITE_CONFIG } from "@/content/site";
 import { cn } from "@/lib/cn";
 import type { Locale } from "@/lib/i18n";
 
@@ -120,7 +120,7 @@ export function DarkFinaleSection({ locale }: DarkFinaleSectionProps) {
                     className="relative inline-flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full border border-finale-hairline bg-finale-surface align-middle sm:h-20 sm:w-20"
                   >
                     <Image
-                      src="/images/nour-zetona-hero-image.jpg"
+                      src="/images/nour-zetona-hero-image.webp"
                       alt=""
                       fill
                       sizes="80px"
@@ -138,44 +138,60 @@ export function DarkFinaleSection({ locale }: DarkFinaleSectionProps) {
             </h2>
           </div>
 
-          {/* Hairline Divider + Overlapping Magnetic Cobalt CTA */}
+          {/* Hairline Divider + Overlapping Magnetic Cobalt CTA (Desktop) / Full-Width Pill (Mobile) */}
           <div className="relative mt-16 border-t border-finale-hairline pt-12 sm:mt-24 sm:pt-16">
-            <div className="mb-10 flex justify-end sm:absolute sm:end-10 sm:-top-22 sm:mb-0 lg:end-16">
+            <div className="hidden md:absolute md:end-10 md:-top-22 md:flex lg:end-16">
               <MagneticButton
                 onClick={openConnect}
-                className="h-36 w-36 rounded-full bg-accent text-sm font-medium text-white shadow-xl shadow-accent/25 hover:bg-accent/90 sm:h-44 sm:w-44"
+                className="h-44 w-44 rounded-full bg-accent text-sm font-medium text-white shadow-xl shadow-accent/25 hover:bg-accent/90"
                 innerClassName="px-4 text-center"
               >
                 {tFinale("magneticCta")}
               </MagneticButton>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 text-start">
-              <a
-                href={`mailto:${SITE_CONFIG.email}`}
-                className="inline-flex items-center gap-2 rounded-full border border-finale-hairline bg-finale-surface px-5 py-3 font-mono text-xs text-finale-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:text-sm"
-              >
-                <Mail className="h-4 w-4 text-accent" aria-hidden="true" />
-                <span>{SITE_CONFIG.email}</span>
-              </a>
-
-              <CopyEmailButton
-                email={SITE_CONFIG.email}
-                copyLabel={tContact("copyEmailLabel")}
-                copiedLabel={tContact("copiedLabel")}
-              />
-
+            <div className="mb-6 md:hidden">
               <button
                 type="button"
                 onClick={openConnect}
-                className="inline-flex items-center gap-2 rounded-full border border-finale-hairline bg-transparent px-5 py-3 text-sm font-medium text-finale-ink transition-colors hover:border-finale-ink hover:bg-finale-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="w-full rounded-full bg-accent px-6 py-4 text-center text-sm font-medium text-[#FAFAFA] shadow-lg shadow-accent/25 transition-colors hover:bg-accent/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-finale"
               >
-                <MessageSquare
-                  className="h-4 w-4 text-accent"
-                  aria-hidden="true"
-                />
-                <span>{tFinale("openContactLabel")}</span>
+                {tFinale("magneticCta")}
               </button>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 text-start">
+              <div className="inline-flex items-center gap-1 rounded-full border border-finale-hairline bg-finale-surface py-2 ps-5 pe-2 transition-colors hover:border-accent/60">
+                <a
+                  href={`mailto:${SITE_CONFIG.email}`}
+                  className="inline-flex items-center gap-2 py-1 font-mono text-xs text-finale-ink transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:text-sm"
+                >
+                  <Mail className="h-4 w-4 text-accent" aria-hidden="true" />
+                  <span dir="ltr">{SITE_CONFIG.email}</span>
+                </a>
+
+                <span
+                  aria-hidden="true"
+                  className="mx-1 h-4 w-px bg-finale-hairline"
+                />
+
+                <CopyEmailButton
+                  variant="icon"
+                  email={SITE_CONFIG.email}
+                  copyLabel={tContact("copyEmailLabel")}
+                  copiedLabel={tContact("copiedLabel")}
+                />
+              </div>
+
+              <a
+                href={SITE_CONFIG.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-finale-hairline bg-finale-surface px-5 py-3 font-mono text-xs text-finale-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:text-sm"
+              >
+                <Phone className="h-4 w-4 text-accent" aria-hidden="true" />
+                <span dir="ltr">{SITE_CONFIG.phoneDisplay}</span>
+              </a>
             </div>
           </div>
 
@@ -224,7 +240,7 @@ export function DarkFinaleSection({ locale }: DarkFinaleSectionProps) {
               </a>
 
               <a
-                href={SITE_CONFIG.githubUrl}
+                href={PORTFOLIO_REPO_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-sm text-finale-ink transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"

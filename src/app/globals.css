@@ -21,7 +21,6 @@
 @layer base {
   html {
     color-scheme: light;
-    cursor: none;
   }
 
   body {
@@ -39,9 +38,12 @@
 }
 
 html.has-custom-cursor,
-html.has-custom-cursor * {
+html.has-custom-cursor *,
+html.has-custom-cursor *::before,
+html.has-custom-cursor *::after {
   cursor: none !important;
 }
+
 
 @supports (-moz-appearance: none) {
   html {

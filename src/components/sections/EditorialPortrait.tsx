@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { cn } from "@/lib/cn";
 
-const EDITORIAL_PORTRAIT_PATH = "/images/nour-zetona-hero-image.jpg";
+const EDITORIAL_PORTRAIT_PATH = "/images/nour-zetona-hero-image.webp";
 
 interface EditorialPortraitProps {
   hasPortrait: boolean;

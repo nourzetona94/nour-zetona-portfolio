@@ -178,7 +178,7 @@ const EXPERIENCE_CONTENT: Record<Locale, ExperienceContent> = {
         number: "03",
         title: "Production & Delivery",
         skills: [
-          "Git & GitHub Actions CI",
+          "Git, GitHub & GitLab Workflows",
           "Core Web Vitals & SEO",
           "next-intl Localization",
           "Cloud Firestore (Spark)",
@@ -320,7 +320,7 @@ const EXPERIENCE_CONTENT: Record<Locale, ExperienceContent> = {
         number: "03",
         title: "الإنتاجية والتسليم الهندسي",
         skills: [
-          "Git وGitHub Actions CI",
+          "إدارة Git وGitHub وGitLab",
           "أداء الويب Core Web Vitals وSEO",
           "التوطين عبر next-intl",
           "Cloud Firestore (Spark)",

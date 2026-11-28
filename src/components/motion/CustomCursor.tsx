@@ -222,10 +222,10 @@ export function CustomCursor({ locale }: CustomCursorProps) {
 
       if (nextMode === "pointer") {
         gsap.to(dotEl, {
-          scale: 0.25,
-          opacity: 0,
-          duration: 0.2,
-          ease: "power2.out",
+          scale: 1,
+          opacity: 1,
+          duration: 0.24,
+          ease: "power3.out",
           overwrite: "auto",
         });
         gsap.to(ringEl, {

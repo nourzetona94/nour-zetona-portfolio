@@ -29,11 +29,17 @@ export function ExperienceSection({ locale }: ExperienceSectionProps) {
     }
 
     const ctx = gsap.context(() => {
+      const getRevealStart = () =>
+        window.matchMedia("(max-width: 767px)").matches
+          ? "top 96%"
+          : "top 88%";
+
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: skillsRef.current,
-          start: "top 88%",
+          start: getRevealStart,
           toggleActions: "play none none reverse",
+          invalidateOnRefresh: true,
         },
       });
 

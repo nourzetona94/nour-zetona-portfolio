@@ -8,7 +8,7 @@ import { useTranslations } from "next-intl";
 import { ArrowDownRight, ArrowUpRight, Globe } from "lucide-react";
 import { PRELOADER_LIFT_EVENT } from "@/components/motion/PagePreloader";
 import { useSmoothScroll } from "@/components/motion/SmoothScrollProvider";
-import { SITE_CONFIG } from "@/content/site";
+import { PORTFOLIO_REPO_URL, SITE_CONFIG } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { getDirection, type Locale } from "@/lib/i18n";
 
@@ -180,13 +180,23 @@ export function HeroSection({ locale }: HeroSectionProps) {
           ref={portraitMountRef}
           className="relative h-full w-full will-change-transform"
         >
+          {/* Desktop Widescreen Studio Portrait (>= md) */}
           <Image
-            src="/images/nour-zetona-hero-image.jpg"
+            src="/images/nour-zetona-hero-image.webp"
             alt={tHero("portraitAlt")}
             fill
-            preload
             sizes="100vw"
-            className="object-cover object-top grayscale"
+            fetchPriority="high"
+            className="hidden object-cover object-top grayscale md:block"
+          />
+          {/* Mobile Vertical Studio Portrait (< md) */}
+          <Image
+            src="/images/nour-zetona-hero-mobile.webp"
+            alt={tHero("portraitAlt")}
+            fill
+            sizes="180vw"
+            fetchPriority="high"
+            className="block object-cover object-top grayscale md:hidden"
           />
         </div>
       </div>
@@ -262,7 +272,7 @@ export function HeroSection({ locale }: HeroSectionProps) {
                 </span>
 
                 <a
-                  href={SITE_CONFIG.githubUrl}
+                  href={PORTFOLIO_REPO_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"

@@ -76,11 +76,6 @@ test.describe("Nour Zetona Portfolio E2E Smoke Tests", () => {
     await expect(experienceSection).toContainText("Effective");
     await expect(experienceSection).toContainText("Damascus University");
 
-    await experienceSection
-      .getByRole("button", { name: /Damascus University/i })
-      .click();
-    await expect(experienceSection).toContainText("Damascus, Syria");
-
     // Verify Experience & Skills remove default blue (#2563EB / rgb(37, 99, 235))
     const qrhubLink = experienceSection.getByRole("link", {
       name: /qrhub\.io/i,
@@ -90,6 +85,11 @@ test.describe("Nour Zetona Portfolio E2E Smoke Tests", () => {
       (el) => getComputedStyle(el).color
     );
     expect(linkColor).not.toBe("rgb(37, 99, 235)");
+
+    await experienceSection
+      .getByRole("button", { name: /Damascus University/i })
+      .click();
+    await expect(experienceSection).toContainText("Damascus, Syria");
 
     const pillarNumber = experienceSection
       .locator(".skill-pillar-header span")
@@ -265,12 +265,17 @@ test.describe("Nour Zetona Portfolio E2E Smoke Tests", () => {
     expect(qrhubBox).not.toBeNull();
     expect(menoBox!.width).toBeGreaterThan(qrhubBox!.width * 1.5);
 
-    // Hovering a regular link switches unified cursor to pointer mode
-    await page.locator("header nav a").first().hover();
+    // Hovering a regular link switches unified cursor to pointer mode and keeps native cursor hidden
+    const firstNavLink = page.locator("header nav a").first();
+    await firstNavLink.hover();
     await expect(customCursor).toHaveAttribute("data-cursor-mode", "pointer");
+    await expect(firstNavLink).toHaveCSS("cursor", "none");
 
     await menoButton.scrollIntoViewIfNeeded();
-    await menoButton.locator("img").hover();
+    const menoImg = menoButton.locator("img");
+    await menoImg.hover();
+    await expect(menoButton).toHaveCSS("cursor", "none");
+    await expect(menoImg).toHaveCSS("cursor", "none");
     await expect(customCursor).toHaveAttribute("data-cursor-surface", "dark");
     await expect(customCursor).toHaveAttribute("data-cursor-mode", "view");
     const cursorPill = page.getByTestId("work-cursor-pill");
@@ -324,12 +329,107 @@ test.describe("Nour Zetona Portfolio E2E Smoke Tests", () => {
       .click();
     await expect(connectDialog).toBeHidden();
 
-    await contactSection.getByRole("button", { name: "Send Message" }).click();
+    await expect(
+      contactSection.getByRole("button", { name: "Send Message" })
+    ).toHaveCount(0);
+    await expect(
+      contactSection.getByRole("link", { name: "nourzetona1994@gmail.com" })
+    ).toHaveAttribute("href", "mailto:nourzetona1994@gmail.com");
+    await expect(
+      contactSection.getByRole("button", { name: "Copy email" })
+    ).toBeVisible();
+    await expect(
+      contactSection.getByRole("link", { name: "+971 50 518 4410" })
+    ).toHaveAttribute("href", "https://wa.me/971505184410");
+    await expect(
+      contactSection.getByRole("link", { name: "GitHub" })
+    ).toHaveAttribute(
+      "href",
+      "https://github.com/nourzetona94/nour-zetona-portfolio"
+    );
+  });
+
+  test("renders fullscreen mobile menu, mobile scroll reveals, and full-width Dark Finale CTA at 390px", async ({
+    page,
+  }) => {
+    const consoleErrors: string[] = [];
+    page.on("pageerror", (error) => consoleErrors.push(error.message));
+    page.on("console", (msg) => {
+      if (msg.type() === "error") {
+        consoleErrors.push(msg.text());
+      }
+    });
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/en", { waitUntil: "networkidle" });
+
+    await page.getByRole("button", { name: "Open navigation menu" }).click();
+
+    const mobileMenu = page.getByTestId("mobile-menu-overlay");
+    await expect(mobileMenu).toBeVisible();
+    await expect
+      .poll(() =>
+        page.evaluate(() => getComputedStyle(document.body).overflow)
+      )
+      .toBe("hidden");
+
+    for (const item of ["01", "02", "03", "04"]) {
+      await expect(mobileMenu.getByText(item, { exact: true })).toBeVisible();
+    }
+    await expect(
+      mobileMenu.getByRole("link", { name: "LinkedIn" })
+    ).toBeVisible();
+    await expect(
+      mobileMenu.getByRole("link", { name: "GitHub" })
+    ).toBeVisible();
+    await expect(
+      mobileMenu.getByRole("link", { name: "nourzetona1994@gmail.com" })
+    ).toBeVisible();
+
+    await mobileMenu.getByRole("link", { name: /Work/i }).click();
+    await expect(mobileMenu).toBeHidden();
+    await expect
+      .poll(() =>
+        page.evaluate(() => document.body.style.overflow)
+      )
+      .toBe("");
+
+    const workSection = page.locator("#work");
+    const qrhubHeading = workSection.getByRole("heading", { name: "QRHUB" });
+    await qrhubHeading.scrollIntoViewIfNeeded();
+    await expect(qrhubHeading).toBeVisible();
+
+    const head2toesHeading = workSection.getByRole("heading", {
+      name: "Head2toes.ae",
+    });
+    await head2toesHeading.scrollIntoViewIfNeeded();
+    await expect(head2toesHeading).toBeVisible();
+
+    const stackItem = page
+      .locator("#experience")
+      .getByText("Next.js (App Router)");
+    await stackItem.scrollIntoViewIfNeeded();
+    await expect(stackItem).toBeVisible();
+
+    const contactSection = page.locator("#contact");
+    const mobileCta = contactSection.getByRole("button", {
+      name: "Get in Touch",
+    });
+    await mobileCta.scrollIntoViewIfNeeded();
+    await expect(mobileCta).toBeVisible();
+    const ctaBox = await mobileCta.boundingBox();
+    expect(ctaBox).not.toBeNull();
+    expect(ctaBox!.width).toBeGreaterThan(300);
+
+    await mobileCta.click();
+    const connectDialog = page.getByRole("dialog", { name: "Get in Touch" });
     await expect(connectDialog).toBeVisible();
 
     await connectDialog
       .getByRole("button", { name: "Close contact drawer" })
       .click();
     await expect(connectDialog).toBeHidden();
+
+    expect(consoleErrors).toEqual([]);
   });
 });

@@ -177,8 +177,8 @@ function WorkGalleryCard({
                     fallbackCaption={fallbackCaption}
                     sizes={
                       isFlagship
-                        ? "(max-width: 768px) 100vw, (max-width: 1280px) 92vw, 1184px"
-                        : "(max-width: 768px) 100vw, (max-width: 1280px) 46vw, 576px"
+                        ? "(max-width: 768px) 100vw, 90vw"
+                        : "(max-width: 768px) 100vw, 48vw"
                     }
                     eager={isFlagship}
                     className={
@@ -276,12 +276,18 @@ export function SelectedWorkSection({ locale }: SelectedWorkSectionProps) {
     let skewResetCall: gsap.core.Tween | null = null;
 
     const ctx = gsap.context(() => {
+      const getRevealStart = () =>
+        window.matchMedia("(max-width: 767px)").matches
+          ? "top 96%"
+          : "top 88%";
+
       if (headerRef.current) {
         const headerTl = gsap.timeline({
           scrollTrigger: {
             trigger: headerRef.current,
-            start: "top 88%",
+            start: getRevealStart,
             toggleActions: "play none none reverse",
+            invalidateOnRefresh: true,
           },
         });
 
@@ -330,8 +336,9 @@ export function SelectedWorkSection({ locale }: SelectedWorkSectionProps) {
         const cardTl = gsap.timeline({
           scrollTrigger: {
             trigger: refs.cardEl,
-            start: "top 88%",
+            start: getRevealStart,
             toggleActions: "play none none reverse",
+            invalidateOnRefresh: true,
           },
         });
 
