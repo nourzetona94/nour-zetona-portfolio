@@ -5,10 +5,6 @@ service cloud.firestore {
       allow read: if true;
       allow write: if false; // Writes handled exclusively by Next.js Route Handlers
     }
-    match /guestbook/{docId} {
-      allow read: if resource.data.approved == true;
-      allow write: if false; // Validated & rate-limited via /api/guestbook
-    }
     match /contacts/{docId} {
       allow read, write: if false; // Server-only via /api/contact
     }

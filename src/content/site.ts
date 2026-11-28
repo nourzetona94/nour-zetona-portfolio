@@ -13,7 +13,6 @@ export const SITE_CONFIG = {
     about: "about",
     experience: "experience",
     contact: "contact",
-    guestbook: "guestbook",
   },
   navItems: [
     { id: "work", href: "#work", labelKey: "work" },

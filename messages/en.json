@@ -56,31 +56,6 @@
       "head2toes": "WEBSITE ADMINISTRATOR • E-COMMERCE • 4,000+ SKUS"
     }
   },
-  "guestbook": {
-    "eyebrow": "Visitor Signal",
-    "title": "Guestbook & Live View Counter",
-    "description": "Backed by Cloud Firestore via server-only Next.js Route Handlers with Zod validation, IP rate limiting, and moderation before public display.",
-    "viewsLabel": "Portfolio Views",
-    "viewsLoadingLabel": "Syncing...",
-    "liveBadge": "Live · Cloud Firestore",
-    "demoBadge": "Demo Mode (Local Fallback)",
-    "demoNotice": "Firebase Admin credentials are not configured in this environment. Counters and submissions run safely in local demo mode.",
-    "entriesTitle": "Approved Notes",
-    "emptyMessage": "No approved notes yet. Leave a note—new submissions appear once approved.",
-    "loadingMessage": "Loading approved entries...",
-    "formTitle": "Sign the Guestbook",
-    "nameLabel": "Your Name",
-    "namePlaceholder": "e.g. Sara Al Hashimi",
-    "roleLabel": "Role / Company",
-    "rolePlaceholder": "e.g. Engineering Manager · Dubai",
-    "messageLabel": "Note",
-    "messagePlaceholder": "Share feedback or say hello...",
-    "submitLabel": "Submit Note",
-    "submittingLabel": "Sending...",
-    "successMessage": "Thank you! Your note was validated and queued for moderation approval.",
-    "rateLimitError": "Too many requests from your IP. Please wait a moment and try again.",
-    "genericError": "Could not submit your note. Please check your inputs."
-  },
   "contact": {
     "eyebrow": "Contact",
     "title": "Let's Build Together",
@@ -108,26 +83,24 @@
     }
   },
   "finale": {
-    "marqueeText": "NEXT.JS · TYPESCRIPT · GSAP · FRAMER MOTION · ARABIC RTL · SAAS ARCHITECTURE",
     "headingLine1": "Let's work",
     "headingLine2": "together",
     "magneticCta": "Get in Touch",
     "openContactLabel": "Send Message",
-    "openGuestbookLabel": "Sign Guestbook",
     "localTimeLabel": "Local Time",
     "localTimeZoneLabel": "UAE · GST",
     "versionLabel": "Version",
     "versionValue": "2026 © Edition",
     "socialsLabel": "Socials",
-    "drawerCloseAriaLabel": "Close contact and guestbook drawer",
-    "drawerTitle": "Connect & Guestbook",
-    "contactTabLabel": "Direct Message",
-    "guestbookTabLabel": "Guestbook"
+    "drawerCloseAriaLabel": "Close contact drawer",
+    "drawerTitle": "Get in Touch",
+    "drawerSubtitle": "Have a role, product, or collaboration in mind? Drop a note and I'll reply personally."
   },
   "footer": {
     "copyright": "Nour Zetona · Senior Frontend & UI Engineer",
     "stackNote": "Next.js App Router · TypeScript · Tailwind CSS · GSAP · Lenis",
     "viewsLabel": "Views",
+    "viewsLoadingLabel": "Syncing...",
     "quickLinksLabel": "Quick navigation"
   }
 }

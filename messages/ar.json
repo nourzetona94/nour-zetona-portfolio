@@ -56,31 +56,6 @@
       "head2toes": "مدير الموقع الإلكتروني • تجارة إلكترونية • +4,000 منتج"
     }
   },
-  "guestbook": {
-    "eyebrow": "تفاعل الزوار",
-    "title": "سجل الزوار وعداد المشاهدات الحي",
-    "description": "متصل بقاعدة Cloud Firestore عبر مسارات Next.js الخادمية مع التحقق عبر Zod وتحديد معدل الطلبات والمراجعة قبل النشر.",
-    "viewsLabel": "مشاهدات الملف",
-    "viewsLoadingLabel": "جاري المزامنة...",
-    "liveBadge": "مباشر · Cloud Firestore",
-    "demoBadge": "وضع العرض (محلي)",
-    "demoNotice": "متغيرات Firebase Admin غير مضبوطة محلياً بعد. يعمل العداد والنموذج بأمان في وضع العرض التجريبي.",
-    "entriesTitle": "المشاركات المعتمدة",
-    "emptyMessage": "لا توجد مشاركات معتمدة بعد. اترك ملاحظتك وستظهر بعد المراجعة.",
-    "loadingMessage": "جاري تحميل المشاركات المعتمدة...",
-    "formTitle": "أضف ملاحظة في سجل الزوار",
-    "nameLabel": "الاسم",
-    "namePlaceholder": "مثال: سارة الهاشمي",
-    "roleLabel": "المسمى الوظيفي / الشركة",
-    "rolePlaceholder": "مثال: مديرة هندسة البرمجيات · دبي",
-    "messageLabel": "الملاحظة",
-    "messagePlaceholder": "شارك انطباعك أو ألقِ التحية...",
-    "submitLabel": "إرسال المشاركة",
-    "submittingLabel": "جاري الإرسال...",
-    "successMessage": "شكراً لك! تم التحقق من مشاركتك وإرسالها للمراجعة قبل النشر.",
-    "rateLimitError": "تم تجاوز الحد المسموح من الطلبات مؤقتاً. يرجى المحاولة بعد قليل.",
-    "genericError": "تعذر إرسال المشاركة. يرجى التحقق من الحقول المطلوبة."
-  },
   "contact": {
     "eyebrow": "التواصل",
     "title": "لنعمل معاً على مشروعك القادم",
@@ -108,26 +83,24 @@
     }
   },
   "finale": {
-    "marqueeText": "NEXT.JS · TYPESCRIPT · GSAP · FRAMER MOTION · العربية RTL · معمارية SAAS",
     "headingLine1": "لنعمل",
     "headingLine2": "معاً",
     "magneticCta": "تواصل معي",
     "openContactLabel": "أرسل رسالة",
-    "openGuestbookLabel": "سجل الزوار",
     "localTimeLabel": "التوقيت المحلي",
     "localTimeZoneLabel": "الإمارات · GST",
     "versionLabel": "الإصدار",
     "versionValue": "2026 © Edition",
     "socialsLabel": "الروابط",
-    "drawerCloseAriaLabel": "إغلاق نافذة التواصل وسجل الزوار",
-    "drawerTitle": "التواصل وسجل الزوار",
-    "contactTabLabel": "رسالة مباشرة",
-    "guestbookTabLabel": "سجل الزوار"
+    "drawerCloseAriaLabel": "إغلاق نافذة التواصل",
+    "drawerTitle": "تواصل معي",
+    "drawerSubtitle": "لديك فرصة عمل أو مشروع أو فكرة تعاون؟ أرسل لي رسالة وسأرد عليك شخصياً."
   },
   "footer": {
     "copyright": "نور زيتونة · مهندس واجهات أمامية أول",
     "stackNote": "Next.js App Router · TypeScript · Tailwind CSS · GSAP · Lenis",
     "viewsLabel": "المشاهدات",
+    "viewsLoadingLabel": "جاري المزامنة...",
     "quickLinksLabel": "روابط سريعة"
   }
 }

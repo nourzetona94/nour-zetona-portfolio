@@ -12,14 +12,12 @@ import {
 import { useSmoothScroll } from "@/components/motion/SmoothScrollProvider";
 import type { ProjectSlug } from "@/content/projects";
 
-export type ConnectDrawerTab = "contact" | "guestbook";
-
 interface PortfolioDrawerContextValue {
   activeProjectSlug: ProjectSlug | null;
-  activeConnectTab: ConnectDrawerTab | null;
+  isConnectOpen: boolean;
   openProject: (slug: ProjectSlug) => void;
   closeProject: () => void;
-  openConnect: (tab: ConnectDrawerTab) => void;
+  openConnect: () => void;
   closeConnect: () => void;
   closeAllDrawers: () => void;
 }
@@ -36,13 +34,11 @@ export function PortfolioDrawerProvider({
 }: PortfolioDrawerProviderProps) {
   const [activeProjectSlug, setActiveProjectSlug] =
     useState<ProjectSlug | null>(null);
-  const [activeConnectTab, setActiveConnectTab] =
-    useState<ConnectDrawerTab | null>(null);
+  const [isConnectOpen, setIsConnectOpen] = useState(false);
 
   const { pause, resume } = useSmoothScroll();
 
-  const isAnyDrawerOpen =
-    activeProjectSlug !== null || activeConnectTab !== null;
+  const isAnyDrawerOpen = activeProjectSlug !== null || isConnectOpen;
 
   useEffect(() => {
     if (!isAnyDrawerOpen) {
@@ -63,7 +59,7 @@ export function PortfolioDrawerProvider({
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
         setActiveProjectSlug(null);
-        setActiveConnectTab(null);
+        setIsConnectOpen(false);
       }
     }
 
@@ -72,7 +68,7 @@ export function PortfolioDrawerProvider({
   }, [isAnyDrawerOpen]);
 
   const openProject = useCallback((slug: ProjectSlug) => {
-    setActiveConnectTab(null);
+    setIsConnectOpen(false);
     setActiveProjectSlug(slug);
   }, []);
 
@@ -80,24 +76,24 @@ export function PortfolioDrawerProvider({
     setActiveProjectSlug(null);
   }, []);
 
-  const openConnect = useCallback((tab: ConnectDrawerTab) => {
+  const openConnect = useCallback(() => {
     setActiveProjectSlug(null);
-    setActiveConnectTab(tab);
+    setIsConnectOpen(true);
   }, []);
 
   const closeConnect = useCallback(() => {
-    setActiveConnectTab(null);
+    setIsConnectOpen(false);
   }, []);
 
   const closeAllDrawers = useCallback(() => {
     setActiveProjectSlug(null);
-    setActiveConnectTab(null);
+    setIsConnectOpen(false);
   }, []);
 
   const value = useMemo<PortfolioDrawerContextValue>(
     () => ({
       activeProjectSlug,
-      activeConnectTab,
+      isConnectOpen,
       openProject,
       closeProject,
       openConnect,
@@ -106,7 +102,7 @@ export function PortfolioDrawerProvider({
     }),
     [
       activeProjectSlug,
-      activeConnectTab,
+      isConnectOpen,
       openProject,
       closeProject,
       openConnect,

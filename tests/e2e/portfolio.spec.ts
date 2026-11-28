@@ -73,9 +73,6 @@ test.describe("Nour Zetona Portfolio E2E Smoke Tests", () => {
     await expect(contactSection).toContainText(
       "UAE On-site / Hybrid & Global Remote"
     );
-    await expect(
-      page.getByText("NEXT.JS · TYPESCRIPT · GSAP").first()
-    ).toBeVisible();
 
     expect(consoleErrors).toEqual([]);
   });
@@ -235,45 +232,37 @@ test.describe("Nour Zetona Portfolio E2E Smoke Tests", () => {
     await expect(qrhubDialog).toBeHidden();
   });
 
-  test("opens Connect Drawer from Dark Finale and switches tabs", async ({
+  test("opens Direct Message contact drawer from Dark Finale and closes cleanly", async ({
     page,
   }) => {
     await page.goto("/en", { waitUntil: "networkidle" });
 
-    await page
-      .locator("#contact")
-      .getByRole("button", { name: "Get in Touch" })
-      .click();
+    const contactSection = page.locator("#contact");
+    await expect(
+      contactSection.getByRole("button", { name: "Sign Guestbook" })
+    ).toHaveCount(0);
+
+    await contactSection.getByRole("button", { name: "Get in Touch" }).click();
 
     const connectDialog = page.getByRole("dialog", {
-      name: "Connect & Guestbook",
+      name: "Get in Touch",
     });
     await expect(connectDialog).toBeVisible();
-    await expect(
-      connectDialog.getByRole("tab", { name: "Direct Message" })
-    ).toHaveAttribute("aria-selected", "true");
-    await connectDialog
-      .getByRole("button", { name: "Close contact and guestbook drawer" })
-      .click();
-    await expect(connectDialog).toBeHidden();
-
-    await page
-      .locator("#contact")
-      .getByRole("button", { name: "Sign Guestbook" })
-      .click();
-
-    await expect(connectDialog).toBeVisible();
-    await expect(
-      connectDialog.getByRole("tab", { name: "Guestbook" })
-    ).toHaveAttribute("aria-selected", "true");
-
-    await connectDialog.getByRole("tab", { name: "Direct Message" }).click();
+    await expect(connectDialog.getByRole("tab")).toHaveCount(0);
     await expect(
       connectDialog.getByRole("heading", { name: "Send a Direct Message" })
     ).toBeVisible();
 
     await connectDialog
-      .getByRole("button", { name: "Close contact and guestbook drawer" })
+      .getByRole("button", { name: "Close contact drawer" })
+      .click();
+    await expect(connectDialog).toBeHidden();
+
+    await contactSection.getByRole("button", { name: "Send Message" }).click();
+    await expect(connectDialog).toBeVisible();
+
+    await connectDialog
+      .getByRole("button", { name: "Close contact drawer" })
       .click();
     await expect(connectDialog).toBeHidden();
   });
