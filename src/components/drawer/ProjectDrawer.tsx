@@ -111,8 +111,35 @@ export function ProjectDrawer({ locale }: ProjectDrawerProps) {
               {/* Role/Attribution Badge + Title + 2-Line Overview */}
               <div className="space-y-4 text-start">
                 <div className="flex flex-wrap items-center gap-3">
-                  <span className="inline-flex items-center rounded-full border border-hairline bg-stone px-3.5 py-1 font-mono text-xs text-ink-muted">
-                    {project.roleAttribution}
+                  <span className="inline-block rounded-full border border-hairline bg-stone px-3.5 py-1 font-mono text-xs leading-relaxed text-ink-muted">
+                    {project.agencyName &&
+                    project.agencyUrl &&
+                    project.roleAttribution.includes(project.agencyName) ? (
+                      <>
+                        {project.roleAttribution.slice(
+                          0,
+                          project.roleAttribution.indexOf(project.agencyName)
+                        )}
+                        <a
+                          href={project.agencyUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-baseline gap-0.5 font-medium text-ink underline decoration-ink/30 underline-offset-4 transition-colors hover:decoration-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-stone"
+                        >
+                          <span>{project.agencyName}</span>
+                          <ArrowUpRight
+                            className="h-3 w-3 self-center opacity-70 rtl:-scale-x-100"
+                            aria-hidden="true"
+                          />
+                        </a>
+                        {project.roleAttribution.slice(
+                          project.roleAttribution.indexOf(project.agencyName) +
+                            project.agencyName.length
+                        )}
+                      </>
+                    ) : (
+                      project.roleAttribution
+                    )}
                   </span>
                   <span className="font-mono text-xs text-ink-muted">
                     {project.year}

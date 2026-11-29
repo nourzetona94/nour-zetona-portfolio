@@ -79,8 +79,8 @@ const EXPERIENCE_CONTENT: Record<Locale, ExperienceContent> = {
           "Engineered ISR-cached multi-tenant storefronts over REST APIs with native English and Arabic RTL support.",
           "Built custom GSAP ScrollTrigger scroll animations and interactive sections on WordPress + Elementor Pro for IGOP and Fahhad Group.",
         ],
-        publicUrl: "https://qrhub.io/en/",
-        publicLabel: "qrhub.io",
+        publicUrl: "https://effective.ae",
+        publicLabel: "effective.ae",
       },
       {
         company: "Head2toes.ae",
@@ -108,8 +108,8 @@ const EXPERIENCE_CONTENT: Record<Locale, ExperienceContent> = {
           "Shipped high-traffic Arabic editorial layouts with strict RTL typography discipline",
           "Maintained template consistency across flagship regional knowledge publications",
         ],
-        publicUrl: "https://manhom.com/en/companies/majarra/",
-        publicLabel: "manhom.com/en/companies/majarra",
+        publicUrl: "https://majarra.com/",
+        publicLabel: "majarra.com",
       },
       {
         company: "PowerLowCode",
@@ -221,8 +221,8 @@ const EXPERIENCE_CONTENT: Record<Locale, ExperienceContent> = {
           "تطوير صفحات أعمال سريعة عبر REST APIs وتخزين ISR مع دعم كامل للغتين العربية (RTL) والإنجليزية.",
           "إضافة حركات تمرير مخصصة بـ GSAP ScrollTrigger وأقسام تفاعلية فوق WordPress وElementor Pro لموقعي IGOP ومجموعة فهاد.",
         ],
-        publicUrl: "https://qrhub.io/en/",
-        publicLabel: "qrhub.io",
+        publicUrl: "https://effective.ae",
+        publicLabel: "effective.ae",
       },
       {
         company: "Head2toes.ae",
@@ -250,8 +250,8 @@ const EXPERIENCE_CONTENT: Record<Locale, ExperienceContent> = {
           "تطوير قوالب نشر عربية عالية الزيارات باهتمام دقيق بالخطوط العربية وتخطيط RTL.",
           "الحفاظ على جودة الواجهات واتساقها عبر أبرز المنصات المعرفية في المنطقة.",
         ],
-        publicUrl: "https://manhom.com/en/companies/majarra/",
-        publicLabel: "manhom.com/en/companies/majarra",
+        publicUrl: "https://majarra.com/",
+        publicLabel: "majarra.com",
       },
       {
         company: "PowerLowCode",

@@ -19,6 +19,8 @@ export interface ProjectItem {
   category: string;
   year: string;
   roleAttribution: string;
+  agencyName?: string;
+  agencyUrl?: string;
   summary: string;
   overview: string;
   bullets: readonly [string, string, string];
@@ -61,6 +63,8 @@ const PROJECTS_BY_LOCALE: Record<Locale, ProjectItem[]> = {
       category: "Multi-Tenant SaaS",
       year: "2024 – Present",
       roleAttribution: "Frontend Developer · Built at Effective",
+      agencyName: "Effective",
+      agencyUrl: "https://effective.ae",
       summary:
         "Built the full frontend across the main website, merchant dashboard UI, and multi-tenant restaurant storefront renderer.",
       overview:
@@ -90,6 +94,8 @@ const PROJECTS_BY_LOCALE: Record<Locale, ProjectItem[]> = {
       category: "Dynamic QR SaaS",
       year: "2024 – Present",
       roleAttribution: "Frontend Developer · Built at Effective",
+      agencyName: "Effective",
+      agencyUrl: "https://effective.ae",
       summary:
         "Built the main SaaS website from the ground up, redesigned the full dashboard UI, and expanded the dynamic QR editor and render widgets.",
       overview:
@@ -117,6 +123,8 @@ const PROJECTS_BY_LOCALE: Record<Locale, ProjectItem[]> = {
       category: "Brand Storytelling",
       year: "2024 – Present",
       roleAttribution: "Frontend Developer · Built at Effective",
+      agencyName: "Effective",
+      agencyUrl: "https://effective.ae",
       summary:
         "Engineered custom GSAP ScrollTrigger storytelling animations on WordPress and Elementor Pro for a flagship UAE fragrance manufacturer.",
       overview:
@@ -139,6 +147,8 @@ const PROJECTS_BY_LOCALE: Record<Locale, ProjectItem[]> = {
       category: "Luxury Holding Group",
       year: "2024 – Present",
       roleAttribution: "Frontend Developer · Built at Effective",
+      agencyName: "Effective",
+      agencyUrl: "https://effective.ae",
       summary:
         "Built smooth GSAP scroll animations and interactive brand transitions on WordPress + Elementor Pro for a UAE luxury holding group.",
       overview:
@@ -189,6 +199,8 @@ const PROJECTS_BY_LOCALE: Record<Locale, ProjectItem[]> = {
       category: "منصة قوائم رقمية (SaaS)",
       year: "2024 – الآن",
       roleAttribution: "مطور واجهات أمامية · ضمن فريق Effective",
+      agencyName: "Effective",
+      agencyUrl: "https://effective.ae",
       summary:
         "بناء الواجهة الأمامية بالكامل للموقع الرئيسي، ولوحة تحكم التجار، وصفحات قوائم المطاعم والمتاجر.",
       overview:
@@ -218,6 +230,8 @@ const PROJECTS_BY_LOCALE: Record<Locale, ProjectItem[]> = {
       category: "منصة QR ديناميكية",
       year: "2024 – الآن",
       roleAttribution: "مطور واجهات أمامية · ضمن فريق Effective",
+      agencyName: "Effective",
+      agencyUrl: "https://effective.ae",
       summary:
         "بناء الموقع الرئيسي من الصفر، وإعادة تصميم لوحة التحكم بالكامل، وتطوير ودجات محرر وعرض QR.",
       overview:
@@ -245,6 +259,8 @@ const PROJECTS_BY_LOCALE: Record<Locale, ProjectItem[]> = {
       category: "موقع علامة تجارية",
       year: "2024 – الآن",
       roleAttribution: "مطور واجهات أمامية · ضمن فريق Effective",
+      agencyName: "Effective",
+      agencyUrl: "https://effective.ae",
       summary:
         "تطوير حركات تفاعلية سلسة عند التمرير باستخدام GSAP على WordPress وElementor Pro لشركة عطور رائدة في الإمارات.",
       overview:
@@ -267,6 +283,8 @@ const PROJECTS_BY_LOCALE: Record<Locale, ProjectItem[]> = {
       category: "مجموعة شركات فاخرة",
       year: "2024 – الآن",
       roleAttribution: "مطور واجهات أمامية · ضمن فريق Effective",
+      agencyName: "Effective",
+      agencyUrl: "https://effective.ae",
       summary:
         "بناء حركات تمرير سلسة بـ GSAP وانتقالات أنيقة لاستعراض الشركات التابعة فوق WordPress وElementor Pro.",
       overview:

@@ -79,11 +79,12 @@ test.describe("Nour Zetona Portfolio E2E Smoke Tests", () => {
     await expect(experienceSection).toContainText("Damascus University");
 
     // Verify Experience & Skills remove default blue (#2563EB / rgb(37, 99, 235))
-    const qrhubLink = experienceSection.getByRole("link", {
-      name: /qrhub\.io/i,
+    const effectiveLink = experienceSection.getByRole("link", {
+      name: /effective\.ae/i,
     });
-    await expect(qrhubLink).toBeVisible();
-    const linkColor = await qrhubLink.evaluate(
+    await expect(effectiveLink).toBeVisible();
+    await expect(effectiveLink).toHaveAttribute("href", "https://effective.ae");
+    const linkColor = await effectiveLink.evaluate(
       (el) => getComputedStyle(el).color
     );
     expect(linkColor).not.toBe("rgb(37, 99, 235)");
@@ -174,6 +175,19 @@ test.describe("Nour Zetona Portfolio E2E Smoke Tests", () => {
     await expect(
       projectDialog.getByText("Frontend Developer · Built at Effective")
     ).toBeVisible();
+    const drawerAgencyLink = projectDialog.getByRole("link", {
+      name: "Effective",
+    });
+    await expect(drawerAgencyLink).toBeVisible();
+    await expect(drawerAgencyLink).toHaveAttribute(
+      "href",
+      "https://effective.ae"
+    );
+    await expect(drawerAgencyLink).toHaveAttribute("target", "_blank");
+    await expect(drawerAgencyLink).toHaveAttribute(
+      "rel",
+      "noopener noreferrer"
+    );
     await expect(
       projectDialog.getByText(
         "Built the full frontend across the main website, merchant dashboard UI, and multi-tenant business/restaurant storefront renderer."
