@@ -193,7 +193,7 @@ function WorkGalleryCard({
           </div>
 
           <div ref={metaRef}>
-            <p className="mt-5 truncate font-mono text-[11px] text-[#A1A1AA] ltr:uppercase ltr:tracking-[0.12em] rtl:tracking-normal">
+            <p className="mt-5 font-mono text-[11px] leading-relaxed text-[#A1A1AA] ltr:uppercase ltr:tracking-[0.12em] rtl:tracking-normal">
               {metaLabel}
             </p>
 
