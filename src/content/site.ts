@@ -10,6 +10,8 @@ export const SITE_CONFIG = {
   whatsappUrl: "https://wa.me/971505184410",
   linkedinUrl: "https://www.linkedin.com/in/nour-zetona/",
   githubUrl: "https://github.com/nourzetona94",
+  cvUrl: "/Nour-Zetona-CV.pdf",
+  cvFilename: "Nour-Zetona-CV.pdf",
   sectionIds: {
     work: "work",
     about: "about",

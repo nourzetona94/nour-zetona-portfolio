@@ -255,7 +255,7 @@ export function HeroSection({ locale }: HeroSectionProps) {
                 {tHero("meta")}
               </p>
 
-              <div className="hero-meta-fade flex items-center gap-3.5 pt-1 text-sm font-medium text-finale-ink/90">
+              <div className="hero-meta-fade flex flex-wrap items-center gap-3.5 pt-1 text-sm font-medium text-finale-ink/90">
                 <a
                   href={SITE_CONFIG.linkedinUrl}
                   target="_blank"
@@ -280,6 +280,23 @@ export function HeroSection({ locale }: HeroSectionProps) {
                   className="inline-flex items-center gap-1 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   <span>{tContact("githubLabel")}</span>
+                  <ArrowUpRight
+                    className="h-4 w-4 rtl:-scale-x-100"
+                    aria-hidden="true"
+                  />
+                </a>
+
+                <span aria-hidden="true" className="text-finale-ink/50">
+                  ·
+                </span>
+
+                <a
+                  href={SITE_CONFIG.cvUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                >
+                  <span>{tContact("cvLabel")}</span>
                   <ArrowUpRight
                     className="h-4 w-4 rtl:-scale-x-100"
                     aria-hidden="true"

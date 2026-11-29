@@ -53,6 +53,8 @@
     "copiedLabel": "Copied to clipboard",
     "linkedinLabel": "LinkedIn",
     "githubLabel": "GitHub",
+    "cvLabel": "CV",
+    "downloadCvLabel": "Download CV",
     "form": {
       "title": "Send a Direct Message",
       "nameLabel": "Name",

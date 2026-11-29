@@ -29,6 +29,20 @@ test.describe("Nour Zetona Portfolio E2E Smoke Tests", () => {
     await expect(
       page.getByText("8 Years · Next.js · TypeScript · GSAP")
     ).toBeVisible();
+    const heroCvLink = page
+      .locator("#hero")
+      .getByRole("link", { name: "CV" });
+    await expect(heroCvLink).toBeVisible();
+    await expect(heroCvLink).toHaveAttribute("href", "/Nour-Zetona-CV.pdf");
+    await expect(heroCvLink).toHaveAttribute("target", "_blank");
+    await expect(heroCvLink).toHaveAttribute("rel", "noopener noreferrer");
+
+    const cvResponse = await page.request.get("/Nour-Zetona-CV.pdf");
+    expect(cvResponse.status()).toBe(200);
+    expect(cvResponse.headers()["content-type"]).toContain("application/pdf");
+    const cvBody = await cvResponse.body();
+    expect(cvBody.byteLength).toBeGreaterThan(10_000);
+
     await expect(
       page.getByRole("button", { name: "Open command palette" })
     ).toHaveCount(0);
@@ -146,6 +160,22 @@ test.describe("Nour Zetona Portfolio E2E Smoke Tests", () => {
     await expect(
       page.getByText("8 سنوات خبرة · Next.js · TypeScript · GSAP")
     ).toBeVisible();
+    const arHeroCvLink = page
+      .locator("#hero")
+      .getByRole("link", { name: "السيرة الذاتية" });
+    await expect(arHeroCvLink).toBeVisible();
+    await expect(arHeroCvLink).toHaveAttribute("href", "/Nour-Zetona-CV.pdf");
+    const arDownloadCvLink = page
+      .locator("#contact")
+      .getByRole("link", { name: "تحميل السيرة الذاتية" });
+    await expect(arDownloadCvLink).toHaveAttribute(
+      "href",
+      "/Nour-Zetona-CV.pdf"
+    );
+    await expect(arDownloadCvLink).toHaveAttribute(
+      "download",
+      "Nour-Zetona-CV.pdf"
+    );
     const arWorkSection = page.locator("#work").filter({
       hasText: "أعمال مختارة",
     });
@@ -351,6 +381,18 @@ test.describe("Nour Zetona Portfolio E2E Smoke Tests", () => {
     await expect(
       contactSection.getByRole("link", { name: "+971 50 518 4410" })
     ).toHaveAttribute("href", "https://wa.me/971505184410");
+    const downloadCvLink = contactSection.getByRole("link", {
+      name: "Download CV",
+    });
+    await expect(downloadCvLink).toBeVisible();
+    await expect(downloadCvLink).toHaveAttribute(
+      "href",
+      "/Nour-Zetona-CV.pdf"
+    );
+    await expect(downloadCvLink).toHaveAttribute(
+      "download",
+      "Nour-Zetona-CV.pdf"
+    );
     await expect(
       contactSection.getByRole("link", { name: "GitHub" })
     ).toHaveAttribute(

@@ -5,7 +5,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useTranslations } from "next-intl";
-import { ArrowUpRight, Mail, Phone } from "lucide-react";
+import { ArrowUpRight, Download, Mail, Phone } from "lucide-react";
 import { usePortfolioDrawer } from "@/components/drawer/PortfolioDrawerContext";
 import { MagneticButton } from "@/components/motion/MagneticButton";
 import { useSmoothScroll } from "@/components/motion/SmoothScrollProvider";
@@ -191,6 +191,15 @@ export function DarkFinaleSection({ locale }: DarkFinaleSectionProps) {
               >
                 <Phone className="h-4 w-4 text-accent" aria-hidden="true" />
                 <span dir="ltr">{SITE_CONFIG.phoneDisplay}</span>
+              </a>
+
+              <a
+                href={SITE_CONFIG.cvUrl}
+                download={SITE_CONFIG.cvFilename}
+                className="inline-flex items-center gap-2 rounded-full border border-finale-hairline bg-finale-surface px-5 py-3 text-xs font-medium text-finale-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:text-sm"
+              >
+                <Download className="h-4 w-4 text-accent" aria-hidden="true" />
+                <span>{tContact("downloadCvLabel")}</span>
               </a>
             </div>
           </div>

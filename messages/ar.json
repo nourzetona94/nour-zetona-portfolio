@@ -53,6 +53,8 @@
     "copiedLabel": "تم النسخ",
     "linkedinLabel": "LinkedIn",
     "githubLabel": "GitHub",
+    "cvLabel": "السيرة الذاتية",
+    "downloadCvLabel": "تحميل السيرة الذاتية",
     "form": {
       "title": "أرسل رسالة",
       "nameLabel": "الاسم",
