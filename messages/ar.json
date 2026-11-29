@@ -1,0 +1,91 @@
+{
+  "metadata": {
+    "title": "نور زيتونة — مهندس واجهات أمامية خبير",
+    "description": "مهندس واجهات أمامية خبير في الشارقة، الإمارات، متخصص في بناء منصات الويب والمتاجر الإلكترونية ثنائية اللغة باستخدام Next.js وTypeScript."
+  },
+  "brand": {
+    "name": "نور زيتونة"
+  },
+  "nav": {
+    "ariaLabel": "القائمة الرئيسية",
+    "work": "الأعمال",
+    "about": "عني",
+    "experience": "الخبرات",
+    "contact": "تواصل",
+    "menuOpenAriaLabel": "فتح القائمة",
+    "menuCloseAriaLabel": "إغلاق القائمة"
+  },
+  "localeSwitcher": {
+    "ariaLabel": "تغيير اللغة",
+    "enLabel": "EN",
+    "arLabel": "عربي",
+    "switchToEnAria": "التبديل إلى الإنجليزية",
+    "switchToArAria": "التبديل إلى العربية"
+  },
+  "hero": {
+    "role": "مهندس واجهات أمامية خبير",
+    "meta": "8 سنوات خبرة · Next.js · TypeScript · GSAP",
+    "locatedIn": "مقيم في الإمارات",
+    "portraitAlt": "صورة شخصية لنور زيتونة، مهندس واجهات أمامية خبير"
+  },
+  "about": {
+    "eyebrow": "عني",
+    "statement": "أتولى بناء الواجهات الأمامية بالكامل—وأحوّل أفكار المنتجات إلى منصات Next.js سريعة وثنائية اللغة.",
+    "summary": "أعمل جنباً إلى جنب مع فريق الباك-إند ومؤسسي المنتجات لنقل الفكرة من البداية حتى الإطلاق، ببناء لوحات التحكم، وصفحات الأعمال الديناميكية، وتجارب مستخدم سلسة.",
+    "magneticCta": "تصفح الأعمال"
+  },
+  "work": {
+    "heading": "أعمال مختارة",
+    "caption": "مجموعة من منصات الويب والمواقع التفاعلية والمتاجر الإلكترونية التي عملت على بنائها وتطويرها.",
+    "cursorView": "عرض",
+    "meta": {
+      "meno": "ضمن فريق Effective (effective.ae) • NEXT.JS • TYPESCRIPT • RTL",
+      "qrhub": "ضمن فريق Effective (effective.ae) • NEXT.JS • TYPESCRIPT • REST APIS",
+      "igop": "ضمن فريق Effective (effective.ae) • WORDPRESS • ELEMENTOR PRO • GSAP",
+      "fahhad-group": "ضمن فريق Effective (effective.ae) • WORDPRESS • ELEMENTOR PRO • GSAP",
+      "head2toes": "إدارة وتشغيل • تجارة إلكترونية • +4,000 منتج"
+    }
+  },
+  "contact": {
+    "eyebrow": "التواصل",
+    "availabilityBadge": "متاح في الإمارات (حضوري / هجين) أو عن بُعد",
+    "copyEmailLabel": "نسخ البريد",
+    "copiedLabel": "تم النسخ",
+    "linkedinLabel": "LinkedIn",
+    "githubLabel": "GitHub",
+    "cvLabel": "السيرة الذاتية",
+    "downloadCvLabel": "تحميل السيرة الذاتية",
+    "form": {
+      "title": "أرسل رسالة",
+      "nameLabel": "الاسم",
+      "namePlaceholder": "الاسم الكامل",
+      "emailLabel": "البريد الإلكتروني",
+      "emailPlaceholder": "name@company.com",
+      "messageLabel": "الرسالة",
+      "messagePlaceholder": "أخبرني عن الفرصة الوظيفية أو المشروع...",
+      "submitLabel": "إرسال",
+      "submittingLabel": "جاري الإرسال...",
+      "successLiveMessage": "وصلت رسالتك بنجاح، سأرد عليك قريباً.",
+      "successDemoMessage": "تم استلام الرسالة بنجاح (وضع المعاينة المحلي).",
+      "rateLimitError": "أرسلت عدة رسائل مؤخراً، يرجى الانتظار لحظات والمحاولة مجدداً.",
+      "genericError": "يرجى التأكد من تعبئة جميع الحقول بشكل صحيح."
+    }
+  },
+  "finale": {
+    "headingLine1": "لنعمل",
+    "headingLine2": "معاً",
+    "magneticCta": "تواصل معي",
+    "localTimeLabel": "التوقيت المحلي",
+    "localTimeZoneLabel": "الإمارات · GST",
+    "versionLabel": "الإصدار",
+    "versionValue": "2026 © Edition",
+    "drawerCloseAriaLabel": "إغلاق نافذة التواصل",
+    "drawerTitle": "تواصل معي",
+    "drawerSubtitle": "لديك فرصة عمل أو مشروع جديد؟ اكتب لي هنا وسأرد عليك شخصياً."
+  },
+  "footer": {
+    "copyright": "نور زيتونة · مهندس واجهات أمامية خبير",
+    "viewsLabel": "الزيارات",
+    "viewsLoadingLabel": "جاري التحميل..."
+  }
+}
