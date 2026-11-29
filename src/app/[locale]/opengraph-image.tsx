@@ -177,7 +177,7 @@ export default function OpenGraphImage() {
           </div>
 
           <span style={{ fontSize: "16px", color: "#2563EB", fontWeight: 600 }}>
-            EN / العربية RTL
+            EN / AR (RTL)
           </span>
         </div>
       </div>

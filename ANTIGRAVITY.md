@@ -34,8 +34,8 @@
 3. **Confidentiality**:
    - Never fabricate live client restaurant URLs or link private company GitHub repositories.
    - Showcase Meno & QRHUB using sanitized architecture diagrams and interactive UI state visualizers.
-4. **Testing, CI/CD & Docker**:
-   - Include Vitest unit tests, Playwright E2E smoke tests (testing EN/AR switch, Project Drawer, and Meno Delivery vs. Pickup simulator), `.github/workflows/ci.yml`, and a multi-stage production `Dockerfile` powered by `pnpm`.
+4. **Testing & CI/CD**:
+   - Include Vitest unit tests, Playwright E2E smoke tests (testing EN/AR switch, Project Drawer, Connect Drawer, and mobile menu), and `.github/workflows/ci.yml` targeting Vercel deployment.
 5. **Browser Verification**:
    - After every milestone, use Antigravity's browser tool to inspect both `/en` and `/ar` on desktop (1440px) and mobile (390px) with zero console errors.
 

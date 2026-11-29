@@ -4,9 +4,7 @@
     "description": "Senior Frontend & UI Engineer in Sharjah, UAE building fast, bilingual SaaS and e-commerce interfaces with Next.js App Router, TypeScript, and Arabic RTL systems."
   },
   "brand": {
-    "initials": "NZ",
-    "name": "Nour Zetona",
-    "role": "Senior Frontend & UI Engineer"
+    "name": "Nour Zetona"
   },
   "nav": {
     "ariaLabel": "Primary navigation",
@@ -32,17 +30,9 @@
   },
   "about": {
     "eyebrow": "About",
-    "title": "Engineering Precision Meets Bilingual Craft",
-    "statement": "I own the entire frontend—turning empty Next.js repos into fast, bilingual SaaS products.",
-    "summary": "I partner directly with backend engineers and founders to take products from an empty repository to production—owning admin dashboards, multi-tenant storefronts, checkout logic, and fluid motion.",
-    "magneticCta": "Explore Selected Work",
-    "cvCta": "Download CV",
-    "cvNotice": "CV PDF will be attached before launch — email nourzetona1994@gmail.com for a copy now.",
-    "cvNoticeCloseLabel": "Dismiss CV notice",
-    "educationLabel": "Education",
-    "educationValue": "B.Sc. in Computer Engineering — Damascus University (2012 – 2017)",
-    "locationLabel": "Location",
-    "locationValue": "Sharjah, United Arab Emirates"
+    "statement": "I own the entire frontend—turning product ideas into fast, bilingual Next.js platforms.",
+    "summary": "I partner directly with backend engineers and founders to take products from concept to production—building admin dashboards, multi-tenant storefronts, and smooth interactive interfaces.",
+    "magneticCta": "Explore Selected Work"
   },
   "work": {
     "heading": "Featured Work",
@@ -58,10 +48,7 @@
   },
   "contact": {
     "eyebrow": "Contact",
-    "title": "Let's Build Together",
     "availabilityBadge": "UAE On-site / Hybrid & Global Remote",
-    "subtext": "Based in Sharjah, UAE — open to full-time on-site, hybrid across the UAE, or global remote Senior Frontend Engineer roles.",
-    "emailLabel": "Email",
     "copyEmailLabel": "Copy email",
     "copiedLabel": "Copied to clipboard",
     "linkedinLabel": "LinkedIn",
@@ -86,21 +73,17 @@
     "headingLine1": "Let's work",
     "headingLine2": "together",
     "magneticCta": "Get in Touch",
-    "openContactLabel": "Send Message",
     "localTimeLabel": "Local Time",
     "localTimeZoneLabel": "UAE · GST",
     "versionLabel": "Version",
     "versionValue": "2026 © Edition",
-    "socialsLabel": "Socials",
     "drawerCloseAriaLabel": "Close contact drawer",
     "drawerTitle": "Get in Touch",
     "drawerSubtitle": "Have a role, product, or collaboration in mind? Drop a note and I'll reply personally."
   },
   "footer": {
     "copyright": "Nour Zetona · Senior Frontend & UI Engineer",
-    "stackNote": "Next.js App Router · TypeScript · Tailwind CSS · GSAP · Lenis",
     "viewsLabel": "Views",
-    "viewsLoadingLabel": "Syncing...",
-    "quickLinksLabel": "Quick navigation"
+    "viewsLoadingLabel": "Syncing..."
   }
 }

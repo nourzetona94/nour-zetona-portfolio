@@ -186,6 +186,7 @@ export function HeroSection({ locale }: HeroSectionProps) {
             alt={tHero("portraitAlt")}
             fill
             sizes="100vw"
+            loading="eager"
             fetchPriority="high"
             className="hidden object-cover object-top grayscale md:block"
           />
@@ -194,7 +195,8 @@ export function HeroSection({ locale }: HeroSectionProps) {
             src="/images/nour-zetona-hero-mobile.webp"
             alt={tHero("portraitAlt")}
             fill
-            sizes="180vw"
+            sizes="100vw"
+            loading="eager"
             fetchPriority="high"
             className="block object-cover object-top grayscale md:hidden"
           />
@@ -294,7 +296,7 @@ export function HeroSection({ locale }: HeroSectionProps) {
             <div className="overflow-hidden pb-[0.08em]">
               <h1
                 ref={nameRevealRef}
-                className="text-start text-[clamp(4.2rem,13vw,13.5rem)] font-bold text-finale-ink will-change-transform sm:whitespace-nowrap ltr:leading-[0.88] ltr:tracking-[-0.05em] rtl:leading-[1.06] rtl:tracking-normal"
+                className="text-start text-[clamp(4.2rem,13vw,13.5rem)] font-bold text-finale-ink will-change-transform sm:whitespace-nowrap ltr:leading-[0.88] ltr:tracking-[-0.05em] rtl:pb-[0.18em] rtl:leading-[1.26] rtl:tracking-normal"
               >
                 {tBrand("name")}
               </h1>

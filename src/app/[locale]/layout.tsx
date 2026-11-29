@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import { Geist, Geist_Mono, IBM_Plex_Sans_Arabic } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import {
@@ -17,6 +18,7 @@ import { MotionProvider } from "@/components/motion/MotionProvider";
 import { PagePreloader } from "@/components/motion/PagePreloader";
 import { ScrollProgressBar } from "@/components/motion/ScrollProgressBar";
 import { SmoothScrollProvider } from "@/components/motion/SmoothScrollProvider";
+import { PORTFOLIO_REPO_URL, SITE_CONFIG } from "@/content/site";
 import { routing } from "@/i18n/routing";
 import { cn } from "@/lib/cn";
 import { getDirection } from "@/lib/i18n";
@@ -61,16 +63,22 @@ export async function generateMetadata({
   const siteUrl = getSiteUrl();
   const title = tMeta("title");
   const description = tMeta("description");
+  const googleSiteVerification =
+    process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
 
   return {
     metadataBase: new URL(siteUrl),
     title,
     description,
+    verification: googleSiteVerification
+      ? { google: googleSiteVerification }
+      : undefined,
     alternates: {
       canonical: `/${locale}`,
       languages: {
         en: "/en",
         ar: "/ar",
+        "x-default": "/en",
       },
     },
     openGraph: {
@@ -107,6 +115,21 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
   const messages = await getMessages({ locale });
   const direction = getDirection(locale);
+  const siteUrl = getSiteUrl();
+  const gaId = process.env.NEXT_PUBLIC_GA_ID?.trim();
+  const personJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "Nour Zetona",
+    jobTitle: "Senior Frontend Engineer",
+    url: `${siteUrl}/${locale}`,
+    sameAs: [SITE_CONFIG.linkedinUrl, PORTFOLIO_REPO_URL],
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Sharjah",
+      addressCountry: "AE",
+    },
+  };
 
   return (
     <html
@@ -123,6 +146,12 @@ export default async function LocaleLayout({
         suppressHydrationWarning
         className="flex min-h-screen flex-col bg-canvas text-ink antialiased selection:bg-accent/20 selection:text-ink"
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
         <NextIntlClientProvider locale={locale} messages={messages}>
           <MotionProvider>
             <SmoothScrollProvider locale={locale}>
@@ -139,6 +168,7 @@ export default async function LocaleLayout({
           </MotionProvider>
         </NextIntlClientProvider>
       </body>
+      {gaId ? <GoogleAnalytics gaId={gaId} /> : null}
     </html>
   );
 }

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { SITE_CONFIG } from "@/content/site";
 import { FieldValue, getFirestoreDb } from "@/lib/firebase-admin";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 
@@ -9,6 +10,48 @@ const contactSubmissionSchema = z.object({
   message: z.string().trim().min(5).max(2000),
   website: z.string().max(200).optional().default(""),
 });
+
+async function sendResendNotification({
+  name,
+  email,
+  message,
+}: {
+  name: string;
+  email: string;
+  message: string;
+}): Promise<void> {
+  const apiKey = process.env.RESEND_API_KEY?.trim();
+  if (!apiKey) {
+    return;
+  }
+
+  try {
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: "Portfolio Contact <onboarding@resend.dev>",
+        to: [SITE_CONFIG.email],
+        reply_to: email,
+        subject: `New Portfolio Inquiry from ${name}`,
+        text: `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
+      }),
+    });
+
+    if (!response.ok) {
+      console.error(
+        "Resend notification failed:",
+        response.status,
+        await response.text()
+      );
+    }
+  } catch (error) {
+    console.error("Resend notification error:", error);
+  }
+}
 
 export async function POST(request: Request) {
   const clientIp = getClientIp(request);
@@ -61,6 +104,8 @@ export async function POST(request: Request) {
       message: parsed.data.message,
       createdAt: FieldValue.serverTimestamp(),
     });
+
+    await sendResendNotification(parsed.data);
 
     return NextResponse.json(
       { ok: true, mode: "live" as const },

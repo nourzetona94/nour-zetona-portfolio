@@ -126,7 +126,6 @@ export function Navbar({ locale }: NavbarProps) {
       } else {
         scrollTo(target);
       }
-      window.history.replaceState(null, "", href);
     }
   }
 
@@ -356,6 +355,7 @@ export function Navbar({ locale }: NavbarProps) {
 
               <a
                 href={`mailto:${SITE_CONFIG.email}`}
+                dir="ltr"
                 className="block font-mono text-xs text-[#A1A1AA] transition-colors hover:text-[#FAFAFA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FAFAFA]"
               >
                 {SITE_CONFIG.email}

@@ -1,86 +1,25 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   CheckCircle2,
-  ChevronDown,
   X,
 } from "lucide-react";
-import { MenoOrderFlowDemo } from "@/components/case-study/MenoOrderFlowDemo";
 import { ProjectScreenshot } from "@/components/case-study/ProjectScreenshot";
 import { usePortfolioDrawer } from "@/components/drawer/PortfolioDrawerContext";
 import {
   getAdjacentProjects,
   getProjectBySlug,
   getProjectsUiCopy,
-  type ProjectsUiCopy,
 } from "@/content/projects";
-import { cn } from "@/lib/cn";
 import { getDirection, type Locale } from "@/lib/i18n";
 
 interface ProjectDrawerProps {
   locale: Locale;
-}
-
-interface MenoDemoSectionProps {
-  locale: Locale;
-  detailCopy: ProjectsUiCopy["detail"];
-  orderDemoCopy: ProjectsUiCopy["orderDemo"];
-}
-
-function MenoDemoSection({
-  locale,
-  detailCopy,
-  orderDemoCopy,
-}: MenoDemoSectionProps) {
-  const [expanded, setExpanded] = useState(true);
-
-  return (
-    <section className="space-y-5 rounded-2xl border border-hairline bg-stone/50 p-5 text-start sm:p-6">
-      <div className="flex flex-col justify-between gap-4 border-b border-hairline pb-4 sm:flex-row sm:items-center">
-        <div className="space-y-1.5">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-600/25 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] text-emerald-700">
-            <span
-              className="h-1.5 w-1.5 rounded-full bg-availability"
-              aria-hidden="true"
-            />
-            <span>{detailCopy.demoSectionBadge}</span>
-          </span>
-          <p className="text-sm font-medium text-ink">
-            {detailCopy.demoDisclaimer}
-          </p>
-        </div>
-
-        <button
-          type="button"
-          aria-expanded={expanded}
-          onClick={() => setExpanded((prev) => !prev)}
-          className="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-hairline bg-canvas px-4 py-2 font-mono text-xs text-ink transition-colors hover:border-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:self-center"
-        >
-          <span>
-            {expanded
-              ? detailCopy.demoCollapseLabel
-              : detailCopy.demoExpandLabel}
-          </span>
-          <ChevronDown
-            className={cn(
-              "h-3.5 w-3.5 transition-transform duration-200",
-              expanded && "rotate-180"
-            )}
-            aria-hidden="true"
-          />
-        </button>
-      </div>
-
-      {expanded ? (
-        <MenoOrderFlowDemo locale={locale} copy={orderDemoCopy} />
-      ) : null}
-    </section>
-  );
 }
 
 export function ProjectDrawer({ locale }: ProjectDrawerProps) {
@@ -250,16 +189,6 @@ export function ProjectDrawer({ locale }: ProjectDrawerProps) {
                   />
                 </a>
               </div>
-
-              {/* Conceptual UI Demo (Meno Only) */}
-              {project.hasInteractiveDemo ? (
-                <MenoDemoSection
-                  key={`demo-${project.slug}`}
-                  locale={locale}
-                  detailCopy={ui.detail}
-                  orderDemoCopy={ui.orderDemo}
-                />
-              ) : null}
 
               {/* Previous / Next Project Navigation */}
               <nav

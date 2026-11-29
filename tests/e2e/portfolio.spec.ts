@@ -39,10 +39,12 @@ test.describe("Nour Zetona Portfolio E2E Smoke Tests", () => {
     const aboutSection = page.locator("#about");
     await aboutSection.scrollIntoViewIfNeeded();
     await expect(header).toHaveClass(/bg-canvas\/85/);
-    await expect(aboutSection).toContainText("I own the entire frontend");
+    await expect(aboutSection).toContainText(
+      "I own the entire frontend—turning product ideas into fast, bilingual Next.js platforms."
+    );
     await expect(aboutSection).not.toContainText("8 Years");
     await expect(aboutSection).toContainText(
-      "I partner directly with backend engineers and founders"
+      "I partner directly with backend engineers and founders to take products from concept to production"
     );
     await expect(
       aboutSection.getByRole("button", { name: "Explore Selected Work" })
@@ -141,18 +143,18 @@ test.describe("Nour Zetona Portfolio E2E Smoke Tests", () => {
     );
     await expect(page.getByText("مقيم في الإمارات")).toBeVisible();
     await expect(
-      page.getByText("8 سنوات · Next.js · TypeScript · GSAP")
+      page.getByText("8 سنوات خبرة · Next.js · TypeScript · GSAP")
     ).toBeVisible();
     const arWorkSection = page.locator("#work").filter({
       hasText: "أعمال مختارة",
     });
     await expect(arWorkSection).toContainText("Meno");
-    await expect(arWorkSection).toContainText("طُوّر في Effective");
+    await expect(arWorkSection).toContainText("ضمن فريق Effective");
 
     expect(consoleErrors).toEqual([]);
   });
 
-  test("clicks Meno row in Selected Work to open Project Drawer and toggles Delivery vs. Pickup simulator", async ({
+  test("clicks Meno row in Selected Work to open Project Drawer and verifies details", async ({
     page,
   }) => {
     await page.goto("/en", { waitUntil: "networkidle" });
@@ -167,40 +169,34 @@ test.describe("Nour Zetona Portfolio E2E Smoke Tests", () => {
     });
     await expect(projectDialog).toBeVisible();
     await expect(
+      projectDialog.getByRole("heading", { level: 2, name: "Meno" })
+    ).toBeVisible();
+    await expect(
       projectDialog.getByText("Frontend Developer · Built at Effective")
+    ).toBeVisible();
+    await expect(
+      projectDialog.getByText(
+        "Built the full frontend across the main website, merchant dashboard UI, and multi-tenant business/restaurant storefront renderer."
+      )
+    ).toBeVisible();
+    await expect(
+      projectDialog.getByText(
+        "Partnered closely with backend engineering to integrate REST APIs, dynamic storefront data, and responsive interactive flows."
+      )
+    ).toBeVisible();
+    await expect(
+      projectDialog.getByText(
+        "Delivered native English LTR and Arabic RTL layout parity alongside ISR caching for fast mobile performance."
+      )
     ).toBeVisible();
     await expect(
       projectDialog.getByRole("link", { name: /Visit Live Site/i })
     ).toHaveAttribute("href", "https://getmeno.io");
     await expect(projectDialog.getByText("Under the Hood")).toHaveCount(0);
-    await expect(
-      projectDialog.getByText(
-        "Conceptual UI Demo — Delivery vs. Pickup State Logic (built independently for this portfolio)"
-      )
-    ).toBeVisible();
-
-    await expect(
-      projectDialog.getByText("Validation checks active")
-    ).toBeVisible();
-    await expect(
-      projectDialog
-        .locator("pre")
-        .filter({ hasText: "*Meno · New Order (DELIVERY)*" })
-    ).toBeVisible();
-
-    await projectDialog
-      .getByRole("button", { name: "Pickup", exact: true })
-      .click();
-
-    await expect(projectDialog.getByText("Free (Pickup)")).toBeVisible();
-    await expect(
-      projectDialog.getByText("Valid · Ready for WhatsApp handoff")
-    ).toBeVisible();
-    await expect(
-      projectDialog
-        .locator("pre")
-        .filter({ hasText: "*Meno · New Order (PICKUP)*" })
-    ).toBeVisible();
+    await expect(projectDialog.getByText("Conceptual UI Demo")).toHaveCount(0);
+    await expect(projectDialog.getByText("Validation checks active")).toHaveCount(
+      0
+    );
 
     await projectDialog
       .getByRole("button", { name: "Close project drawer" })

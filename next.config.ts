@@ -5,9 +5,9 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 const nextConfig: NextConfig = {
   /* config options here */
-  output: "standalone",
   allowedDevOrigins: ["127.0.0.1", "localhost"],
   images: {
+    formats: ["image/avif", "image/webp"],
     qualities: [75, 90],
   },
   cacheComponents: true,

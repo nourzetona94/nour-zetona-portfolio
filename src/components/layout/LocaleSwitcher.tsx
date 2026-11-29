@@ -60,7 +60,9 @@ export function LocaleSwitcher({
             aria-current={isActive ? "page" : undefined}
             className={cn(
               "rounded-full px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
-              item.target === "en" ? "font-mono" : "font-sans",
+              item.target === "en"
+                ? "font-mono"
+                : "[font-family:var(--font-arabic)]",
               isActive
                 ? isDark
                   ? "bg-finale-ink text-finale"
