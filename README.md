@@ -54,3 +54,9 @@ cp .env.example .env.local
 ```
 
 Deploy [firestore.rules](firestore.rules) to lock direct client writes on `stats/site` and `contacts/{docId}`.
+
+---
+
+## License & Copyright
+
+© 2026 Nour Zetona. All Rights Reserved. This repository is made public strictly for code review and portfolio inspection—copying, redistributing, or deploying this codebase without written permission is not permitted.
