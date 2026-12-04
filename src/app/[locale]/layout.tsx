@@ -8,6 +8,7 @@ import {
   setRequestLocale,
 } from "next-intl/server";
 import { notFound } from "next/navigation";
+import Script from "next/script";
 import type { ReactNode } from "react";
 import { ConnectDrawer } from "@/components/drawer/ConnectDrawer";
 import { PortfolioDrawerProvider } from "@/components/drawer/PortfolioDrawerContext";
@@ -125,6 +126,7 @@ export default async function LocaleLayout({
   const direction = getDirection(locale);
   const siteUrl = getSiteUrl();
   const gaId = process.env.NEXT_PUBLIC_GA_ID?.trim();
+  const clarityId = process.env.NEXT_PUBLIC_CLARITY_ID?.trim();
   const personJsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
@@ -177,6 +179,11 @@ export default async function LocaleLayout({
         </NextIntlClientProvider>
       </body>
       {gaId ? <GoogleAnalytics gaId={gaId} /> : null}
+      {clarityId ? (
+        <Script id="microsoft-clarity" strategy="lazyOnload">
+          {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",${JSON.stringify(clarityId)});`}
+        </Script>
+      ) : null}
     </html>
   );
 }

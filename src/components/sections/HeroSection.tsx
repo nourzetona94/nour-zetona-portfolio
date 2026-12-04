@@ -9,6 +9,7 @@ import { ArrowDownRight, ArrowUpRight, Globe } from "lucide-react";
 import { PRELOADER_LIFT_EVENT } from "@/components/motion/PagePreloader";
 import { useSmoothScroll } from "@/components/motion/SmoothScrollProvider";
 import { PORTFOLIO_REPO_URL, SITE_CONFIG } from "@/content/site";
+import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
 import { getDirection, type Locale } from "@/lib/i18n";
 
@@ -260,6 +261,9 @@ export function HeroSection({ locale }: HeroSectionProps) {
                   href={SITE_CONFIG.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent("contact_click", { method: "linkedin" })
+                  }
                   className="inline-flex items-center gap-1 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   <span>{tContact("linkedinLabel")}</span>
@@ -277,6 +281,9 @@ export function HeroSection({ locale }: HeroSectionProps) {
                   href={PORTFOLIO_REPO_URL}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent("contact_click", { method: "github" })
+                  }
                   className="inline-flex items-center gap-1 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   <span>{tContact("githubLabel")}</span>
@@ -294,6 +301,9 @@ export function HeroSection({ locale }: HeroSectionProps) {
                   href={SITE_CONFIG.cvUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent("cv_download", { location: "hero" })
+                  }
                   className="inline-flex items-center gap-1 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   <span>{tContact("cvLabel")}</span>

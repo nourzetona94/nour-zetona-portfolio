@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Check, Copy } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
 
 interface CopyEmailButtonProps {
@@ -28,6 +29,7 @@ export function CopyEmailButton({
   }, [copied]);
 
   async function handleCopy() {
+    trackEvent("contact_click", { method: "email" });
     try {
       await navigator.clipboard.writeText(email);
       setCopied(true);

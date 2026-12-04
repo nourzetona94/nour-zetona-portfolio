@@ -8,6 +8,7 @@ import { LocaleSwitcher } from "@/components/layout/LocaleSwitcher";
 import { useSmoothScroll } from "@/components/motion/SmoothScrollProvider";
 import { PORTFOLIO_REPO_URL, SITE_CONFIG } from "@/content/site";
 import { Link, usePathname } from "@/i18n/navigation";
+import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
 import type { Locale } from "@/lib/i18n";
 
@@ -330,6 +331,9 @@ export function Navbar({ locale }: NavbarProps) {
                   href={SITE_CONFIG.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent("contact_click", { method: "linkedin" })
+                  }
                   className="inline-flex items-center gap-1.5 text-sm font-medium text-[#FAFAFA] transition-colors hover:text-[#A1A1AA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FAFAFA]"
                 >
                   <span>{tContact("linkedinLabel")}</span>
@@ -343,6 +347,9 @@ export function Navbar({ locale }: NavbarProps) {
                   href={PORTFOLIO_REPO_URL}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent("contact_click", { method: "github" })
+                  }
                   className="inline-flex items-center gap-1.5 text-sm font-medium text-[#FAFAFA] transition-colors hover:text-[#A1A1AA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FAFAFA]"
                 >
                   <span>{tContact("githubLabel")}</span>
@@ -356,6 +363,9 @@ export function Navbar({ locale }: NavbarProps) {
               <a
                 href={`mailto:${SITE_CONFIG.email}`}
                 dir="ltr"
+                onClick={() =>
+                  trackEvent("contact_click", { method: "email" })
+                }
                 className="block font-mono text-xs text-[#A1A1AA] transition-colors hover:text-[#FAFAFA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FAFAFA]"
               >
                 {SITE_CONFIG.email}
