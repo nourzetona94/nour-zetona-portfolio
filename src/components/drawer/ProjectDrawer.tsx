@@ -16,6 +16,7 @@ import {
   getProjectBySlug,
   getProjectsUiCopy,
 } from "@/content/projects";
+import { trackEvent } from "@/lib/analytics";
 import { getDirection, type Locale } from "@/lib/i18n";
 
 interface ProjectDrawerProps {
@@ -201,6 +202,9 @@ export function ProjectDrawer({ locale }: ProjectDrawerProps) {
                   href={project.publicUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent("project_click", { project_name: project.slug })
+                  }
                   className="inline-flex shrink-0 items-center gap-2.5 self-start rounded-full border border-ink bg-ink px-6 py-3 text-sm font-medium text-canvas transition-colors hover:bg-ink/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:self-end"
                 >
                   <span>{ui.detail.visitLiveSiteCta}</span>

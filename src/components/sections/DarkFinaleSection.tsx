@@ -13,6 +13,7 @@ import { CopyEmailButton } from "@/components/ui/CopyEmailButton";
 import { UaeClock } from "@/components/ui/UaeClock";
 import { ViewCounter } from "@/components/ui/ViewCounter";
 import { PORTFOLIO_REPO_URL, SITE_CONFIG } from "@/content/site";
+import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
 import type { Locale } from "@/lib/i18n";
 
@@ -164,6 +165,9 @@ export function DarkFinaleSection({ locale }: DarkFinaleSectionProps) {
               <div className="inline-flex items-center gap-1 rounded-full border border-finale-hairline bg-finale-surface py-2 ps-5 pe-2 transition-colors hover:border-accent/60">
                 <a
                   href={`mailto:${SITE_CONFIG.email}`}
+                  onClick={() =>
+                    trackEvent("contact_click", { method: "email" })
+                  }
                   className="inline-flex items-center gap-2 py-1 font-mono text-xs text-finale-ink transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:text-sm"
                 >
                   <Mail className="h-4 w-4 text-accent" aria-hidden="true" />
@@ -187,6 +191,9 @@ export function DarkFinaleSection({ locale }: DarkFinaleSectionProps) {
                 href={SITE_CONFIG.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  trackEvent("contact_click", { method: "whatsapp" })
+                }
                 className="inline-flex items-center gap-2 rounded-full border border-finale-hairline bg-finale-surface px-5 py-3 font-mono text-xs text-finale-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:text-sm"
               >
                 <Phone className="h-4 w-4 text-accent" aria-hidden="true" />
@@ -196,6 +203,9 @@ export function DarkFinaleSection({ locale }: DarkFinaleSectionProps) {
               <a
                 href={SITE_CONFIG.cvUrl}
                 download={SITE_CONFIG.cvFilename}
+                onClick={() =>
+                  trackEvent("cv_download", { location: "footer" })
+                }
                 className="inline-flex items-center gap-2 rounded-full border border-finale-hairline bg-finale-surface px-5 py-3 text-xs font-medium text-finale-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:text-sm"
               >
                 <Download className="h-4 w-4 text-accent" aria-hidden="true" />
@@ -239,6 +249,9 @@ export function DarkFinaleSection({ locale }: DarkFinaleSectionProps) {
                 href={SITE_CONFIG.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  trackEvent("contact_click", { method: "linkedin" })
+                }
                 className="inline-flex items-center gap-1.5 text-sm text-finale-ink transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <span>{tContact("linkedinLabel")}</span>
@@ -252,6 +265,9 @@ export function DarkFinaleSection({ locale }: DarkFinaleSectionProps) {
                 href={PORTFOLIO_REPO_URL}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  trackEvent("contact_click", { method: "github" })
+                }
                 className="inline-flex items-center gap-1.5 text-sm text-finale-ink transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <span>{tContact("githubLabel")}</span>

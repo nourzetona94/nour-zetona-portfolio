@@ -13,6 +13,7 @@ import {
   getProjectsUiCopy,
   type ProjectItem,
 } from "@/content/projects";
+import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
 import type { Locale } from "@/lib/i18n";
 
@@ -130,6 +131,7 @@ function WorkGalleryCard({
   function handleClick() {
     tiltQuickRef.current.rotateX?.(0);
     tiltQuickRef.current.rotateY?.(0);
+    trackEvent("project_click", { project_name: project.slug });
     onOpen(project.slug);
   }
 
