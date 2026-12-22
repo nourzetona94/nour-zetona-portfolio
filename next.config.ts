@@ -12,6 +12,15 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
+  async redirects() {
+    return [
+      {
+        source: "/Nour-Zetona-CV.pdf",
+        destination: "/Nour-Zetona-FullStack-CV.pdf",
+        permanent: true,
+      },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {

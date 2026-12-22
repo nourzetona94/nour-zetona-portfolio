@@ -33,11 +33,14 @@ test.describe("Nour Zetona Portfolio E2E Smoke Tests", () => {
       .locator("#hero")
       .getByRole("link", { name: "CV" });
     await expect(heroCvLink).toBeVisible();
-    await expect(heroCvLink).toHaveAttribute("href", "/Nour-Zetona-CV.pdf");
+    await expect(heroCvLink).toHaveAttribute(
+      "href",
+      "/Nour-Zetona-FullStack-CV.pdf"
+    );
     await expect(heroCvLink).toHaveAttribute("target", "_blank");
     await expect(heroCvLink).toHaveAttribute("rel", "noopener noreferrer");
 
-    const cvResponse = await page.request.get("/Nour-Zetona-CV.pdf");
+    const cvResponse = await page.request.get("/Nour-Zetona-FullStack-CV.pdf");
     expect(cvResponse.status()).toBe(200);
     expect(cvResponse.headers()["content-type"]).toContain("application/pdf");
     const cvBody = await cvResponse.body();
@@ -164,17 +167,20 @@ test.describe("Nour Zetona Portfolio E2E Smoke Tests", () => {
       .locator("#hero")
       .getByRole("link", { name: "السيرة الذاتية" });
     await expect(arHeroCvLink).toBeVisible();
-    await expect(arHeroCvLink).toHaveAttribute("href", "/Nour-Zetona-CV.pdf");
+    await expect(arHeroCvLink).toHaveAttribute(
+      "href",
+      "/Nour-Zetona-FullStack-CV.pdf"
+    );
     const arDownloadCvLink = page
       .locator("#contact")
       .getByRole("link", { name: "تحميل السيرة الذاتية" });
     await expect(arDownloadCvLink).toHaveAttribute(
       "href",
-      "/Nour-Zetona-CV.pdf"
+      "/Nour-Zetona-FullStack-CV.pdf"
     );
     await expect(arDownloadCvLink).toHaveAttribute(
       "download",
-      "Nour-Zetona-CV.pdf"
+      "Nour-Zetona-FullStack-CV.pdf"
     );
     const arWorkSection = page.locator("#work").filter({
       hasText: "أعمال مختارة",
@@ -387,11 +393,11 @@ test.describe("Nour Zetona Portfolio E2E Smoke Tests", () => {
     await expect(downloadCvLink).toBeVisible();
     await expect(downloadCvLink).toHaveAttribute(
       "href",
-      "/Nour-Zetona-CV.pdf"
+      "/Nour-Zetona-FullStack-CV.pdf"
     );
     await expect(downloadCvLink).toHaveAttribute(
       "download",
-      "Nour-Zetona-CV.pdf"
+      "Nour-Zetona-FullStack-CV.pdf"
     );
     await expect(
       contactSection.getByRole("link", { name: "GitHub" })
